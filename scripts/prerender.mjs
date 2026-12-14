@@ -1,0 +1,46 @@
+// Runs after `vite build`: writes one HTML file per page (own title, description, canonical, schema), plus sitemap.xml and robots.txt.
+import fs from "node:fs";
+import path from "node:path";
+import { faqGroups } from "../src/faq.js";
+import { SITE_URL, routes, GSC_TOKEN, orgSchema } from "../src/seo.js";
+
+const dist = "dist";
+const base = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function render(r, { noindex = false } = {}) {
+  const url = SITE_URL + r.path;
+  let h = base
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
+    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(r.description)}" />`)
+    .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(r.title)}" />`)
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(r.description)}" />`);
+  const extra = [
+    noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:site_name" content="KodeAxis" />`,
+    `<meta property="og:image" content="${SITE_URL}/og-image.png" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(r.title)}" />`,
+    `<meta name="twitter:description" content="${esc(r.description)}" />`,
+    `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
+    GSC_TOKEN ? `<meta name="google-site-verification" content="${GSC_TOKEN}" />` : "",
+    `<script type="application/ld+json">${JSON.stringify(orgSchema())}</script>`,
+    r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""
+  ].filter(Boolean).join("\n    ");
+  return h.replace("</head>", `    ${extra}\n  </head>`);
+}
+
+for (const r of routes) {
+  const dir = r.path === "/" ? dist : path.join(dist, r.path);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), render(r));
+}
+fs.writeFileSync(path.join(dist, "404.html"), render({ path: "/404", title: "Page not found | KodeAxis", description: "This page could not be found." }, { noindex: true }));
+
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(dist, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  routes.map(r => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+console.log(`Prerendered ${routes.length} pages + 404, sitemap.xml, robots.txt`);

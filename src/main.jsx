@@ -11,6 +11,8 @@ import {
 import "./styles.css";
 
 const CONTACT_EMAIL = "kodeaxis.official@gmail.com";
+const WHATSAPP_URL = "https://wa.me/9779701854221";
+const WHATSAPP_DISPLAY = "+977 9701854221";
 // Contact form: paste a form-service URL here (e.g. Formspree or Web3Forms). Left empty, the form opens the visitor's email app instead.
 const FORM_ENDPOINT = "";
 // Newsletter: a form-service URL that accepts a JSON POST. Left empty, subscribing opens an email request to KodeAxis instead.
@@ -29,13 +31,7 @@ const projects = [
     focus: "Building a convenient digital ordering experience for customers and an organized management system for food operations."
   },
   {
-    number: "02", category: "Business website | Digital marketing", name: "Jalapadevi Water Solution Center", visual: "business", image: "/projects/jalapadevi.jpg",
-    description: ["Jalapadevi Water Solution Center provides water and heating solutions for residential and commercial customers.", "The business offers products and services related to solar water heaters, water purification, and water treatment systems."],
-    label: "Products & services", tags: ["Solar water heaters", "Water purifiers", "Water treatment plants", "Plant cleaning and servicing", "Repair and replacement", "Chimney services"],
-    focus: "Supporting the business through digital presence, promotional content, social media marketing, and online customer engagement."
-  },
-  {
-    number: "03", category: "Education technology | Online learning", name: "Nepal Education Hub", visual: "education",
+    number: "02", category: "Education technology | Online learning", name: "Nepal Education Hub", visual: "education",
     description: ["Nepal Education Hub is an educational initiative focused on making quality learning resources more accessible to students across Nepal.", "Its goal is to support students through structured educational content, exam preparation resources, and interactive learning experiences."],
     label: "Key features", tags: ["SEE examination preparation", "Grade 11 and 12 NEB resources", "Model questions and practice materials", "Interactive quizzes", "Educational lessons and resources", "Student-focused learning experience"],
     focus: "Developing digital educational resources that make learning, practicing, and preparing for examinations easier for students."
@@ -161,7 +157,7 @@ function Logo({ light = false }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = [["About", "/about"], ["Services", "/services"], ["Academy", "/academy"], ["Projects", "/projects"], ["Contact", "/contact"]];
+  const links = [["About", "/about"], ["Services", "/services"], ["Packages", "/#packages"], ["Projects", "/projects"], ["Contact", "/contact"]];
   return (
     <header className="header">
       <div className="container nav-wrap">
@@ -170,7 +166,7 @@ function Header() {
           {links.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a className="nav-cta" href="/contact" onClick={() => setOpen(false)}>Let's talk <ArrowUpRight size={15} /></a>
+          <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>WhatsApp us <ArrowUpRight size={15} /></a>
         </nav>
         <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
@@ -185,18 +181,19 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-grid" />
       <div className="container hero-content">
-        <div className="eyebrow"><span className="status-dot" /> LAUNCHING SOON · TECHNOLOGY · EDUCATION · BUSINESS <span className="eyebrow-line" /></div>
-        <h1>Building Technology.<br /><span>Empowering People.</span><br />Growing Businesses.</h1>
+        <div className="eyebrow"><span className="status-dot" /> WEBSITES FOR SMALL BUSINESSES · KATHMANDU, NEPAL <span className="eyebrow-line" /></div>
+        <h1 className="offer">Websites for small<br />businesses in Nepal —<br /><span>fast, affordable,</span><br />built for enquiries.</h1>
         <div className="hero-bottom">
           <div>
-            <p className="hero-copy">KodeAxis is a new company, currently planning its services. We aim to create digital solutions, share practical knowledge and help businesses move forward through technology.</p>
-            <p className="hero-copy"><a className="text-link" href="/projects">Explore Our Work <ArrowUpRight size={16} /></a> &nbsp;&nbsp; <a className="text-link" href="/academy">Explore Academy <ArrowUpRight size={16} /></a></p>
+            <p className="hero-copy">KodeAxis builds mobile-first websites for shops, restaurants, clinics, schools and service businesses. Your customers message you on WhatsApp, call you, and find you on Google — without you chasing anyone.</p>
+            <p className="hero-actions"><a className="primary-button" href="/#packages">See packages — from NPR 14,999 <ArrowUpRight size={16} /></a><a className="secondary-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></p>
+            <p className="hero-note">Based in Kathmandu, Nepal · Websites in 1–3 weeks · 50% advance, 50% on launch</p>
           </div>
           <a className="round-link" href="/about" aria-label="Explore KodeAxis"><ArrowDownRight size={25} /></a>
         </div>
         <div className="hero-meta">
-          <span>BUILD <b>·</b> LEARN <b>·</b> GROW</span>
-          <span>BASED IN NEPAL <span className="nepal-mark">◢</span></span>
+          <span>PACKAGES FROM <b>NPR 14,999</b></span>
+          <span>KATHMANDU, NEPAL <span className="nepal-mark">◢</span></span>
         </div>
       </div>
       <div className="hero-orbit orbit-one" />
@@ -326,6 +323,53 @@ const divCards = [
     goal: "Help businesses identify opportunities, adopt useful technologies, and build sustainable digital operations." }
 ];
 
+const packages = [
+  { name: "Starter", price: "NPR 14,999", time: "1–2 weeks", tagline: "For a new business that needs to look real online.",
+    items: ["Up to 5 pages", "Mobile-first design", "WhatsApp + call buttons", "Contact form", "Google Maps", "Basic SEO", "30 days support"] },
+  { name: "Business", price: "NPR 24,999", time: "2–3 weeks", popular: true, tagline: "For a growing business that wants enquiries, not just a website.",
+    items: ["Up to 10 pages", "Editable CMS/blog", "Enquiry form that emails you", "Google Business Profile setup help", "SEO basics", "45 days support"] },
+  { name: "Growth / Custom", price: "NPR 44,999", time: "3–5 weeks", tagline: "For online selling, booking, or custom features.",
+    items: ["E-commerce or custom features", "Booking or eSewa/Khalti payments", "Dashboards", "Quoted after a short call"] }
+];
+const howItWorks = [
+  ["Message us", "Tell us about your business on WhatsApp. Free, no obligation."],
+  ["We plan and quote", "Fixed price before we start. No surprise costs."],
+  ["We build", "You see progress and give feedback."],
+  ["Launch + support", "Your site goes live, and we stay around for support."]
+];
+
+function Packages() {
+  return (
+    <section className="values section-pad" id="packages">
+      <div className="container">
+        <div className="section-kicker"><span>WEBSITE PACKAGES</span><i /></div>
+        <p className="overline">Clear prices, no surprises</p>
+        <h2>Website packages <em>from NPR 14,999.</em></h2>
+        <p className="heading-note">Found on Google with basic SEO and Maps setup, enquiries on WhatsApp with one-tap buttons, fast on any phone, and easy for you to update with the Business package.</p>
+        <div className="grid3">
+          {packages.map(pkg => (
+            <article className="value-card package-card" key={pkg.name}>
+              {pkg.popular && <span className="status-tag">MOST POPULAR</span>}
+              <h3>{pkg.name}</h3>
+              <p className="package-price">starting {pkg.price}</p>
+              <p><b>{pkg.time}</b> · {pkg.tagline}</p>
+              <ul>{pkg.items.map(item => <li key={item}>{item}</li>)}</ul>
+              <a className="primary-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={15} /></a>
+            </article>
+          ))}
+        </div>
+        <p className="heading-note" style={{ marginTop: 28 }}>Payment: 50% advance to start, 50% on launch. Domain and hosting charged separately at cost — no markup, accounts in your name.</p>
+        <p className="overline" style={{ marginTop: 48 }}>How it works</p>
+        <div className="why-grid" style={{ marginTop: 20 }}>
+          {howItWorks.map(([title, text], i) => (
+            <article className="value-card" key={title}><span className="step-number">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Divisions() {
   return (
     <section className="mission section-pad" id="divisions">
@@ -333,13 +377,13 @@ function Divisions() {
         <div className="section-kicker"><span>OUR DIVISIONS</span><i /></div>
         <p className="overline">One connected ecosystem</p>
         <h2>Our three <em>divisions.</em></h2>
-        <p className="heading-note">KodeAxis brings together technology, education, and business under one connected ecosystem. Each division has a distinct purpose, but all three share one goal: creating opportunities through technology, knowledge, and innovation. Academy and Business are planned divisions that we are preparing to launch.</p>
+        <p className="heading-note">KodeAxis brings together technology, education, and business under one connected ecosystem. Each division has a distinct purpose, but all three share one goal: creating opportunities through technology, knowledge, and innovation. Website services are available now; Academy and Business are planned divisions that we are preparing to launch.</p>
         <div className="dv-grid">
           {divCards.map(({ art, icon: Icon, name, tag, href, text, areas, goal }) => (
             <article className="dv-card" key={name}>
               <div className={`dv-art ${art}`}><Icon size={44} strokeWidth={1.3} /></div>
               <div className="dv-body">
-                <span className="status-tag">COMING SOON · IN PLANNING</span>
+                {name !== "KodeAxis Technology" && <span className="status-tag">COMING SOON · IN PLANNING</span>}
                 <h3>{name}</h3>
                 <p className="dv-tagline">{tag}</p>
                 <p>{text}</p>
@@ -492,13 +536,12 @@ function Services() {
             <p className="overline">Capabilities</p>
             <h2>Good work starts<br />with <em>the right approach.</em></h2>
           </div>
-          <p className="heading-note">What we are planning to offer businesses, startups, students and entrepreneurs. All services are coming soon.</p>
+          <p className="heading-note">Website packages start at NPR 14,999. Message us on WhatsApp at {WHATSAPP_DISPLAY} for a fixed quote.</p>
         </div>
         <div className="service-grid">
           {services.map(({ icon: Icon, number, href, title, description, items }) => (
             <a className="service-card" href={href} key={number}>
               <div className="service-top"><span>{number}</span><Icon size={22} strokeWidth={1.5} /></div>
-              <em className="status-tag">COMING SOON</em>
               <h3>{title}</h3>
               <p>{description}</p>
               <ul>{items.map(item => <li key={item}><Check size={13} />{item}</li>)}</ul>
@@ -533,7 +576,7 @@ function Work() {
                   {!project.image && project.visual === "tiffin" && <div className="tiffin-art"><div className="plate"><span /><span /><span /></div><b>YOUR<br />TIFFIN</b></div>}
                   {!project.image && project.visual === "business" && <div className="business-art"><div className="water-drop">J</div><span>PURE WATER.<br /><b>BETTER LIVING.</b></span></div>}
                 </div>
-                <span className="art-index">{project.number} / 03</span>
+                <span className="art-index">{project.number} / 02</span>
               </div>
               <div className="project-info">
                 <div className="project-category">{project.category}</div>
@@ -546,7 +589,7 @@ function Work() {
             </article>
           ))}
         </div>
-        <p className="work-disclaimer">Building ideas into digital solutions. From food technology and business solutions to digital education, our projects reflect our interest in using technology to solve practical problems. Have an idea or project in mind? <a className="text-link" href="/contact">Let's build it together <ArrowUpRight size={14} /></a></p>
+        <p className="work-disclaimer">Building ideas into digital solutions. From food technology to digital education, our projects reflect our interest in using technology to solve practical problems. Have an idea or project in mind? <a className="text-link" href="/contact">Let's build it together <ArrowUpRight size={14} /></a></p>
       </div>
     </section>
   );
@@ -558,7 +601,7 @@ function Division({ d }) {
       <div className="container approach-grid">
         <div>
           <div className="section-kicker"><span>{d.kicker}</span><i /></div>
-          <span className="status-tag">COMING SOON · IN PLANNING</span>
+          {["academy", "business", "marketing"].includes(d.id) && <span className="status-tag">COMING SOON · IN PLANNING</span>}
           <p className="overline">{d.label}</p>
           <h2>{d.title[0]}<br /><em>{d.title[1]}</em></h2>
           <p className="approach-copy">{d.intro}</p>
@@ -614,6 +657,7 @@ function Contact() {
         <p className="heading-note">Whether you're a business looking for digital solutions, an entrepreneur with a new idea, or someone interested in working with us, we'd love to hear from you. Meaningful projects begin with good conversations. Tell us what you're planning, what challenges you're facing, or what you'd like to build.</p>
         <div className="contact-grid">
           <div>
+            <div className="info-card"><b>WHATSAPP</b><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{WHATSAPP_DISPLAY}</a></div>
             <div className="info-card"><b>EMAIL</b><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
             <div className="info-card"><b>LOCATION</b><span>Kathmandu, Nepal</span></div>
             <div className="info-card"><b>WORKING HOURS</b><span>Sunday – Friday<br />9:00 AM – 5:00 PM (Nepal Time)</span></div>
@@ -659,7 +703,7 @@ function Contact() {
 
 function Footer() {
   const socials = Object.entries(SOCIALS).filter(([, u]) => u);
-  const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Our Projects", "/projects"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Careers", "/careers"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
+  const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Packages", "/#packages"], ["Our Projects", "/projects"], ["FAQ", "/faq"], ["Contact Us", "/contact"]];
   const svc = [["Website Development", "/services/website-development"], ["Web Application Development", "/services/web-application-development"], ["UI/UX Design", "/services/ui-ux-design"], ["Digital Marketing", "/services/digital-marketing"], ["Graphic & Brand Design", "/services#marketing"], ["Education & Training", "/academy"], ["Business Solutions", "/services#business"]];
   return (
     <footer className="ft">
@@ -678,14 +722,15 @@ function Footer() {
             <h4>OUR SERVICES</h4>
             <ul>{svc.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
             <h4 className="sub">OUR PROJECTS</h4>
-            <ul>{["Your Tiffin", "Jalapadevi Water Solution Center", "Nepal Education Hub"].map(l => <li key={l}><a href="/projects">{l}</a></li>)}</ul>
+            <ul>{["Your Tiffin", "Nepal Education Hub"].map(l => <li key={l}><a href="/projects">{l}</a></li>)}</ul>
           </div>
           <div className="ft-contact">
             <h4>CONTACT INFORMATION</h4>
+            <p><b>WhatsApp:</b><br /><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{WHATSAPP_DISPLAY}</a></p>
             <p><b>Email:</b><br /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
             <p><b>Location:</b><br />Kathmandu, Nepal</p>
             <h4 className="sub">FOLLOW US</h4>
-            {socials.length ? <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n.toUpperCase()}</a>)}</div> : <p>Social profiles coming soon.</p>}
+            {socials.length ? <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n.toUpperCase()}</a>)}</div> : <p><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message us on WhatsApp</a></p>}
           </div>
         </div>
         <div className="ft-bottom">
@@ -722,8 +767,8 @@ function CtaBand({ text }) {
   return (
     <section className="mission section-pad" style={{ paddingTop: 0 }}>
       <div className="container"><div className="cta-row">
-        <p><b>{text || "Have an idea or project in mind?"}</b> Let's discuss your goals and find a practical way forward.</p>
-        <a className="primary-button" href="/contact">Start Your Project <ArrowUpRight size={17} /></a>
+        <p><b>{text || "Ready to get your business online?"}</b> Message KodeAxis on WhatsApp and tell us what you sell. We'll reply with a fixed quote.</p>
+        <a className="primary-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={17} /></a>
       </div></div>
     </section>
   );
@@ -1047,11 +1092,11 @@ function ResourcesPage() {
 }
 
 function Router({ path }) {
-  if (path === "/") return <><Hero /><Divisions /><Services /><WhyChoose /><Newsletter compact /><CtaBand /></>;
+  if (path === "/") return <><Hero /><Packages /><Divisions /><Services /><WhyChoose /><CtaBand /></>;
   if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="A Nepal-based technology company connecting technology, education and business." /><Intro /><MissionVision /><Values /><Team /><Journey /></>;
-  if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="Website development, web applications, UI/UX design, digital marketing and business technology solutions. All services are coming soon.">
+  if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="Websites for small businesses in Nepal, from NPR 14,999 — plus web applications, UI/UX design, digital marketing and business technology solutions.">
     <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}</div></PageHead>
-    <Services /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /></>;
+    <Services /><Packages /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /></>;
   if (path.startsWith("/services/") && svcPages[path.slice(10)]) return <ServicePage slug={path.slice(10)} />;
   if (path === "/academy") return <><PageHead kicker="ACADEMY" title="KodeAxis Academy" intro="Practical, project-based technology education for students, beginners and aspiring professionals. Launching soon." /><Division d={byId("academy")} /><CtaBand text="Interested in learning with us?" /></>;
   if (path === "/projects") return <><PageHead kicker="PROJECTS" title="Our Projects" /><Work /></>;

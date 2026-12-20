@@ -386,3 +386,11 @@ h2 em { color: #8d9a8f; font-style: normal; }
 .planned-list .status-tag { margin: 0; white-space: nowrap; }
 .plain-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.95; }
 .note-box { margin-top: 30px; padding: 16px 20px; border-left: 3px solid #b27c3d; background: #fff; font-size: 13px; line-height: 1.8; }
+
+/* Homepage offer + packages */
+.hero h1.offer { font-size: clamp(42px, 6.4vw, 82px); letter-spacing: -4px; line-height: 1.04; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 0; }
+.hero-note { color: #a9b9af; font-size: 12px; margin: 16px 0 0; }
+.package-card .package-price { font-family: Manrope, sans-serif; font-size: 24px; font-weight: 800; letter-spacing: -1px; color: var(--green); }
+.package-card .primary-button { margin-top: 14px; justify-content: space-between; }
+@media (max-width: 620px) { .hero h1.offer { letter-spacing: -2.4px; } .hero-actions .primary-button, .hero-actions .secondary-button { width: 100%; } }

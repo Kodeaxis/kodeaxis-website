@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { routes, GA_ID } from "./seo.js";
 import { legalDocs, LegalBody } from "./legal.jsx";
 import { faqGroups } from "./faq.js";
@@ -11,21 +11,12 @@ import {
 import "./styles.css";
 
 const CONTACT_EMAIL = "kodeaxis.official@gmail.com";
-const WHATSAPP_URL = "https://wa.me/9779701854221";
-const WHATSAPP_DISPLAY = "+977 9701854221";
-// Contact form: paste a form-service URL here (e.g. Formspree or Web3Forms). Left empty, the form opens the visitor's email app instead.
-const FORM_ENDPOINT = "";
-// Newsletter: a form-service URL that accepts a JSON POST. Left empty, subscribing opens an email request to KodeAxis instead.
-// (To connect Brevo, MailerLite or Resend properly, use their embedded form or a small serverless function.)
-const NEWSLETTER_ENDPOINT = "";
+const WHATSAPP_NUMBER = "9779701854221"; // Official business number, country code, digits only (e.g. 97798XXXXXXXX). The WhatsApp button shows only when this is set.
 // Add your real profile URLs. Only links that are filled in are shown.
-const SOCIALS = { Facebook: "", Instagram: "", TikTok: "", LinkedIn: "", GitHub: "", YouTube: "" };
-// Add your photo as public/team/anish.jpg and set this to "/team/anish.jpg".
-const FOUNDER_PHOTO = "";
-
+const SOCIALS = { Facebook: "https://www.facebook.com/profile.php?id=61597223144866", Instagram: "", TikTok: "", LinkedIn: "https://www.linkedin.com/in/kode-axis21", GitHub: "https://github.com/Kodeaxis", YouTube: "https://www.youtube.com/@Kodeaxis-o6e" };
 const projects = [
   {
-    number: "01", category: "Food technology | Online food ordering", name: "Your Tiffin", visual: "tiffin", image: "/projects/your-tiffin.jpg",
+    number: "01", category: "Food technology | Online food ordering", name: "Your Tiffin", visual: "tiffin", image: "/projects/your-tiffin.jpg", imageSize: [960, 512],
     description: ["Your Tiffin is a digital food ordering platform designed to make ordering fresh, quality meals easier and more convenient.", "The platform aims to connect customers with meal services through a simple digital experience, making food discovery, ordering, and order management more organized."],
     label: "Key features", tags: ["Online food ordering", "Digital menu and meal browsing", "Order management", "Customer accounts", "Order status updates", "Customer feedback and reviews"],
     focus: "Building a convenient digital ordering experience for customers and an organized management system for food operations."
@@ -39,14 +30,16 @@ const projects = [
 ];
 
 const services = [
-  { icon: Code2, number: "01", href: "/services#technology", title: "Technology services", description: "Websites, web applications and UI/UX design that turn ideas into useful digital experiences.", items: ["Website development", "Web application development", "UI/UX design"] },
-  { icon: Megaphone, number: "02", href: "/services#marketing", title: "Digital marketing & creative", description: "Social media, advertising and design that help businesses reach more people and grow their brand.", items: ["Social media management", "Digital advertising", "Graphic design & brand identity"] },
-  { icon: GraduationCap, number: "03", href: "/academy", title: "Education & technology training", description: "Practical, beginner-friendly learning for students, beginners and aspiring professionals.", items: ["Web development training", "Project-based learning", "Digital skills & careers"] },
-  { icon: Briefcase, number: "04", href: "/services#business", title: "Business solutions", description: "Digital transformation, startup support and practical automation for growing organizations.", items: ["Business digitalization", "Startup & product support", "AI & business automation"] }
+  { icon: Code2, number: "01", status: "PROJECTS OPEN", href: "/services#technology", title: "Web & app development", description: "Digital products designed around your customers, operations, and business goals.", items: ["Business and e-commerce websites", "Web applications and dashboards", "Mobile apps and UI/UX design"] },
+  { icon: Cpu, number: "02", status: "PROJECTS OPEN", href: "/services#business", title: "AI & automation", description: "Practical AI integrations and automated workflows that reduce repetitive work.", items: ["AI chatbots and assistants", "Lead and email automation", "CRM and workflow integrations"] },
+  { icon: Palette, number: "03", status: "PROJECTS OPEN", href: "/services#marketing", title: "Creative production", description: "Visual content that makes products, services, and brands easier to understand.", items: ["AI promotional videos", "Product and brand videos", "Graphic design and branding"] },
+  { icon: Megaphone, number: "04", status: "PROJECTS OPEN", href: "/services#marketing", title: "Digital marketing", description: "Consistent content and marketing support for businesses building their online presence.", items: ["Social media management", "Content planning and production", "Brand communication"] },
+  { icon: Target, number: "05", status: "PROJECTS OPEN", href: "/services#marketing", title: "Digital advertising", description: "Structured paid campaigns, monitoring, and reporting across Meta platforms.", items: ["Meta Ads setup and management", "Campaign monitoring", "Tracking and reporting"] },
+  { icon: Briefcase, number: "06", status: "PROJECTS OPEN", href: "/services#business", title: "Business solutions", description: "Digital tools and connected systems that support day-to-day business operations.", items: ["Business digitalization", "Custom systems and integrations", "Ongoing technical support"] }
 ];
 
 const divisions = [
-  { id: "technology", kicker: "TECHNOLOGY", label: "Technology services", title: ["Practical solutions,", "built for the web."],
+  { id: "technology", live: true, status: "PROJECTS OPEN", kicker: "TECHNOLOGY", label: "Technology services", title: ["Practical solutions,", "built for the web."],
     intro: "We build practical digital solutions that help businesses, organizations and individuals establish a stronger digital presence and work more efficiently.",
     approach: "We focus on understanding your goals, identifying the right solution, and building digital products that are practical, reliable, and easy to use.",
     groups: [
@@ -54,8 +47,7 @@ const divisions = [
         "Business Websites: Professional websites that introduce your company, services, and brand.",
         "Portfolio Websites: Personal and professional portfolios to showcase skills, projects, and achievements.",
         "Landing Pages: Focused pages designed to promote products, services, or campaigns.",
-        "Educational Websites: Online platforms for schools, colleges, courses, and educational resources.",
-        "E-commerce Websites: Online stores that allow businesses to display products and receive orders."]],
+        "E-commerce Websites: Available by assessment. Online stores need product management, checkout, payments and order management, so we assess each project first."]],
       ["Web application development", "We develop custom web applications that simplify business operations, improve workflows, and make everyday tasks easier to manage.", [
         "Business Management Systems: Digital systems to manage business operations and daily activities.",
         "Booking and Ordering Systems: Online solutions for appointments, reservations, and customer orders.",
@@ -65,29 +57,37 @@ const divisions = [
         "Website Design: Modern layouts and visual designs for websites.",
         "Mobile App Interface Design: User-friendly interface designs for mobile applications.",
         "Wireframes and Prototypes: Visual structures and interactive prototypes to plan and test products before development.",
-        "User Experience Improvements: Improving navigation, usability, and overall interaction with digital products."]]] },
-  { id: "marketing", alt: true, kicker: "MARKETING & CREATIVE", label: "Digital marketing & creative", title: ["Be seen.", "Be remembered."],
+        "User Experience Improvements: Improving navigation, usability, and overall interaction with digital products."]],
+      ["Mobile app development", "We plan and build mobile application experiences for business, customer, and e-commerce use cases, with scope confirmed before development.", [
+        "Android Applications: Mobile apps for Android devices.",
+        "Cross-platform Apps: Shared-code applications for supported mobile platforms.",
+        "Business Apps: Apps for bookings, customer accounts, and business workflows.",
+        "App Integrations: Connecting apps with APIs and business systems."]]] },
+  { id: "marketing", alt: true, status: "PROJECTS OPEN", live: true, kicker: "MARKETING & CREATIVE", label: "Digital marketing & creative", title: ["Be seen.", "Be remembered."],
     intro: "We help businesses build a strong digital presence, connect with their target audience, and communicate their value through effective marketing and creative solutions.",
-    approach: "We combine creative design, strategic planning, and performance-focused marketing to help businesses strengthen their online presence and communicate with the right audience.",
+    approach: "We focus on practical social media content, clear visuals and careful campaign setup. We do not promise sales results.",
     groups: [
-      ["Social media management", "We help businesses maintain a consistent and professional presence across social media platforms.", [
-        "Social Media Strategy: Planning content and activities based on business goals and target audiences.",
+      ["Social media management", "We help businesses keep a consistent and professional presence on social media.", [
         "Content Planning: Creating monthly content calendars and campaign plans.",
         "Social Media Posts: Designing engaging posts, stories, and promotional content.",
-        "Page Management: Managing business profiles, publishing content, and maintaining page activity.",
-        "Audience Engagement: Monitoring comments, messages, and customer interactions."]],
-      ["Digital advertising", "We help businesses reach potential customers through targeted online advertising campaigns.", [
-        "Meta Ads Management: Creating and managing campaigns on Facebook and Instagram.",
-        "Campaign Strategy: Planning campaigns based on business objectives and target audiences.",
-        "Ad Creative Design: Creating visual content and advertising materials for campaigns.",
-        "Audience Targeting: Reaching relevant audiences based on location, interests, and other criteria.",
-        "Performance Monitoring: Tracking campaign results and identifying opportunities for improvement."]],
-      ["Graphic design & brand identity", "We create professional visual materials that help businesses communicate clearly and keep a consistent brand identity.", [
+        "Page Management: Managing business profiles, publishing content, and maintaining page activity."]],
+      ["Digital advertising", "We plan, set up, monitor, and report on paid campaigns. Campaign outcomes depend on the offer, budget, audience, and market; sales are not guaranteed.", [
+        "Meta Ad Setup: Creating advertising campaigns on Facebook and Instagram.",
+        "Monitoring: Tracking campaign performance.",
+        "Reporting: Sharing campaign results with you."]],
+      ["Social media graphic design", "We create professional visual materials for your social media and promotions.", [
+        "Social Media Graphics: Promotional posts, banners, covers, and advertisements.",
+        "Promotional Creatives: Visual content for campaigns, product launches, and special offers."]],
+      ["Brand identity", "We create visual identity assets that help businesses present a consistent and recognizable brand.", [
         "Logo Design: Creating distinctive logos that represent a business or organization.",
         "Brand Identity Design: Consistent colors, typography, and brand guidelines.",
-        "Social Media Graphics: Promotional posts, banners, covers, and advertisements.",
-        "Marketing Materials: Brochures, flyers, posters, and business cards.",
-        "Promotional Design: Visual content for campaigns, product launches, and special offers."]]] },
+        "Marketing Materials: Brochures, flyers, posters, and business cards."]],
+      ["Creative video production", "We produce promotional and brand-focused video content for websites, social platforms, and digital campaigns.", [
+        "AI Presenter Videos: Presenter-led promotional content.",
+        "Product Advertisements: Short videos that explain product features and offers.",
+        "Brand Introduction Videos: Company profiles and brand explainers.",
+        "Video Editing: Editing, captions, and motion graphics."]]
+    ] },
   { id: "academy", kicker: "ACADEMY", label: "Education & technology training", title: ["Learn by", "building things."],
     intro: "We believe practical knowledge and digital skills create opportunities. Our goal is to make technology education accessible, understandable, and useful for students, beginners, and aspiring professionals.",
     approach: "We believe education should be practical, accessible, and focused on real skills. Structured lessons, hands-on experience, and continuous learning help people move from beginners toward confident professionals.",
@@ -130,12 +130,12 @@ const divisions = [
         "MVP Development: Planning and building initial versions of digital products.",
         "Product Strategy: Defining product goals, features, and target users.",
         "Digital Business Consultation: Guidance on technology choices and digital opportunities."]],
-      ["AI & business automation", "We explore practical ways to use AI and automation to reduce repetitive work and improve workflows.", [
+      ["AI & business automation", "We design practical AI and automation solutions to reduce repetitive work, connect tools, and improve business workflows.", [
         "AI Tool Integration: Introducing suitable AI tools into business workflows.",
         "Workflow Automation: Automating repetitive tasks where practical.",
         "AI Chatbot Solutions: Chatbot experiences for customer support and information.",
         "Business Process Automation: Connecting digital tools to make routine operations more efficient."]]] },
-  { id: "process", kicker: "HOW WE WORK", label: "Our process", title: ["Understand first.", "Then build."],
+  { id: "process", noStatus: true, kicker: "HOW WE WORK", label: "Our process", title: ["Understand first.", "Then build."],
     intro: "Every successful project starts with understanding the problem. We follow a clear, organized process to turn ideas into practical digital solutions.",
     approach: "Our commitment: good work comes from clear communication, thoughtful planning, reliable execution, and continuous improvement.",
     groups: [
@@ -150,14 +150,14 @@ const divisions = [
 function Logo({ light = false }) {
   return (
     <a className={`logo ${light ? "logo-light" : ""}`} href="/" aria-label="KodeAxis home">
-      <img src={light ? "/brand/logo-light.png" : "/brand/logo-dark.png"} alt="KodeAxis" />
+      <img src={light ? "/brand/logo-light.png" : "/brand/logo-dark.png"} alt="KodeAxis" width="560" height="96" />
     </a>
   );
 }
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = [["About", "/about"], ["Services", "/services"], ["Packages", "/#packages"], ["Projects", "/projects"], ["Contact", "/contact"]];
+  const links = [["About", "/about"], ["Services", "/services"], ["Pricing", "/pricing"], ["Projects", "/projects"], ["Contact", "/contact"]];
   return (
     <header className="header">
       <div className="container nav-wrap">
@@ -166,7 +166,7 @@ function Header() {
           {links.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>
           ))}
-          <a className="nav-cta" href={WHATSAPP_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>WhatsApp us <ArrowUpRight size={15} /></a>
+          <a className="nav-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>WhatsApp <ArrowUpRight size={15} /></a>
         </nav>
         <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
@@ -181,19 +181,19 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-grid" />
       <div className="container hero-content">
-        <div className="eyebrow"><span className="status-dot" /> WEBSITES FOR SMALL BUSINESSES · KATHMANDU, NEPAL <span className="eyebrow-line" /></div>
-        <h1 className="offer">Websites for small<br />businesses in Nepal —<br /><span>fast, affordable,</span><br />built for enquiries.</h1>
+        <div className="eyebrow"><span className="status-dot" /> WEBSITES FOR SMALL BUSINESSES IN NEPAL <span className="eyebrow-line" /></div>
+        <h1 className="hero-offer">Websites for small businesses in Nepal — <span>fast, affordable,</span> and built to get you enquiries.</h1>
         <div className="hero-bottom">
           <div>
             <p className="hero-copy">KodeAxis builds mobile-first websites for shops, restaurants, clinics, schools and service businesses. Your customers message you on WhatsApp, call you, and find you on Google — without you chasing anyone.</p>
-            <p className="hero-actions"><a className="primary-button" href="/#packages">See packages — from NPR 14,999 <ArrowUpRight size={16} /></a><a className="secondary-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></p>
-            <p className="hero-note">Based in Kathmandu, Nepal · Websites in 1–3 weeks · 50% advance, 50% on launch</p>
+            <p className="hero-copy hero-actions"><a className="primary-button" href="/pricing">See packages — from NPR 14,999 <ArrowUpRight size={17} /></a><a className="text-link" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></p>
+            <p className="hero-small">Based in Kathmandu, Nepal · Websites in 1–3 weeks · 50% advance, 50% on launch</p>
           </div>
           <a className="round-link" href="/about" aria-label="Explore KodeAxis"><ArrowDownRight size={25} /></a>
         </div>
         <div className="hero-meta">
-          <span>PACKAGES FROM <b>NPR 14,999</b></span>
-          <span>KATHMANDU, NEPAL <span className="nepal-mark">◢</span></span>
+          <span>TECHNOLOGY <b>·</b> CREATIVITY <b>·</b> GROWTH</span>
+          <span>BASED IN KATHMANDU, NEPAL <span className="nepal-mark">◢</span></span>
         </div>
       </div>
       <div className="hero-orbit orbit-one" />
@@ -210,14 +210,14 @@ function Intro() {
         <div className="section-kicker"><span>ABOUT KODEAXIS</span><i /></div>
         <div className="intro-main">
           <p className="overline">About KodeAxis</p>
-          <h2>Building Technology. <em>Empowering People. Growing Businesses.</em></h2>
+          <h2>Technology. <em>Creativity. Growth.</em></h2>
           <div className="about-text">
-            <p>KodeAxis is a Nepal-based technology company focused on building digital solutions, providing creative services, and creating opportunities through technology and education.</p>
-            <p>We help businesses establish their digital presence, develop useful web applications, improve their brand communication, and adopt modern digital tools.</p>
+            <p>KodeAxis is a Nepal-based technology and digital innovation company helping businesses turn ideas into practical digital solutions.</p>
+            <p>Our services bring together web and app development, AI and business automation, creative production, digital marketing, and digital advertising.</p>
             <p>Beyond technology services, we believe in sharing knowledge and making practical digital skills accessible to people who want to learn, grow, and build their own opportunities.</p>
-            <p>We approach every project with curiosity, practical thinking, and a commitment to creating solutions that serve real needs. We are building KodeAxis step by step, through real projects, continuous learning, and meaningful collaboration.</p>
+            <p>Our delivery approach brings together the technical, creative, and marketing capabilities required for each project. We begin by understanding each client’s goals, then recommend a practical scope, build the solution, and provide ongoing support where agreed.</p>
           </div>
-          <div className="about-areas"><span>TECHNOLOGY</span><span>EDUCATION</span><span>BUSINESS</span></div>
+          <div className="about-areas"><span>SOFTWARE</span><span>AI & AUTOMATION</span><span>CREATIVE & GROWTH</span></div>
           <div className="about-actions">
             <a className="primary-button" href="/services">Explore Our Services <ArrowUpRight size={17} /></a>
             <a className="text-link" href="/contact">Contact Us <ArrowUpRight size={16} /></a>
@@ -225,7 +225,7 @@ function Intro() {
         </div>
         <div className="intro-side">
           <div className="side-number">K<span>/</span>A</div>
-          <p>BUILD USEFUL TECHNOLOGY.<br />SHARE KNOWLEDGE.<br />CREATE OPPORTUNITIES<br />FOR GROWTH.</p>
+          <p>BUILD DIGITAL SOLUTIONS.<br />MAKE WORK SMARTER.<br />HELP BUSINESSES<br />MOVE FORWARD.</p>
         </div>
       </div>
     </section>
@@ -309,66 +309,19 @@ function Values() {
 }
 
 const divCards = [
-  { art: "tech", icon: Code2, name: "KodeAxis Technology", tag: "Building Digital Solutions.", href: "/services#technology",
-    text: "Developing digital products and providing technology services that help businesses and individuals solve real-world problems.",
-    areas: ["Website Development", "Web Application Development", "UI/UX Design", "Software Solutions", "AI & Business Automation"],
-    goal: "Build practical, reliable, and user-friendly digital solutions that make everyday work easier and create new opportunities." },
-  { art: "academy", icon: GraduationCap, name: "KodeAxis Academy", tag: "Learning Skills. Building Futures.", href: "/academy",
-    text: "Practical education and digital skill development, helping students, beginners, and aspiring professionals prepare for opportunities in the technology industry.",
-    areas: ["Web Development Training", "Programming Education", "UI/UX Design Learning", "Digital Skills Development", "Project-Based Learning", "Online Educational Resources"],
-    goal: "Make technology education accessible and help learners develop practical skills through structured learning and real-world projects." },
-  { art: "biz", icon: Briefcase, name: "KodeAxis Business", tag: "Supporting Businesses. Creating Opportunities.", href: "/services#business",
-    text: "Helping entrepreneurs, startups, and organizations develop their ideas, improve their operations, and explore digital business opportunities.",
-    areas: ["Digital Business Solutions", "Business Digitalization", "Startup & Product Development", "Digital Marketing Strategy", "AI & Workflow Automation", "Business Growth Support"],
-    goal: "Help businesses identify opportunities, adopt useful technologies, and build sustainable digital operations." }
+  { art: "tech", live: true, status: "PROJECTS OPEN", icon: Code2, name: "KodeAxis Technology", tag: "Build Digital Products.", href: "/services#technology",
+    text: "We design and develop websites, web applications, mobile apps, and custom software for businesses that need reliable digital tools.",
+    areas: ["Business & E-commerce Websites", "Web Applications & Dashboards", "Mobile App Development", "UI/UX Design"],
+    goal: "Build useful digital products around real customer and business needs." },
+  { art: "academy", live: true, status: "PROJECTS OPEN", icon: Palette, name: "KodeAxis Creative & Growth", tag: "Create. Communicate. Grow.", href: "/services#marketing",
+    text: "We help brands communicate clearly through creative production, social media management, and paid digital campaigns.",
+    areas: ["AI Promotional Videos", "Graphic & Brand Design", "Social Media Management", "Digital Advertising"],
+    goal: "Help businesses present their value and reach the right audience." },
+  { art: "biz", live: true, status: "PROJECTS OPEN", icon: Briefcase, name: "KodeAxis Business Solutions", tag: "Make Business Work Smarter.", href: "/services#business",
+    text: "We connect technology, AI, and automation to simplify operations and support better business workflows.",
+    areas: ["AI Assistants & Chatbots", "Workflow Automation", "CRM & System Integration", "Business Digitalization"],
+    goal: "Reduce repetitive work and help businesses use technology more effectively." }
 ];
-
-const packages = [
-  { name: "Starter", price: "NPR 14,999", time: "1–2 weeks", tagline: "For a new business that needs to look real online.",
-    items: ["Up to 5 pages", "Mobile-first design", "WhatsApp + call buttons", "Contact form", "Google Maps", "Basic SEO", "30 days support"] },
-  { name: "Business", price: "NPR 24,999", time: "2–3 weeks", popular: true, tagline: "For a growing business that wants enquiries, not just a website.",
-    items: ["Up to 10 pages", "Editable CMS/blog", "Enquiry form that emails you", "Google Business Profile setup help", "SEO basics", "45 days support"] },
-  { name: "Growth / Custom", price: "NPR 44,999", time: "3–5 weeks", tagline: "For online selling, booking, or custom features.",
-    items: ["E-commerce or custom features", "Booking or eSewa/Khalti payments", "Dashboards", "Quoted after a short call"] }
-];
-const howItWorks = [
-  ["Message us", "Tell us about your business on WhatsApp. Free, no obligation."],
-  ["We plan and quote", "Fixed price before we start. No surprise costs."],
-  ["We build", "You see progress and give feedback."],
-  ["Launch + support", "Your site goes live, and we stay around for support."]
-];
-
-function Packages() {
-  return (
-    <section className="values section-pad" id="packages">
-      <div className="container">
-        <div className="section-kicker"><span>WEBSITE PACKAGES</span><i /></div>
-        <p className="overline">Clear prices, no surprises</p>
-        <h2>Website packages <em>from NPR 14,999.</em></h2>
-        <p className="heading-note">Found on Google with basic SEO and Maps setup, enquiries on WhatsApp with one-tap buttons, fast on any phone, and easy for you to update with the Business package.</p>
-        <div className="grid3">
-          {packages.map(pkg => (
-            <article className="value-card package-card" key={pkg.name}>
-              {pkg.popular && <span className="status-tag">MOST POPULAR</span>}
-              <h3>{pkg.name}</h3>
-              <p className="package-price">starting {pkg.price}</p>
-              <p><b>{pkg.time}</b> · {pkg.tagline}</p>
-              <ul>{pkg.items.map(item => <li key={item}>{item}</li>)}</ul>
-              <a className="primary-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={15} /></a>
-            </article>
-          ))}
-        </div>
-        <p className="heading-note" style={{ marginTop: 28 }}>Payment: 50% advance to start, 50% on launch. Domain and hosting charged separately at cost — no markup, accounts in your name.</p>
-        <p className="overline" style={{ marginTop: 48 }}>How it works</p>
-        <div className="why-grid" style={{ marginTop: 20 }}>
-          {howItWorks.map(([title, text], i) => (
-            <article className="value-card" key={title}><span className="step-number">{String(i + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Divisions() {
   return (
@@ -377,13 +330,13 @@ function Divisions() {
         <div className="section-kicker"><span>OUR DIVISIONS</span><i /></div>
         <p className="overline">One connected ecosystem</p>
         <h2>Our three <em>divisions.</em></h2>
-        <p className="heading-note">KodeAxis brings together technology, education, and business under one connected ecosystem. Each division has a distinct purpose, but all three share one goal: creating opportunities through technology, knowledge, and innovation. Website services are available now; Academy and Business are planned divisions that we are preparing to launch.</p>
+        <p className="heading-note">KodeAxis connects technology, creative production, digital growth, and business solutions. KodeAxis Academy remains a future education initiative, separate from our current commercial service catalogue.</p>
         <div className="dv-grid">
-          {divCards.map(({ art, icon: Icon, name, tag, href, text, areas, goal }) => (
+          {divCards.map(({ art, live, status, icon: Icon, name, tag, href, text, areas, goal }) => (
             <article className="dv-card" key={name}>
               <div className={`dv-art ${art}`}><Icon size={44} strokeWidth={1.3} /></div>
               <div className="dv-body">
-                {name !== "KodeAxis Technology" && <span className="status-tag">COMING SOON · IN PLANNING</span>}
+                <span className={`status-tag ${live ? "live" : ""}`}>{status || "COMING SOON · IN PLANNING"}</span>
                 <h3>{name}</h3>
                 <p className="dv-tagline">{tag}</p>
                 <p>{text}</p>
@@ -395,8 +348,8 @@ function Divisions() {
           ))}
         </div>
         <div className="ecosystem">
-          <p>Technology creates solutions. Education develops skills. Business turns ideas into opportunities.</p>
-          <p style={{ fontWeight: 500, fontSize: 14, marginTop: 10 }}>Together, these three divisions represent the long-term direction of KodeAxis.</p>
+          <p>Technology builds solutions. Creativity communicates value. Business systems make work smarter.</p>
+          <p style={{ fontWeight: 500, fontSize: 14, marginTop: 10 }}>Together, these capabilities support connected digital growth for businesses across Nepal.</p>
         </div>
       </div>
     </section>
@@ -435,38 +388,52 @@ function WhyChoose() {
   );
 }
 
+const technologyGroups = [
+  { title: "Frontend Development", items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"] },
+  { title: "Backend & APIs", items: ["Node.js", "Python", "REST APIs", "Server-side development"] },
+  { title: "Databases & Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
+  { title: "Cloud & Deployment", items: ["Cloudflare", "Vercel", "GitHub", "Cloud hosting"] },
+  { title: "Design & Development Tools", items: ["Figma", "Visual Studio Code", "Git", "Postman"] },
+  { title: "AI & Automation", items: ["AI API integration", "Python automation", "Workflow automation", "AI-powered applications"] }
+];
+
+function TechnologyStack() {
+  return (
+    <section className="tech-stack section-pad" id="technologies">
+      <div className="container">
+        <div className="section-kicker"><span>OUR TECHNOLOGY TOOLKIT</span><i /></div>
+        <p className="overline">The tools behind useful digital products</p>
+        <h2>Technologies <em>we use.</em></h2>
+        <p className="heading-note">We select technologies according to each project's goals, complexity, performance needs, and long-term maintenance requirements. The right tools matter more than following trends.</p>
+        <div className="technology-grid">
+          {technologyGroups.map(group => (
+            <article className="technology-card" key={group.title}>
+              <h3>{group.title}</h3>
+              <div className="technology-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div>
+            </article>
+          ))}
+        </div>
+        <p className="technology-note">Technology choices vary by project. We recommend and use the tools that best fit the agreed scope and requirements.</p>
+      </div>
+    </section>
+  );
+}
+
 function Team() {
   return (
     <section className="mission section-pad" id="team">
       <div className="container">
-        <div className="section-kicker"><span>TEAM & LEADERSHIP</span><i /></div>
-        <p className="overline">Driven by ideas. United by innovation.</p>
-        <h2>Our team & <em>leadership.</em></h2>
-        <p className="heading-note">KodeAxis is built by people who believe in technology, creativity, continuous learning, and the power of practical ideas. We bring together different skills and perspectives to develop digital solutions, explore new opportunities, and create meaningful work.</p>
-        <div className="team-grid">
-          <div>
-            <div className="founder-photo">{FOUNDER_PHOTO ? <img src={FOUNDER_PHOTO} alt="Anish Basnet, Founder and CEO of KodeAxis" /> : "AB"}</div>
-            <p className="founder-role">FOUNDER & CEO</p>
-            <p className="founder-name">Anish Basnet</p>
-          </div>
-          <div className="team-text">
-            <p>The founder of KodeAxis, focused on building a technology-driven company that connects digital solutions, education, and business opportunities.</p>
-            <p>His direction is centered on innovation, practical problem-solving, continuous learning, and creating technology that delivers real value.</p>
-            <h3>Our working philosophy</h3>
-            <p>We believe a strong company is built through responsibility, collaboration, and a shared commitment to quality. Our approach focuses on:</p>
-            <ul>
-              <li>Taking ownership of responsibilities.</li>
-              <li>Learning and improving continuously.</li>
-              <li>Working collaboratively.</li>
-              <li>Solving problems through practical thinking.</li>
-              <li>Maintaining transparency and accountability.</li>
-            </ul>
-            <h3>Growing together</h3>
-            <p>KodeAxis is growing step by step. We aim to bring together talented developers, designers, creative professionals, educators, and business-minded individuals who share our vision.</p>
-            <p><b>Good ideas start conversations. Great teams turn them into reality.</b></p>
-            <a className="primary-button" href="/contact">Work With Us <ArrowUpRight size={17} /></a>
-          </div>
+        <div className="section-kicker"><span>HOW WE WORK</span><i /></div>
+        <p className="overline">A practical, collaborative approach</p>
+        <h2>Built around <em>your goals.</em></h2>
+        <p className="heading-note">Every project starts with understanding the problem. We bring together the skills and tools required for the work, keep communication clear, and focus on delivering a useful result.</p>
+        <div className="value-grid">
+          <article className="value-card"><Target size={24} strokeWidth={1.5} /><h3>Understand</h3><p>We clarify your goals, users, requirements, and priorities before recommending a solution.</p></article>
+          <article className="value-card"><Code2 size={24} strokeWidth={1.5} /><h3>Build</h3><p>We design and develop around the agreed scope, with attention to usability, performance, and reliability.</p></article>
+          <article className="value-card"><Users size={24} strokeWidth={1.5} /><h3>Collaborate</h3><p>We value clear communication, shared responsibility, and the right expertise for each project.</p></article>
+          <article className="value-card"><RefreshCw size={24} strokeWidth={1.5} /><h3>Improve</h3><p>We test, refine, and support solutions according to the project agreement.</p></article>
         </div>
+        <div style={{ marginTop: 32 }}><a className="primary-button" href="/contact">Work With KodeAxis <ArrowUpRight size={17} /></a></div>
       </div>
     </section>
   );
@@ -536,12 +503,13 @@ function Services() {
             <p className="overline">Capabilities</p>
             <h2>Good work starts<br />with <em>the right approach.</em></h2>
           </div>
-          <p className="heading-note">Website packages start at NPR 14,999. Message us on WhatsApp at {WHATSAPP_DISPLAY} for a fixed quote.</p>
+          <p className="heading-note">A coordinated set of digital services for businesses across Nepal, from software development and AI automation to creative production and marketing.</p>
         </div>
         <div className="service-grid">
-          {services.map(({ icon: Icon, number, href, title, description, items }) => (
+          {services.map(({ icon: Icon, number, href, status, title, description, items }) => (
             <a className="service-card" href={href} key={number}>
               <div className="service-top"><span>{number}</span><Icon size={22} strokeWidth={1.5} /></div>
+              <em className={`status-tag ${status.startsWith("NOW") || status.startsWith("SELECTED") ? "live" : ""}`}>{status}</em>
               <h3>{title}</h3>
               <p>{description}</p>
               <ul>{items.map(item => <li key={item}><Check size={13} />{item}</li>)}</ul>
@@ -571,10 +539,9 @@ function Work() {
               <div className={`project-art ${project.visual}`}>
                 <div className={project.image ? "art-window shot" : "art-window"}>
                   <div className="art-bar"><i /><i /><i /></div>
-                  {project.image && <img src={project.image} alt={`${project.name} website preview`} loading="lazy" />}
+                  {project.image && <img src={project.image} alt={`${project.name} website preview`} width={project.imageSize[0]} height={project.imageSize[1]} loading="lazy" />}
                   {!project.image && project.visual === "education" && <div className="edu-art"><span>LEARN<br />WITHOUT<br /><b>LIMITS.</b></span><div className="art-block" /></div>}
                   {!project.image && project.visual === "tiffin" && <div className="tiffin-art"><div className="plate"><span /><span /><span /></div><b>YOUR<br />TIFFIN</b></div>}
-                  {!project.image && project.visual === "business" && <div className="business-art"><div className="water-drop">J</div><span>PURE WATER.<br /><b>BETTER LIVING.</b></span></div>}
                 </div>
                 <span className="art-index">{project.number} / 02</span>
               </div>
@@ -595,13 +562,15 @@ function Work() {
   );
 }
 
+const groupStatus = { "Website development": "PROJECTS OPEN", "Web application development": "PROJECTS OPEN", "UI/UX design": "PROJECTS OPEN", "Mobile app development": "PROJECTS OPEN", "Social media management": "PROJECTS OPEN", "Digital advertising": "PROJECTS OPEN", "Social media graphic design": "PROJECTS OPEN", "Brand identity": "PROJECTS OPEN", "Creative video production": "PROJECTS OPEN" };
+
 function Division({ d }) {
   return (
     <section className={`approach section-pad ${d.alt ? "alt" : ""}`} id={d.id}>
       <div className="container approach-grid">
         <div>
           <div className="section-kicker"><span>{d.kicker}</span><i /></div>
-          {["academy", "business", "marketing"].includes(d.id) && <span className="status-tag">COMING SOON · IN PLANNING</span>}
+          {!d.noStatus && <span className={`status-tag ${d.live ? "live" : ""}`}>{d.status || "COMING SOON · IN PLANNING"}</span>}
           <p className="overline">{d.label}</p>
           <h2>{d.title[0]}<br /><em>{d.title[1]}</em></h2>
           <p className="approach-copy">{d.intro}</p>
@@ -612,6 +581,7 @@ function Division({ d }) {
             <div className="step" key={title}>
               <span className="step-number">{String(i + 1).padStart(2, "0")}</span>
               <div>
+                {!d.noGroupStatus && groupStatus[title] && <span className={`status-tag ${groupStatus[title].startsWith("NOW") || groupStatus[title] === "AVAILABLE" || groupStatus[title].startsWith("PROJECTS") ? "live" : ""}`}>{groupStatus[title]}</span>}
                 <h3>{title}</h3>
                 <p className="step-lead">{desc}</p>
                 <ul>{items.map(item => {
@@ -628,25 +598,10 @@ function Division({ d }) {
   );
 }
 
-const helpWith = ["Website & Application Development", "UI/UX Design", "Digital Marketing", "Graphic & Brand Design", "Technology Training", "Business Solutions", "Partnerships & Collaboration", "General Enquiries"];
+const helpWith = ["Web & App Development", "AI & Business Automation", "Creative Design & Video", "Digital Marketing & Social Media", "Digital Advertising", "Business Solutions", "Website Maintenance & Support", "General Enquiry"];
 
 function Contact() {
-  const [status, setStatus] = useState("idle");
-  async function submit(e) {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target).entries());
-    if (!FORM_ENDPOINT) {
-      const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("KodeAxis enquiry: " + data.service)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-    setStatus("sending");
-    try {
-      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error();
-      setStatus("sent"); e.target.reset();
-    } catch { setStatus("error"); }
-  }
+  const { status, errors, message, submit, edited } = useEnquiry("contact", d => `Thank you, ${d.name}. Your enquiry has been sent to KodeAxis. We'll reply to ${d.email} during our business hours (Sunday to Friday, 9:00 AM to 5:00 PM Nepal time).`);
   const socials = Object.entries(SOCIALS).filter(([, url]) => url);
   return (
     <section className="contact2 section-pad" id="contact">
@@ -657,8 +612,8 @@ function Contact() {
         <p className="heading-note">Whether you're a business looking for digital solutions, an entrepreneur with a new idea, or someone interested in working with us, we'd love to hear from you. Meaningful projects begin with good conversations. Tell us what you're planning, what challenges you're facing, or what you'd like to build.</p>
         <div className="contact-grid">
           <div>
-            <div className="info-card"><b>WHATSAPP</b><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{WHATSAPP_DISPLAY}</a></div>
             <div className="info-card"><b>EMAIL</b><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
+            {WHATSAPP_NUMBER && <div className="info-card"><b>WHATSAPP</b><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I'd like a website for my business.")}`} target="_blank" rel="noreferrer">Chat on WhatsApp<br />+977 9701854221</a></div>}
             <div className="info-card"><b>LOCATION</b><span>Kathmandu, Nepal</span></div>
             <div className="info-card"><b>WORKING HOURS</b><span>Sunday – Friday<br />9:00 AM – 5:00 PM (Nepal Time)</span></div>
             <p className="overline" style={{ marginTop: 26 }}>What can we help you with?</p>
@@ -668,29 +623,28 @@ function Contact() {
               <div className="social-row">{socials.map(([n, url]) => <a key={n} href={url} target="_blank" rel="noreferrer">{n.toUpperCase()}</a>)}</div>
             </>}
           </div>
-          <form className="enquiry" onSubmit={submit}>
+          <form className="enquiry" onSubmit={submit} onChange={edited} noValidate aria-busy={status === "sending"}>
             <h3>Send us a message</h3>
             <p className="form-note">Use the form to tell us about your project.</p>
+            <Honeypot />
             <div className="two">
-              <label>Full name<input name="name" required /></label>
-              <label>Email address<input name="email" type="email" required /></label>
+              <label>Full name<input name="name" required maxLength={100} autoComplete="name" /><FieldError text={errors.name} /></label>
+              <label>Email address<input name="email" type="email" required maxLength={254} autoComplete="email" /><FieldError text={errors.email} /></label>
             </div>
             <div className="two">
-              <label>Phone number (optional)<input name="phone" type="tel" /></label>
-              <label>Company or organization (optional)<input name="company" /></label>
+              <label>Phone number (optional)<input name="phone" type="tel" maxLength={30} autoComplete="tel" /><FieldError text={errors.phone} /></label>
+              <label>Company or organization (optional)<input name="company" maxLength={120} autoComplete="organization" /><FieldError text={errors.company} /></label>
             </div>
             <div className="two">
               <label>Service required<select name="service" required defaultValue="">
                 <option value="" disabled>Select a service</option>
                 {helpWith.map(h => <option key={h}>{h}</option>)}
-              </select></label>
-              <label>Project budget (optional)<input name="budget" /></label>
+              </select><FieldError text={errors.service} /></label>
+              <label>Project budget (optional)<input name="budget" maxLength={60} /><FieldError text={errors.budget} /></label>
             </div>
-            <label>Project details<textarea name="details" required /></label>
-            <button className="primary-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Send Message"} <ArrowUpRight size={17} /></button>
-            {status === "sent" && <p className="form-note">Thank you. Your message has been sent and we'll reply soon.</p>}
-            {status === "error" && <p className="form-note">Something went wrong. Please email us at {CONTACT_EMAIL}.</p>}
-            {!FORM_ENDPOINT && <p className="form-note">Sending opens your email app with the message ready to send.</p>}
+            <label>Project details<textarea name="details" required minLength={10} maxLength={3000} /><FieldError text={errors.details} /></label>
+            <button className="primary-button" type="submit" disabled={status === "sending" || status === "sent"}>{status === "sending" ? "Sending..." : status === "sent" ? "Message Sent" : "Send Message"} <ArrowUpRight size={17} /></button>
+            <FormMessage status={status} message={message} />
           </form>
         </div>
         <div className="cta-row">
@@ -703,20 +657,20 @@ function Contact() {
 
 function Footer() {
   const socials = Object.entries(SOCIALS).filter(([, u]) => u);
-  const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Packages", "/#packages"], ["Our Projects", "/projects"], ["FAQ", "/faq"], ["Contact Us", "/contact"]];
-  const svc = [["Website Development", "/services/website-development"], ["Web Application Development", "/services/web-application-development"], ["UI/UX Design", "/services/ui-ux-design"], ["Digital Marketing", "/services/digital-marketing"], ["Graphic & Brand Design", "/services#marketing"], ["Education & Training", "/academy"], ["Business Solutions", "/services#business"]];
+  const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Pricing", "/pricing"], ["Our Projects", "/projects"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
+  const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
   return (
     <footer className="ft">
       <div className="container">
         <div className="ft-grid">
           <div className="ft-brand">
             <Logo light />
-            <p className="ft-tag">Build. Learn. Grow.</p>
-            <p>Building digital solutions, empowering people through education, and helping businesses grow through technology and innovation.</p>
+            <p className="ft-tag">Technology. Creativity. Growth.</p>
+            <p>We build digital solutions that move businesses forward through technology, creativity, and practical innovation.</p>
           </div>
           <div>
             <h4>QUICK LINKS</h4>
-            <ul>{quick.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
+            <ul>{quick.filter(([, h]) => !hiddenPaths.includes(h)).map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
           </div>
           <div>
             <h4>OUR SERVICES</h4>
@@ -726,16 +680,16 @@ function Footer() {
           </div>
           <div className="ft-contact">
             <h4>CONTACT INFORMATION</h4>
-            <p><b>WhatsApp:</b><br /><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{WHATSAPP_DISPLAY}</a></p>
             <p><b>Email:</b><br /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+            <p><b>WhatsApp:</b><br /><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">+977 9701854221</a></p>
             <p><b>Location:</b><br />Kathmandu, Nepal</p>
             <h4 className="sub">FOLLOW US</h4>
-            {socials.length ? <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n.toUpperCase()}</a>)}</div> : <p><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message us on WhatsApp</a></p>}
+            {socials.length ? <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n.toUpperCase()}</a>)}</div> : null}
           </div>
         </div>
         <div className="ft-bottom">
           <span>© {new Date().getFullYear()} KodeAxis. All Rights Reserved.</span>
-          <span className="ft-tag">Build. Learn. Grow.</span>
+          <span className="ft-tag">Technology. Creativity. Growth.</span>
           <nav><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/cookies">Cookie Policy</a><button className="linklike" onClick={() => window.dispatchEvent(new Event("kodeaxis:cookie-settings"))}>Cookie Preferences</button></nav>
         </div>
       </div>
@@ -743,11 +697,78 @@ function Footer() {
   );
 }
 
+const offerItems = ["Responsive design", "Business-focused content structure", "Contact and WhatsApp integration", "Basic SEO setup", "Analytics setup", "Launch support"];
+
+const websiteTypes = [
+  ["Business Websites", "Professional websites that introduce your company, services, and brand.", "PROJECTS OPEN"],
+  ["Portfolio Websites", "Personal and professional portfolios to showcase skills, projects, and achievements.", "PROJECTS OPEN"],
+  ["Landing Pages", "Focused pages designed to promote products, services, or campaigns.", "PROJECTS OPEN"],
+  ["E-commerce Websites", "Online stores with product catalogues, checkout, payments, and order management, scoped per project.", "BY ASSESSMENT"]
+];
+
+const packages = [
+  { name: "Starter", price: "Starting NPR 14,999", tagline: "For a new business that needs to look real online. 1–2 weeks.", items: ["Up to 5 pages", "Mobile-first design", "WhatsApp + call buttons", "Contact form", "Google Maps", "Basic SEO", "30 days support"] },
+  { name: "Business", price: "Starting NPR 24,999", rec: true, flag: "MOST POPULAR", tagline: "For a growing business that wants enquiries, not just a website. 2–3 weeks.", items: ["Up to 10 pages", "Editable CMS/blog", "Enquiry form that emails you", "Google Business Profile setup help", "SEO basics", "45 days support"] },
+  { name: "Growth / Custom", price: "Starting NPR 44,999", tagline: "For online selling, booking, or custom features. 3–5 weeks.", items: ["E-commerce or custom features", "Booking systems", "eSewa/Khalti payments", "Dashboards", "Quoted after a short call"] }
+];
+const pricingTerms = ["Package prices are starting rates; final quotes depend on scope and are confirmed before work begins.", "Payment: 50% advance to start, 50% on launch.", "Domain and hosting are charged separately at cost — no markup, and accounts are set up in your name.", "Two reasonable revision rounds are included for standard project scopes, as specified in the proposal.", "Additional features or work outside the agreed scope are quoted separately.", "Advertising spend, if any, is paid separately by the client; campaign results are not guaranteed.", "Applicable taxes are stated on the quotation or invoice."];
+
+function LaunchOffer() {
+  return (
+    <section className="mission section-pad" id="offer">
+      <div className="container">
+        <span className="status-tag live">PROJECTS OPEN</span>
+        <p className="overline">Website packages</p>
+        <h2>Websites that get you <em>enquiries.</em></h2>
+        <p className="heading-note">Found on Google, enquiries on WhatsApp, fast on any phone. Fixed package prices before we start — 50% advance, 50% on launch. Message us on WhatsApp and tell us what you sell; we will reply with a fixed quote.</p>
+        <div className="why-grid" style={{ marginTop: 32 }}>{websiteTypes.map(([t, d, st]) => <article className="value-card" key={t}><span className={`status-tag ${st === "PROJECTS OPEN" ? "live" : ""}`} style={{ justifySelf: "start", margin: 0 }}>{st}</span><h3>{t}</h3><p>{d}</p></article>)}</div>
+        <div className="pkg-grid">
+          {packages.map(pk => (
+            <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>
+              {pk.flag && <span className="pkg-flag">{pk.flag}</span>}
+              <h3>{pk.name}</h3>
+              <span className="offer-npr">{pk.price}</span>
+              {pk.tagline && <p className="pkg-tagline">{pk.tagline}</p>}
+              <ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
+              <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I am interested in the ${pk.name} package (${pk.price}).`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={17} /></a>
+            </article>
+          ))}
+        </div>
+        <div className="pkg-terms"><b>COMMERCIAL TERMS</b><ul>{pricingTerms.slice(0, 4).map(x => <li key={x}>{x}</li>)}</ul><p><a className="text-link" href="/pricing">View full service pricing <ArrowUpRight size={15} /></a></p></div>
+      </div>
+    </section>
+  );
+}
+
+const pricingSections = [
+  { title: "Website Packages", rows: [["Starter package (up to 5 pages)", "Starting NPR 14,999"], ["Business package (up to 10 pages)", "Starting NPR 24,999"], ["Growth / Custom package", "Starting NPR 44,999"], ["Website redesign", "Quoted after a short call"], ["Basic maintenance", "NPR 3,000/month"], ["Standard maintenance", "NPR 5,000/month"]] },
+  { title: "App Development", rows: [["App UI/UX design", "NPR 20,000+"], ["Android MVP", "NPR 150,000+"], ["Cross-platform application", "NPR 200,000+"], ["Business mobile application", "NPR 200,000+"], ["E-commerce application", "NPR 250,000+"], ["Custom mobile application", "NPR 250,000+"], ["App maintenance", "NPR 8,000/month"]] },
+  { title: "AI & Business Automation", rows: [["Basic FAQ chatbot", "NPR 20,000+"], ["AI knowledge-base chatbot", "NPR 40,000+"], ["Lead management automation", "NPR 25,000+"], ["Email automation", "NPR 10,000+"], ["Business workflow automation", "NPR 30,000+"], ["CRM automation / integration", "NPR 30,000+"], ["AI voice assistant", "NPR 75,000+"], ["Custom AI integration", "NPR 50,000+"], ["Advanced AI system", "NPR 100,000+"]] },
+  { title: "Creative Design & Video", rows: [["Social media graphic", "NPR 750"], ["Promotional poster", "NPR 1,500"], ["Logo design", "NPR 8,000+"], ["Basic AI video", "NPR 5,000+"], ["AI presenter video", "NPR 6,000+"], ["Product advertisement video", "NPR 8,000+"], ["Promotional video", "NPR 10,000+"], ["Brand introduction video", "NPR 15,000+"], ["Motion graphics", "NPR 12,000+"], ["Video editing", "NPR 2,500+"], ["Brand identity package", "NPR 25,000+"]] },
+  { title: "Digital Marketing & Social Media", rows: [["Social media account setup", "NPR 3,000"], ["Basic social media management", "NPR 12,000/month"], ["Standard social media management", "NPR 22,000/month"], ["Growth management", "NPR 35,000/month"], ["Content planning", "NPR 6,000/month"], ["Graphic content package", "NPR 6,000/month"], ["Monthly video content package", "NPR 15,000/month"]] },
+  { title: "Digital Advertising", rows: [["Meta Ads setup", "NPR 5,000"], ["Single campaign management", "NPR 6,000"], ["Monthly Meta Ads management", "NPR 12,000/month"], ["Multiple campaign management", "NPR 20,000/month"], ["Ad creative package", "NPR 6,000"], ["Pixel / conversion tracking setup", "NPR 7,000+"], ["Advertising strategy and audit", "NPR 10,000+"]] }
+];
+
+function PricingPage() {
+  return <>
+    <PageHead kicker="PRICING" title="Clear starting prices. Practical solutions." intro="Our pricing is designed for businesses in Nepal. These are starting rates for defined scopes; every project receives a written quotation before work begins." />
+    <section className="pricing-page section-pad" style={{ paddingTop: 20 }}>
+      <div className="container">
+        <div className="pricing-intro"><p><b>Ready to get your business online?</b> Message KodeAxis on WhatsApp and tell us what you sell. We will reply with a fixed quote — 50% advance, 50% on launch.</p><a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></div>
+        <div className="pricing-grid">{pricingSections.map(section => <article className="pricing-card" key={section.title}><h2>{section.title}</h2><div className="pricing-rows">{section.rows.map(([name, price]) => <div className="pricing-row" key={name}><span>{name}</span><b>{price}</b></div>)}</div></article>)}</div>
+        <div className="pricing-packages"><p className="overline">WEBSITE PACKAGES</p><h2>Choose your <em>starting point.</em></h2><div className="pkg-grid">{packages.map(pk => <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>{pk.flag && <span className="pkg-flag">{pk.flag}</span>}<h3>{pk.name}</h3><span className="offer-npr">{pk.price}</span>{pk.tagline && <p className="pkg-tagline">{pk.tagline}</p>}<ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul><a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I am interested in the ${pk.name} package (${pk.price}).`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={16} /></a></article>)}</div></div>
+        <div className="pkg-terms"><b>PRICING & PAYMENT TERMS</b><ul>{pricingTerms.map(x => <li key={x}>{x}</li>)}</ul><p>Final scope, quantities, revisions, timeline, support hours, and exclusions are confirmed in a written proposal or service agreement.</p></div>
+      </div>
+    </section>
+    <CtaBand text="Have a project in mind?" />
+  </>;
+}
+
 const svcPages = {
   "website-development": ["Website Development", "technology", [0]],
   "web-application-development": ["Web Application Development", "technology", [1]],
   "ui-ux-design": ["UI/UX Design", "technology", [2]],
-  "digital-marketing": ["Digital Marketing & Creative Services", "marketing", [0, 1, 2]]
+  "digital-marketing": ["Digital Marketing & Creative Services", "marketing", [0, 1, 2, 3, 4]]
 };
 
 function PageHead({ kicker, title, intro, children }) {
@@ -767,8 +788,8 @@ function CtaBand({ text }) {
   return (
     <section className="mission section-pad" style={{ paddingTop: 0 }}>
       <div className="container"><div className="cta-row">
-        <p><b>{text || "Ready to get your business online?"}</b> Message KodeAxis on WhatsApp and tell us what you sell. We'll reply with a fixed quote.</p>
-        <a className="primary-button" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={17} /></a>
+        <p><b>{text || "Ready to get your business online?"}</b> Message KodeAxis on WhatsApp and tell us what you sell. We will reply with a fixed quote.</p>
+        <span style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}><a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={17} /></a><a className="text-link" href="/pricing">See packages — from NPR 14,999 <ArrowUpRight size={16} /></a></span>
       </div></div>
     </section>
   );
@@ -778,11 +799,14 @@ function ServicePage({ slug }) {
   const [name, did, idx] = svcPages[slug];
   const d = divisions.find(x => x.id === did);
   const groups = idx.map(i => d.groups[i]);
-  const dd = { ...d, id: slug, alt: false, kicker: "SERVICE DETAILS", label: name, title: [name, "with KodeAxis."], intro: groups[0][1], approach: d.approach };
+  const dd = { ...d, id: slug, alt: false, kicker: "SERVICE DETAILS", label: name, title: [name, "with KodeAxis."], intro: groups[0][1], approach: d.approach, noStatus: true, noGroupStatus: true };
+  const isLive = slug === "website-development";
   return <>
     <PageHead kicker="SERVICES" title={name} intro={groups[0][1]}>
+      <span className={`status-tag ${isLive || slug === "digital-marketing" ? "live" : ""}`}>{isLive ? "PROJECTS OPEN" : slug === "digital-marketing" ? "PROJECTS OPEN" : "PROJECTS OPEN BY ASSESSMENT"}</span>
       <div className="social-row">{Object.entries(svcPages).filter(([k]) => k !== slug).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}</div>
     </PageHead>
+    {isLive && <LaunchOffer />}
     <Division d={dd} />
     <CtaBand />
   </>;
@@ -861,6 +885,7 @@ const collab = [
 function CareersPage() {
   return <>
     <PageHead kicker="CAREERS" title="Careers at KodeAxis" intro="Build your skills. Create something meaningful. At KodeAxis, we believe great ideas become valuable when people work together to build them. We are building a technology-driven company focused on digital solutions, education, and business innovation, and we want to connect with motivated people who enjoy learning, solving problems, sharing ideas, and creating useful digital products.">
+      <span className="status-tag">COMING SOON</span>
       <div className="note-box">We are not advertising specific vacancies right now. Specific opportunities, responsibilities, compensation, and working arrangements will be communicated for each position.</div>
     </PageHead>
     <section className="values section-pad">
@@ -892,7 +917,7 @@ function CareersPage() {
             <h3>Join our network</h3>
             <p>Interested in working with KodeAxis? Send us your introduction, skills, experience, and portfolio.</p>
             <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-            <a className="primary-button" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Collaboration with KodeAxis")}`}>Apply / Get in Touch <ArrowUpRight size={17} /></a>
+            <a className="primary-button" href="/contact">Apply / Get in Touch <ArrowUpRight size={17} /></a>
           </div>
         </div>
       </div>
@@ -908,44 +933,70 @@ const partnerAreas = [
   ["Creative & Marketing Partnerships", "Collaborate on branding, graphic design, content creation, digital campaigns, and creative projects."]
 ];
 
-async function deliver(e, subject, setStatus, endpoint = FORM_ENDPOINT) {
-  e.preventDefault();
-  const form = e.target;
-  const data = Object.fromEntries(new FormData(form).entries());
-  if (data._hp) return;
-  delete data._hp;
-  if (!endpoint) {
-    const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject(data))}&body=${encodeURIComponent(body)}`;
-    return;
+const API_URL = "/api/contact";
+const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "id" + Date.now().toString(16) + Math.random().toString(16).slice(2) + "0000000000");
+const GENERIC_ERROR = "We couldn't send your message right now. Please try again in a moment, or contact us on WhatsApp or at " + CONTACT_EMAIL + ".";
+
+// Sends a form to the secure backend (functions/api/contact.js). No email app is ever opened.
+function useEnquiry(formType, successText) {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState("");
+  const startedAt = useRef(Date.now());
+  const submissionId = useRef(newId());
+  const busy = useRef(false);
+  async function submit(e) {
+    e.preventDefault();
+    if (busy.current || status === "sent") return;
+    busy.current = true;
+    const form = e.target;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.formType = formType;
+    data.elapsed = Date.now() - startedAt.current;
+    data.submissionId = submissionId.current;
+    setStatus("sending"); setErrors({}); setMessage("");
+    try {
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      let body = {};
+      try { body = await res.json(); } catch {}
+      if (res.ok && body.ok) {
+        setStatus("sent"); setMessage(successText(data));
+        form.reset(); submissionId.current = newId(); startedAt.current = Date.now();
+      } else {
+        setStatus("error"); setErrors(body.errors || {});
+        setMessage(res.status === 400 || res.status === 429 ? (body.message || "Please check the form and try again.") : (body.message || GENERIC_ERROR));
+      }
+    } catch {
+      setStatus("error"); setMessage("We couldn't reach the server. Please check your internet connection and try again, or contact us on WhatsApp or at " + CONTACT_EMAIL + ".");
+    } finally { busy.current = false; }
   }
-  setStatus("sending");
-  try {
-    const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-    if (!res.ok) throw new Error();
-    setStatus("sent"); form.reset();
-  } catch { setStatus("error"); }
+  const edited = () => { if (status === "sent" || status === "error") { setStatus("idle"); setMessage(""); setErrors({}); } };
+  return { status, errors, message, submit, edited };
 }
 
+const FieldError = ({ text }) => text ? <small className="field-error" role="alert">{text}</small> : null;
+const FormMessage = ({ status, message }) => message ? <p className={`form-msg ${status === "sent" ? "ok" : "err"}`} role={status === "sent" ? "status" : "alert"}>{message}</p> : null;
+const Honeypot = () => <input name="_hp" tabIndex="-1" autoComplete="off" aria-hidden="true" className="hp" />;
+
+
 function PartnershipForm() {
-  const [status, setStatus] = useState("idle");
+  const { status, errors, message, submit, edited } = useEnquiry("partnership", d => `Thank you, ${d.name}. Your partnership enquiry has been sent to KodeAxis. We'll reply to ${d.email} soon.`);
   return (
-    <form className="enquiry" onSubmit={e => deliver(e, d => "KodeAxis partnership enquiry: " + d.category, setStatus)}>
+    <form className="enquiry" onSubmit={submit} onChange={edited} noValidate aria-busy={status === "sending"}>
       <h3>Discuss a partnership</h3>
+      <Honeypot />
       <div className="two">
-        <label>Organization or company name<input name="organization" required /></label>
-        <label>Contact person's name<input name="name" required /></label>
+        <label>Organization or company name<input name="organization" required maxLength={120} /><FieldError text={errors.organization} /></label>
+        <label>Contact person's name<input name="name" required maxLength={100} /><FieldError text={errors.name} /></label>
       </div>
       <div className="two">
-        <label>Email address<input name="email" type="email" required /></label>
-        <label>Partnership category<select name="category" required defaultValue=""><option value="" disabled>Select a category</option>{partnerAreas.map(([t]) => <option key={t}>{t}</option>)}</select></label>
+        <label>Email address<input name="email" type="email" required maxLength={254} /><FieldError text={errors.email} /></label>
+        <label>Partnership category<select name="category" required defaultValue=""><option value="" disabled>Select a category</option>{partnerAreas.map(([t]) => <option key={t}>{t}</option>)}</select><FieldError text={errors.category} /></label>
       </div>
-      <label>Website or portfolio URL (optional)<input name="website" type="url" placeholder="https://" /></label>
-      <label>Proposed collaboration details<textarea name="details" required /></label>
-      <button className="primary-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending..." : "Discuss a Partnership"} <ArrowUpRight size={17} /></button>
-      {status === "sent" && <p className="form-note">Thank you. Your message has been sent and we'll reply soon.</p>}
-      {status === "error" && <p className="form-note">Something went wrong. Please email us at {CONTACT_EMAIL}.</p>}
-      {!FORM_ENDPOINT && <p className="form-note">Sending opens your email app with the message ready to send.</p>}
+      <label>Website or portfolio URL (optional)<input name="website" type="url" placeholder="https://" maxLength={200} /><FieldError text={errors.website} /></label>
+      <label>Proposed collaboration details<textarea name="details" required minLength={10} maxLength={3000} /><FieldError text={errors.details} /></label>
+      <button className="primary-button" type="submit" disabled={status === "sending" || status === "sent"}>{status === "sending" ? "Sending..." : status === "sent" ? "Message Sent" : "Discuss a Partnership"} <ArrowUpRight size={17} /></button>
+      <FormMessage status={status} message={message} />
     </form>
   );
 }
@@ -983,21 +1034,19 @@ function PartnershipsPage() {
 }
 
 function Newsletter({ compact = false }) {
-  const [status, setStatus] = useState("idle");
+  const { status, errors, message, submit, edited } = useEnquiry("newsletter", () => "Thank you for subscribing.");
   return (
     <section className="values section-pad" id="subscribe" style={compact ? { paddingTop: 0 } : undefined}>
       <div className="container">
         {compact && <><p className="overline">Stay connected</p><h2>Ideas, insights & opportunities <em>in your inbox.</em></h2></>}
-        <form className="enquiry" style={{ maxWidth: 640, marginTop: compact ? 28 : 0 }} onSubmit={e => deliver(e, () => "Newsletter subscription request", setStatus, NEWSLETTER_ENDPOINT)}>
+        <form className="enquiry" style={{ maxWidth: 640, marginTop: compact ? 28 : 0 }} onSubmit={submit} onChange={edited} noValidate aria-busy={status === "sending"}>
           <h3>Subscribe to our newsletter</h3>
           <p className="form-note">Get useful information without unnecessary noise.</p>
-          <input name="_hp" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
-          <label>Email address<input name="email" type="email" placeholder="Enter your email" required /></label>
-          <button className="primary-button" type="submit" disabled={status === "sending"}>{status === "sending" ? "Subscribing..." : "Subscribe Now"} <ArrowUpRight size={17} /></button>
-          {status === "sent" && <p className="form-note">Thank you for subscribing.</p>}
-          {status === "error" && <p className="form-note">Something went wrong. Please email us at {CONTACT_EMAIL}.</p>}
+          <Honeypot />
+          <label>Email address<input name="email" type="email" placeholder="Enter your email" required maxLength={254} /><FieldError text={errors.email} /></label>
+          <button className="primary-button" type="submit" disabled={status === "sending" || status === "sent"}>{status === "sending" ? "Subscribing..." : status === "sent" ? "Subscribed" : "Subscribe Now"} <ArrowUpRight size={17} /></button>
+          <FormMessage status={status} message={message} />
           <p className="form-note">By subscribing, you agree to receive email updates from KodeAxis. You can unsubscribe at any time. See our <a href="/privacy">Privacy Policy</a>.</p>
-          {!NEWSLETTER_ENDPOINT && <p className="form-note">Subscribing opens your email app with a subscription request ready to send.</p>}
         </form>
       </div>
     </section>
@@ -1091,15 +1140,19 @@ function ResourcesPage() {
   </>;
 }
 
+const hiddenPaths = routes.filter(r => r.hidden).map(r => r.path);
+
 function Router({ path }) {
-  if (path === "/") return <><Hero /><Packages /><Divisions /><Services /><WhyChoose /><CtaBand /></>;
-  if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="A Nepal-based technology company connecting technology, education and business." /><Intro /><MissionVision /><Values /><Team /><Journey /></>;
-  if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="Websites for small businesses in Nepal, from NPR 14,999 — plus web applications, UI/UX design, digital marketing and business technology solutions.">
-    <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}</div></PageHead>
-    <Services /><Packages /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /></>;
+  if (hiddenPaths.includes(path)) return <NotFound />;
+  if (path === "/") return <><Hero /><LaunchOffer /><WhyChoose /><TechnologyStack /><Divisions /><CtaBand /></>;
+  if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="A Nepal-based technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
+  if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
+    <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/pricing">VIEW PRICING</a></div></PageHead>
+    <LaunchOffer /><Services /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /><CtaBand text="Ready to start your website project?" /></>;
   if (path.startsWith("/services/") && svcPages[path.slice(10)]) return <ServicePage slug={path.slice(10)} />;
   if (path === "/academy") return <><PageHead kicker="ACADEMY" title="KodeAxis Academy" intro="Practical, project-based technology education for students, beginners and aspiring professionals. Launching soon." /><Division d={byId("academy")} /><CtaBand text="Interested in learning with us?" /></>;
   if (path === "/projects") return <><PageHead kicker="PROJECTS" title="Our Projects" /><Work /></>;
+  if (path === "/pricing") return <PricingPage />;
   if (path === "/testimonials") return <TestimonialsPage />;
   if (path === "/resources") return <ResourcesPage />;
   if (path === "/newsletter") return <NewsletterPage />;

@@ -181,8 +181,8 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-grid" />
       <div className="container hero-content">
-        <div className="eyebrow"><span className="status-dot" /> WEBSITES FOR SMALL BUSINESSES IN NEPAL <span className="eyebrow-line" /></div>
-        <h1 className="hero-offer">Websites for small businesses in Nepal — <span>fast, affordable,</span> and built to get you enquiries.</h1>
+        <div className="eyebrow"><span className="status-dot" /> WEBSITES FOR BUSINESSES IN NEPAL <span className="eyebrow-line" /></div>
+        <h1 className="hero-offer">Websites for businesses in Nepal — <span>fast, affordable,</span> and built to get you enquiries.</h1>
         <div className="hero-bottom">
           <div>
             <p className="hero-copy">KodeAxis builds mobile-first websites for shops, restaurants, clinics, schools and service businesses. Your customers message you on WhatsApp, call you, and find you on Google — without you chasing anyone.</p>
@@ -845,7 +845,7 @@ const blogCats = [
   ["Business & Entrepreneurship", "Practical ideas for starting, managing, and growing businesses.", ["Starting a Business in Nepal", "Startup Development", "Business Automation", "Productivity", "Digital Transformation"]],
   ["Education & Career", "Resources for students, learners, and people building careers in technology.", ["Programming for Beginners", "Technology Career Guides", "Learning Resources", "Digital Skills", "Career Development"]]
 ];
-const plannedArticles = ["How to Start a Website for Your Business in Nepal", "Website vs Facebook Page: What Does Your Business Need?", "How AI Is Changing Small Businesses in Nepal", "A Beginner's Guide to Learning Web Development", "How Small Businesses Can Use Digital Marketing", "What Is UI/UX Design and Why Does It Matter?", "How to Start Learning Python from Zero", "Essential Digital Tools for Nepali Entrepreneurs"];
+const plannedArticles = ["How to Start a Website for Your Business in Nepal", "Website vs Facebook Page: What Does Your Business Need?", "How AI Is Changing Businesses in Nepal", "A Beginner's Guide to Learning Web Development", "How Businesses Can Use Digital Marketing", "What Is UI/UX Design and Why Does It Matter?", "How to Start Learning Python from Zero", "Essential Digital Tools for Nepali Entrepreneurs"];
 
 function BlogPage() {
   return <>
@@ -1104,7 +1104,7 @@ function TestimonialsPage() {
 
 const resourceGroups = [
   ["Technology Resources", "Practical materials for people learning and working with technology.", ["Web Development Beginner's Guide", "HTML & CSS Quick Reference", "JavaScript Learning Roadmap", "Python Beginner's Guide", "Git & GitHub Guide"]],
-  ["Business Resources", "Useful materials for entrepreneurs and small businesses.", ["Business Website Planning Checklist", "Digital Business Starter Guide", "Small Business Digitalization Checklist", "Startup Planning Template", "Business Productivity Guide"]],
+  ["Business Resources", "Useful materials for entrepreneurs and businesses of all sizes.", ["Business Website Planning Checklist", "Digital Business Starter Guide", "Business Digitalization Checklist", "Startup Planning Template", "Business Productivity Guide"]],
   ["Digital Marketing Resources", "Resources for improving online marketing activities.", ["Social Media Content Calendar", "Digital Marketing Checklist", "Facebook Page Optimization Guide", "SEO Beginner's Checklist", "Content Planning Template"]],
   ["Education & Career Resources", "Materials for students and people developing professional skills.", ["Web Developer Learning Roadmap", "Programming Practice Resources", "Portfolio Planning Guide", "Resume Preparation Guide", "Technology Career Guide"]]
 ];

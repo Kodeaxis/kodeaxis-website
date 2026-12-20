@@ -5,8 +5,8 @@ export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification cod
 export const SOCIAL_URLS = ["https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e"];
 
 export const routes = [
-  { path: "/", title: "KodeAxis | Websites for Small Businesses in Nepal — from NPR 14,999",
-    description: "KodeAxis builds fast, affordable, mobile-first websites for small businesses in Nepal, with WhatsApp enquiries built in. Packages from NPR 14,999. Based in Kathmandu, Nepal." },
+  { path: "/", title: "KodeAxis | Websites for Businesses in Nepal — from NPR 14,999",
+    description: "KodeAxis builds fast, affordable, mobile-first websites for businesses in Nepal, with WhatsApp enquiries built in. Packages from NPR 14,999. Based in Kathmandu, Nepal." },
   { path: "/about", title: "About KodeAxis | Technology & Digital Innovation in Nepal",
     description: "Learn about KodeAxis, a Nepal-based company combining software development, AI, creative production, and digital marketing to help businesses move forward." },
   { path: "/services", title: "Our Services | Web, Apps, AI & Digital Marketing | KodeAxis",
@@ -14,7 +14,7 @@ export const routes = [
   { path: "/pricing", title: "Website Packages & Pricing in Nepal | KodeAxis",
     description: "KodeAxis website packages in Nepal: Starter from NPR 14,999, Business from NPR 24,999, Growth / Custom from NPR 44,999. 50% advance, 50% on launch." },
   { path: "/services/website-development", title: "Business Website Development in Nepal | KodeAxis",
-    description: "Professional, mobile-friendly websites for small businesses, startups, shops and service providers in Nepal. Starting rates depend on page count, functionality, integrations, and agreed scope." },
+    description: "Professional, mobile-friendly websites for startups, shops, service providers and established companies in Nepal. Starting rates depend on page count, functionality, integrations, and agreed scope." },
   { path: "/services/web-application-development", title: "Web Application Development in Nepal | KodeAxis",
     description: "Custom web applications that simplify operations: business management systems, booking and ordering systems, admin dashboards and customer portals." },
   { path: "/services/ui-ux-design", title: "UI/UX Design Services in Nepal | KodeAxis",

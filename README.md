@@ -2,7 +2,7 @@
 
 **Build. Learn. Grow.**
 
-The official website of **KodeAxis**, a web development studio in Kathmandu, Nepal. KodeAxis builds fast, affordable, mobile-first websites for small businesses in Nepal — built to get enquiries, not just to look good.
+The official website of **KodeAxis**, a web development studio in Kathmandu, Nepal. KodeAxis builds fast, affordable, mobile-first websites for businesses in Nepal — built to get enquiries, not just to look good.
 
 🌐 **Live:** [kodeaxis-website.kodeaxis-official.workers.dev](https://kodeaxis-website.kodeaxis-official.workers.dev/)
 💬 **WhatsApp:** [+977 9701854221](https://wa.me/9779701854221)

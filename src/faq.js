@@ -2,7 +2,7 @@ export const faqGroups = [
   { title: "General Questions", items: [
     ["What is KodeAxis?", "KodeAxis is a Nepal-based technology and digital innovation company offering web and app development, AI and automation, creative production, digital marketing, and digital advertising."],
     ["Where is KodeAxis located?", "KodeAxis is based in Kathmandu, Nepal. Our current target market is businesses and organizations across Nepal."],
-    ["Who can work with KodeAxis?", "We work with individuals, startups, small businesses, educational institutions, entrepreneurs, and organizations looking for digital solutions."]
+    ["Who can work with KodeAxis?", "We work with individuals, startups, businesses of all sizes, educational institutions, entrepreneurs, and organizations looking for digital solutions."]
   ]},
   { title: "Services & Development", items: [
     ["What services does KodeAxis provide?", "Our service divisions include web and app development, AI and business automation, creative design and video production, social media management, digital marketing, and paid advertising. Custom applications, advanced AI systems, and e-commerce projects are scoped individually before quotation."],

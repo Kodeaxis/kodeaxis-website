@@ -181,11 +181,11 @@ function Hero() {
     <section className="hero" id="home">
       <div className="hero-grid" />
       <div className="container hero-content">
-        <div className="eyebrow"><span className="status-dot" /> WEBSITES FOR BUSINESSES IN NEPAL <span className="eyebrow-line" /></div>
-        <h1 className="hero-offer">Websites for businesses in Nepal — <span>fast, affordable,</span> and built to get you enquiries.</h1>
+        <div className="eyebrow"><span className="status-dot" /> KODEAXIS · KATHMANDU, NEPAL <span className="eyebrow-line" /></div>
+        <h1 className="hero-offer">Technology. Creativity. <span>Growth.</span></h1>
         <div className="hero-bottom">
           <div>
-            <p className="hero-copy">KodeAxis builds mobile-first websites for shops, restaurants, clinics, schools and service businesses. Your customers message you on WhatsApp, call you, and find you on Google — without you chasing anyone.</p>
+            <p className="hero-copy">KodeAxis helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing, built fast and priced clearly. Your customers find you on Google and message you on WhatsApp.</p>
             <p className="hero-copy hero-actions"><a className="primary-button" href="/pricing">See packages — from NPR 14,999 <ArrowUpRight size={17} /></a><a className="text-link" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></p>
             <p className="hero-small">Based in Kathmandu, Nepal · Websites in 1–3 weeks · 50% advance, 50% on launch</p>
           </div>

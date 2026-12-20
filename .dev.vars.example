@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local testing with `npm run dev:api`. Never commit .dev.vars.
+RESEND_API_KEY=re_your_key_here
+# CONTACT_TO=kodeaxis.official@gmail.com
+# CONTACT_FROM=KodeAxis Website <onboarding@resend.dev>

@@ -31,7 +31,8 @@ function render(r, { noindex = false } = {}) {
   return h.replace("</head>", `    ${extra}\n  </head>`);
 }
 
-for (const r of routes) {
+const live = routes.filter(r => !r.hidden);
+for (const r of live) {
   const dir = r.path === "/" ? dist : path.join(dist, r.path);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), render(r));
@@ -41,6 +42,6 @@ fs.writeFileSync(path.join(dist, "404.html"), render({ path: "/404", title: "Pag
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  routes.map(r => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+  live.map(r => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-console.log(`Prerendered ${routes.length} pages + 404, sitemap.xml, robots.txt`);
+console.log(`Prerendered ${live.length} pages + 404, sitemap.xml, robots.txt`);

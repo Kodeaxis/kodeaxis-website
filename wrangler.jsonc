@@ -1,0 +1,11 @@
+﻿{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kodeaxis-website",
+  "main": "./worker-build/index.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

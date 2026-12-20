@@ -180,7 +180,7 @@ function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-grid" />
-      <div className="container hero-content">
+      <div className="container hero-content hero-layout"><div className="hero-text">
         <div className="eyebrow"><span className="status-dot" /> KODEAXIS · KATHMANDU, NEPAL <span className="eyebrow-line" /></div>
         <h1 className="hero-offer">Technology. Creativity. <span>Growth.</span></h1>
         <div className="hero-bottom">
@@ -190,6 +190,12 @@ function Hero() {
             <p className="hero-small">Based in Kathmandu, Nepal · Websites in 1–3 weeks · 50% advance, 50% on launch</p>
           </div>
           <a className="round-link" href="/about" aria-label="Explore KodeAxis"><ArrowDownRight size={25} /></a>
+        </div>
+        </div>
+        <div className="hero-video-side" aria-hidden="true">
+          <video autoPlay muted loop playsInline preload="metadata" poster="/og-image.png">
+            <source src="/kodeaxis-hero-loop-web.mp4" type="video/mp4" />
+          </video>
         </div>
         <div className="hero-meta">
           <span>TECHNOLOGY <b>·</b> CREATIVITY <b>·</b> GROWTH</span>

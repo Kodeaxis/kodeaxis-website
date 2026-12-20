@@ -1,100 +1,116 @@
-# KodeAxis Portfolio
+# KodeAxis Website
 
-A responsive React + Vite portfolio website designed for free static hosting on Cloudflare Pages.
+**Build. Learn. Grow.**
 
-## 1. Requirements
+The official website of **KodeAxis**, a web development studio in Kathmandu, Nepal. KodeAxis builds fast, affordable, mobile-first websites for small businesses in Nepal — built to get enquiries, not just to look good.
 
-Install:
-- Node.js LTS: https://nodejs.org/
-- Git: https://git-scm.com/
-- VS Code: https://code.visualstudio.com/
+🌐 **Live:** [kodeaxis-website.kodeaxis-official.workers.dev](https://kodeaxis-website.kodeaxis-official.workers.dev/)
+💬 **WhatsApp:** [+977 9701854221](https://wa.me/9779701854221)
+📧 **Email:** kodeaxis.official@gmail.com
+📍 **Location:** Kathmandu, Nepal
 
-## 2. Run it on your computer
+## Website packages
 
-Open this folder in VS Code. Open Terminal > New Terminal and run:
+| Package | Starting price | Timeline | Best for |
+| --- | --- | --- | --- |
+| Starter | NPR 14,999 | 1–2 weeks | A new business that needs to look real online |
+| Business | NPR 24,999 | 2–3 weeks | A growing business that wants enquiries |
+| Growth / Custom | NPR 44,999 | 3–5 weeks | Online selling, booking, or custom features |
+
+50% advance, 50% on launch. Domain and hosting are charged separately at cost, in the client's name.
+
+## Features
+
+- **Mobile-first React + Vite site** — fast on any phone, even on slow connections
+- **Packages and pricing pages** with clear starting prices and timelines
+- **Projects** — Your Tiffin and Nepal Education Hub
+- **FAQ** covering pricing, timelines, payment, and ownership
+- **Contact, partnership, and newsletter forms** delivered by email through a Cloudflare function and [Resend](https://resend.com) — the API key stays server-side in environment variables and is never in the website code
+- **WhatsApp call-to-action buttons** throughout the site for one-tap enquiries
+- **SEO-ready** — per-page titles/descriptions, prerendered HTML for every route, `sitemap.xml`, and `robots.txt` generated at build time
+
+## Tech stack
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
+
+- **Frontend:** React 18, Vite 6, Lucide icons, plain CSS
+- **Hosting:** Cloudflare Workers with static assets (`dist`), deployed from GitHub
+- **Forms/API:** Cloudflare function at `functions/api/contact.js`, email via Resend
+- **SEO:** build-time prerender script (`scripts/prerender.mjs`)
+
+## Getting started
+
+Requirements: [Node.js LTS](https://nodejs.org/) and Git.
 
 ```bash
+git clone https://github.com/Kodeaxis/kodeaxis-website.git
+cd kodeaxis-website
 npm install
 npm run dev
 ```
 
-Open the local URL shown in the terminal (usually http://localhost:5173).
+Open the local URL Vite prints (usually http://localhost:5173).
 
-## 3. Customize before publishing
-
-Open `src/main.jsx` and update:
-
-- `WHATSAPP_NUMBER`: your WhatsApp number with country code, digits only. Example format: `97798XXXXXXXX`.
-- `CONTACT_EMAIL`: your real contact email.
-- `projects`: replace the sample project descriptions with accurate information and add real project links when ready.
-- Footer social links: replace the generic GitHub, LinkedIn, and Instagram links with your own profiles.
-
-Also review the service descriptions and About section so they accurately represent KodeAxis.
-
-## 4. Build for production
+### Build for production
 
 ```bash
 npm run build
 ```
 
-Vite creates the production website inside the `dist` folder.
+This runs the Vite build and the prerender script, producing the production site in `dist/`, including one HTML file per page plus `sitemap.xml` and `robots.txt`.
 
-## 5. Deploy free on Cloudflare Pages
+### Test the contact form locally
 
-1. Create a GitHub account at https://github.com/
-2. Create a new repository, for example `kodeaxis-portfolio`.
-3. Upload/push this project to that repository.
-4. Sign in at https://dash.cloudflare.com/
-5. Open **Workers & Pages** > **Create** > **Pages** > **Connect to Git**.
-6. Select your GitHub repository.
-7. Set the build configuration:
-   - Framework preset: `Vite`
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-8. Click **Save and Deploy**.
+Copy `.dev.vars.example` to `.dev.vars` and add your own Resend key there. **Never commit real keys** — `.dev.vars` is for local use only.
 
-Cloudflare will give you a temporary `*.pages.dev` URL.
+```bash
+npm run dev:api
+```
 
-## 6. Connect your .com.np domain
+This builds the site and serves it with the API function locally on port 8788.
 
-In Cloudflare Pages:
-1. Open your Pages project.
-2. Go to **Custom domains**.
-3. Add your root domain, such as `kodeaxis.com.np`.
-4. Follow the DNS instructions Cloudflare displays.
-5. Add `www.kodeaxis.com.np` too if you want the www version.
+## Deployment
 
-Your domain registrar may require you to change nameservers to Cloudflare. Follow the exact nameservers and DNS records shown in your Cloudflare account. Do not guess them.
+The site deploys on **Cloudflare** through Git integration: pushes to `main` build and deploy automatically.
 
-Once DNS is verified, Cloudflare provisions HTTPS automatically.
+- Build command: `npm run build`
+- Output directory: `dist`
+- Worker entry: `worker-build/index.js` (see `wrangler.jsonc`), serving static assets and routing `/api/*` to the worker first
 
-## Notes
+## Environment variables
 
-- This is a static frontend. It does not include a database, admin dashboard, login system, or backend API.
-- Contact buttons open WhatsApp and email. They do not store form submissions.
-- Do not publish private API keys in frontend code.
-- Free hosting has usage limits and terms; check Cloudflare's current plan details.
+Set these in Cloudflare (Settings → Variables and Secrets). Names only — never commit values.
 
-## SEO setup
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | Yes, for forms | Resend API key with sending access (secret) |
+| `CONTACT_FROM` | No | Sender identity once a domain is verified in Resend |
+| `CONTACT_TO` | No | Inbox that receives form submissions |
+| `ALLOWED_ORIGINS` | No | Extra website origins allowed to submit forms, comma-separated |
 
-- Edit `src/seo.js`: set `SITE_URL` to your real domain, and add your Google Analytics ID (`GA_ID`), Search Console code (`GSC_TOKEN`) and real social profile URLs (`SOCIAL_URLS`) when you have them.
-- Page titles and descriptions for every page are in the `routes` list in `src/seo.js`.
-- `npm run build` creates one HTML file per page, plus `sitemap.xml` and `robots.txt`, in `dist`.
-- After deploying, add the site in Google Search Console and submit `https://your-domain/sitemap.xml`.
+## Project structure
 
-## Contact form (email delivery)
+```text
+src/                    React app (pages, FAQ data, SEO config, styles)
+functions/api/contact.js  Contact/partnership/newsletter form handler (Resend)
+public/                 Static assets (brand, project images, favicon)
+scripts/prerender.mjs   Build-time prerender, sitemap, and robots generation
+worker-build/index.js   Cloudflare Worker entry for production
+index.html              App shell and meta tags
+wrangler.jsonc          Cloudflare Workers configuration
+```
 
-The contact, partnership and newsletter forms send through a secure backend, `functions/api/contact.js`, which runs on Cloudflare Pages Functions and emails `kodeaxis.official@gmail.com` through Resend. No email app is ever opened. The API key stays on the server and is never in the website code.
+## Work with KodeAxis
 
-One-time setup:
-1. Create a free account at https://resend.com using **kodeaxis.official@gmail.com**.
-2. In Resend, open **API Keys** and create a key with sending access.
-3. In Cloudflare, open your Pages project, then **Settings > Variables and Secrets**, and add a secret named `RESEND_API_KEY` with that key (add it for Production, and for Preview if you use previews). Redeploy.
-4. Deploy through the Git connection described above. The `functions` folder is only included when Cloudflare builds the project from Git, not when you upload only the `dist` folder.
-5. Open `/contact` on the live site, send a real test enquiry, and check the inbox (and spam folder).
+Need a website for your business in Nepal? Message us on WhatsApp and tell us what you sell — we'll reply with a fixed quote.
 
-Notes:
-- Until you verify your own domain in Resend, emails are sent from `onboarding@resend.dev`, and Resend only delivers those to the email address that owns the Resend account. That is why step 1 uses the same Gmail address. To send from your own domain later, verify the domain in Resend and set a `CONTACT_FROM` variable, for example `KodeAxis Website <enquiries@yourdomain.com>`.
-- Optional variables: `CONTACT_TO` (defaults to kodeaxis.official@gmail.com) and `ALLOWED_ORIGINS` (extra website addresses allowed to submit, comma-separated).
-- Spam protection: hidden honeypot field, minimum fill time, same-site origin check, size limits and server-side validation.
-- Local testing: copy `.dev.vars.example` to `.dev.vars` and add a key, then run `npm run dev:api` (serves the site and function on port 8788). `npm run dev` forwards `/api` to it.
+- 💬 WhatsApp: [+977 9701854221](https://wa.me/9779701854221)
+- 📧 Email: kodeaxis.official@gmail.com
+- 📍 Kathmandu, Nepal
+
+> Build. Learn. Grow.

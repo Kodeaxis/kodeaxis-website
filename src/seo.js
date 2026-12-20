@@ -1,12 +1,12 @@
 // Central SEO settings. Edit SITE_URL to your real domain before deploying.
-export const SITE_URL = "https://kodeaxis.com.np";
+export const SITE_URL = "https://kodeaxis-website.kodeaxis-official.workers.dev";
 export const GA_ID = "";      // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX" (leave empty until you create it; it loads only after a visitor accepts analytics cookies)
 export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification code (the content="..." value)
 export const SOCIAL_URLS = ["https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e"];
 
 export const routes = [
-  { path: "/", title: "KodeAxis | Websites for Businesses in Nepal — from NPR 14,999",
-    description: "KodeAxis builds fast, affordable, mobile-first websites for businesses in Nepal, with WhatsApp enquiries built in. Packages from NPR 14,999. Based in Kathmandu, Nepal." },
+  { path: "/", title: "KodeAxis | Technology, Creativity & Growth for Businesses in Nepal",
+    description: "KodeAxis helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing. Packages from NPR 14,999. Based in Kathmandu, Nepal." },
   { path: "/about", title: "About KodeAxis | Technology & Digital Innovation in Nepal",
     description: "Learn about KodeAxis, a Nepal-based company combining software development, AI, creative production, and digital marketing to help businesses move forward." },
   { path: "/services", title: "Our Services | Web, Apps, AI & Digital Marketing | KodeAxis",

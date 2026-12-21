@@ -398,28 +398,46 @@ function WhyChoose() {
   );
 }
 
+const techLogo = slug => slug.startsWith("http") ? slug : `https://cdn.simpleicons.org/${slug}`;
 const technologyGroups = [
-  { title: "Frontend Development", items: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"] },
-  { title: "Backend & APIs", items: ["Node.js", "Python", "REST APIs", "Server-side development"] },
-  { title: "Databases & Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Supabase"] },
-  { title: "Cloud & Deployment", items: ["Cloudflare", "Vercel", "GitHub", "Cloud hosting"] },
-  { title: "Design & Development Tools", items: ["Figma", "Visual Studio Code", "Git", "Postman"] },
-  { title: "AI & Automation", items: ["AI API integration", "Python automation", "Workflow automation", "AI-powered applications"] }
+  { title: "Frontend Development", items: [["HTML5","html5"],["CSS3","css"],["JavaScript","javascript"],["TypeScript","typescript"],["React","react"],["Next.js","nextdotjs"],["Tailwind CSS","tailwindcss"]] },
+  { title: "Backend & APIs", items: [["Node.js","nodedotjs"],["Python","python"],["REST APIs","fastapi"],["Server-side development","serverfault"]] },
+  { title: "Databases & Data", items: [["PostgreSQL","postgresql"],["MySQL","mysql"],["MongoDB","mongodb"],["Supabase","supabase"]] },
+  { title: "Cloud & Deployment", items: [["Cloudflare","cloudflare"],["Vercel","vercel"],["GitHub","github"],["Cloud hosting","googlecloud"]] },
+  { title: "Design & Development Tools", items: [["Figma","figma"],["Visual Studio Code","https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"],["Git","git"],["Postman","postman"]] },
+  { title: "AI & Automation", items: [["AI API integration","https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/openai.svg"],["Python automation","python"],["Workflow automation","n8n"],["AI-powered applications","googlegemini"]] }
 ];
+const allTech = technologyGroups.flatMap(g => g.items);
 
 function TechnologyStack() {
+  const spotlight = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   return (
     <section className="tech-stack section-pad" id="technologies">
       <div className="container">
         <div className="section-kicker"><span>OUR TECHNOLOGY TOOLKIT</span><i /></div>
         <p className="overline">The tools behind useful digital products</p>
-        <h2>Technologies <em>we use.</em></h2>
+        <h2 className="tech-heading">Technologies <em>we use.</em></h2>
         <p className="heading-note">We select technologies according to each project's goals, complexity, performance needs, and long-term maintenance requirements. The right tools matter more than following trends.</p>
+        <div className="tech-marquee" aria-hidden="true">
+          <div className="tech-marquee-track">
+            {[...allTech, ...allTech].map(([name, slug], i) => (
+              <span className="tech-marquee-item" key={`${name}-${i}`}><img src={techLogo(slug)} alt="" loading="lazy" width="26" height="26" />{name}</span>
+            ))}
+          </div>
+        </div>
         <div className="technology-grid">
-          {technologyGroups.map(group => (
-            <article className="technology-card" key={group.title}>
+          {technologyGroups.map((group, gi) => (
+            <article className="technology-card" key={group.title} onMouseMove={spotlight} style={{ "--d": `${gi * 0.08}s` }}>
               <h3>{group.title}</h3>
-              <div className="technology-tags">{group.items.map(item => <span key={item}>{item}</span>)}</div>
+              <div className="technology-tags">
+                {group.items.map(([name, slug]) => (
+                  <span className="tech-tag" key={name}><img src={techLogo(slug)} alt={`${name} logo`} loading="lazy" width="18" height="18" />{name}</span>
+                ))}
+              </div>
             </article>
           ))}
         </div>

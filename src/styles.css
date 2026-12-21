@@ -618,3 +618,6 @@ h2 em { color: #73899d; font-style: normal; }
 .tag-list span { transition:transform .25s ease, background .25s ease, color .25s ease; }
 .tag-list span:hover { transform:translateY(-4px) scale(1.06); background:#14b8a6; color:#fff; }
 @media (max-width:900px){ .project-row{grid-template-columns:1fr; padding:22px} .project-row:nth-child(even){direction:ltr} .project-art{height:280px} .project-info h3{font-size:32px} }
+.brand-tagline { font-family:Manrope,sans-serif; font-size:clamp(18px,2.4vw,28px); font-weight:600; letter-spacing:-.5px; color:#fff; margin:6px 0 22px; animation:tagline-in 1s ease both .3s; }
+.brand-tagline b { background:linear-gradient(90deg,#5eead4,#38bdf8,#5eead4); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:tech-shine 3.5s linear infinite; }
+@keyframes tagline-in { from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none} }

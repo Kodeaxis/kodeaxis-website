@@ -192,6 +192,7 @@ function Hero() {
       <div className="container hero-content"><div className="hero-text">
         <div className="eyebrow"><span className="status-dot" /> KODEAXIS · KATHMANDU, NEPAL <span className="eyebrow-line" /></div>
         <h1 className="hero-offer">Technology. Creativity. <span>Growth.</span></h1>
+        <p className="brand-tagline">Don't just imagine the future. <b>Engineer it.</b></p>
         <div className="hero-bottom">
           <div>
             <p className="hero-copy">KodeAxis helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing, built fast and priced clearly. Your customers find you on Google and message you on WhatsApp.</p>
@@ -699,7 +700,7 @@ function Footer() {
         <div className="ft-grid">
           <div className="ft-brand">
             <Logo light />
-            <p className="ft-tag">Technology. Creativity. Growth.</p>
+            <p className="ft-tag">Don't just imagine the future. Engineer it.</p>
             <p>We build digital solutions that move businesses forward through technology, creativity, and practical innovation.</p>
           </div>
           <div>
@@ -723,7 +724,7 @@ function Footer() {
         </div>
         <div className="ft-bottom">
           <span>© {new Date().getFullYear()} KodeAxis. All Rights Reserved.</span>
-          <span className="ft-tag">Technology. Creativity. Growth.</span>
+          <span className="ft-tag">Don't just imagine the future. Engineer it.</span>
           <nav><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/cookies">Cookie Policy</a><button className="linklike" onClick={() => window.dispatchEvent(new Event("kodeaxis:cookie-settings"))}>Cookie Preferences</button></nav>
         </div>
       </div>

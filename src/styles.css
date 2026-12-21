@@ -639,3 +639,22 @@ h2 em { color: #73899d; font-style: normal; }
 @media (prefers-reduced-motion: reduce){ .service-card{animation:none} }
 .project-video { width:100%; height:calc(100% - 18px); object-fit:cover; display:block; transition:transform 1.2s ease; }
 .project-row:hover .project-video { transform:scale(1.08); }
+
+/* Mission/Vision + direction rows animation */
+.mv-grid { perspective:1200px; }
+.mv-card { position:relative; overflow:hidden; border-radius:24px; background:linear-gradient(150deg,#141d22,#0f1519); color:#fff; border:1px solid rgba(94,234,212,.2); transition:transform .45s ease, box-shadow .45s ease; animation:mv-auto 6s ease-in-out infinite; }
+.mv-card.dark { background:linear-gradient(150deg,#0d241c,#101b18); animation-delay:3s; }
+.mv-card p, .mv-card.dark p { color:rgba(255,255,255,.82); }
+.mv-card::before { content:""; position:absolute; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle,rgba(20,184,166,.3),transparent 65%); top:-150px; right:-100px; animation:dv-orb 6s ease-in-out infinite alternate; pointer-events:none; }
+@keyframes mv-auto { 0%,100%{box-shadow:0 14px 36px rgba(0,0,0,.2)} 25%{box-shadow:0 32px 65px rgba(20,184,166,.34),0 0 0 2px rgba(94,234,212,.6)} 50%{box-shadow:0 14px 36px rgba(0,0,0,.2)} }
+.mv-card:hover { transform:translateY(-12px) rotate(-.5deg) scale(1.015); animation-play-state:paused; box-shadow:0 38px 75px rgba(0,0,0,.42),0 0 0 2px rgba(94,234,212,.85); }
+.mv-card h3 { transition:transform .3s ease, color .3s ease; }
+.mv-card:hover h3 { transform:translateX(7px); color:#5eead4; }
+.mv-card .mv-tag { animation:dv-pulse 2.4s ease-in-out infinite; display:inline-block; width:max-content; }
+.direction { border-radius:20px; overflow:hidden; background:#11181d; border:1px solid rgba(94,234,212,.18); }
+.direction-row { border-top:1px solid rgba(255,255,255,.08); color:rgba(255,255,255,.88); transition:background .3s ease, transform .3s ease, padding-left .3s ease; animation:dir-auto 6s ease-in-out infinite; }
+.direction-row:nth-child(2){animation-delay:2s}.direction-row:nth-child(3){animation-delay:4s}
+@keyframes dir-auto { 0%,100%{background:transparent} 16%{background:rgba(20,184,166,.16)} 33%{background:transparent} }
+.direction-row:hover { background:rgba(20,184,166,.22); transform:translateX(10px); }
+.direction-row b { color:#5eead4; }
+@media (prefers-reduced-motion: reduce){ .mv-card,.mv-card::before,.direction-row{animation:none} }

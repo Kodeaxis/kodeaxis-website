@@ -621,3 +621,19 @@ h2 em { color: #73899d; font-style: normal; }
 .brand-tagline { font-family:Manrope,sans-serif; font-size:clamp(18px,2.4vw,28px); font-weight:600; letter-spacing:-.5px; color:#fff; margin:6px 0 22px; animation:tagline-in 1s ease both .3s; }
 .brand-tagline b { background:linear-gradient(90deg,#5eead4,#38bdf8,#5eead4); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:tech-shine 3.5s linear infinite; }
 @keyframes tagline-in { from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none} }
+
+/* Services grid: dark cards, auto highlight rotate, hover */
+.service-card { position:relative; overflow:hidden; border-radius:20px; margin:6px; background:linear-gradient(160deg,#141d22,#10161a); border:1px solid rgba(94,234,212,.16) !important; padding:27px 23px 30px !important; transition:transform .4s ease, box-shadow .4s ease; animation:svc-auto 6s ease-in-out infinite; }
+.service-card:nth-child(2){animation-delay:1s}.service-card:nth-child(3){animation-delay:2s}.service-card:nth-child(4){animation-delay:3s}.service-card:nth-child(5){animation-delay:4s}.service-card:nth-child(6){animation-delay:5s}
+@keyframes svc-auto { 0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.15)} 12%{box-shadow:0 26px 50px rgba(20,184,166,.32),0 0 0 2px rgba(94,234,212,.65)} 25%{box-shadow:0 8px 24px rgba(0,0,0,.15)} }
+.service-card::before { content:""; position:absolute; top:0; left:0; height:4px; width:0; background:linear-gradient(90deg,#14b8a6,#38bdf8); transition:width .5s ease; }
+.service-card:hover { transform:translateY(-12px) rotate(-.6deg) scale(1.02); animation-play-state:paused; box-shadow:0 34px 65px rgba(0,0,0,.4),0 0 0 2px rgba(94,234,212,.85); z-index:2; }
+.service-card:hover::before { width:100%; }
+.service-card h3 { color:#fff; transition:transform .3s ease, color .3s ease; }
+.service-card:hover h3 { transform:translateX(6px); color:#5eead4; }
+.service-card p { color:rgba(255,255,255,.78); }
+.service-card li { color:rgba(255,255,255,.85); transition:transform .3s ease; }
+.service-card:hover li { transform:translateX(8px); }
+.service-card:hover li:nth-child(2){transition-delay:.05s}.service-card:hover li:nth-child(3){transition-delay:.1s}
+.service-card .status-tag.live { animation:dv-pulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce){ .service-card{animation:none} }

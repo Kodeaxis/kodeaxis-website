@@ -367,13 +367,13 @@ function Divisions() {
 }
 
 const why = [
-  [Compass, "Solutions Focused on Your Needs", "Every business and project has different requirements. We take time to understand your goals and challenges before recommending a solution."],
-  [Cpu, "Technology with a Purpose", "We use technology to solve practical problems, simplify processes, and create useful digital experiences rather than adding unnecessary complexity."],
-  [Palette, "Creative & Modern Approach", "We combine modern design principles, thoughtful development, and creative thinking to build professional digital products."],
-  [RefreshCw, "Learning and Continuous Improvement", "We believe improvement never stops. We continuously explore new technologies, develop our skills, and improve the way we work."],
-  [MessageSquare, "Clear Communication", "We value transparency, honest discussions, and regular project updates so clients understand the process and progress."],
-  [Hourglass, "Long-Term Thinking", "We don't focus only on completing a project. We consider usability, future improvements, and how a solution can continue supporting your goals."],
-  [Network, "One Connected Digital Partner", "From website development and digital marketing to education and business technology, our connected service areas allow us to support different stages of digital growth."]
+  [Compass, "Solutions Focused on Your Needs", "Every business and project has different requirements. We take time to understand your goals and challenges before recommending a solution.", "Your Needs"],
+  [Cpu, "Technology with a Purpose", "We use technology to solve practical problems, simplify processes, and create useful digital experiences rather than adding unnecessary complexity.", "Right Technology"],
+  [Palette, "Creative & Modern Approach", "We combine modern design principles, thoughtful development, and creative thinking to build professional digital products.", "Creative Approach"],
+  [RefreshCw, "Learning and Continuous Improvement", "We believe improvement never stops. We continuously explore new technologies, develop our skills, and improve the way we work.", "Always Learning"],
+  [MessageSquare, "Clear Communication", "We value transparency, honest discussions, and regular project updates so clients understand the process and progress.", "Clear Communication"],
+  [Hourglass, "Long-Term Thinking", "We don't focus only on completing a project. We consider usability, future improvements, and how a solution can continue supporting your goals.", "Long-Term Thinking"],
+  [Network, "One Connected Digital Partner", "From website development and digital marketing to education and business technology, our connected service areas allow us to support different stages of digital growth.", "One Partner"]
 ];
 
 function WhyChoose() {
@@ -385,8 +385,14 @@ function WhyChoose() {
         <h2>Why choose <em>KodeAxis?</em></h2>
         <p className="heading-note">Choosing the right technology partner can make a difference in how your ideas develop and how your business grows. We focus on understanding your needs, providing practical solutions, and building digital experiences that create real value.</p>
         <div className="why-grid">
-          {why.map(([Icon, title, text]) => (
-            <article className="value-card" key={title}><Icon size={24} strokeWidth={1.5} /><h3>{title}</h3><p>{text}</p></article>
+          {why.map(([Icon, title, text, label], i) => (
+            <article className="value-card why-card" key={title}>
+              <span className="why-pill">{label}</span>
+              <span className="why-num">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <Icon className="why-icon" size={26} strokeWidth={1.5} />
+            </article>
           ))}
         </div>
         <div className="cta-row">

@@ -22,7 +22,7 @@ const projects = [
     focus: "Building a convenient digital ordering experience for customers and an organized management system for food operations."
   },
   {
-    number: "02", category: "Education technology | Online learning", name: "Nepal Education Hub", visual: "education",
+    number: "02", category: "Education technology | Online learning", name: "Nepal Education Hub", visual: "education", video: "/projects/nepal-education-hub.mp4",
     description: ["Nepal Education Hub is an educational initiative focused on making quality learning resources more accessible to students across Nepal.", "Its goal is to support students through structured educational content, exam preparation resources, and interactive learning experiences."],
     label: "Key features", tags: ["SEE examination preparation", "Grade 11 and 12 NEB resources", "Model questions and practice materials", "Interactive quizzes", "Educational lessons and resources", "Student-focused learning experience"],
     focus: "Developing digital educational resources that make learning, practicing, and preparing for examinations easier for students."
@@ -575,7 +575,8 @@ function Work() {
                 <div className={project.image ? "art-window shot" : "art-window"}>
                   <div className="art-bar"><i /><i /><i /></div>
                   {project.image && <img src={project.image} alt={`${project.name} website preview`} width={project.imageSize[0]} height={project.imageSize[1]} loading="lazy" />}
-                  {!project.image && project.visual === "education" && <div className="edu-art"><span>LEARN<br />WITHOUT<br /><b>LIMITS.</b></span><div className="art-block" /></div>}
+                  {project.video && <video className="project-video" src={project.video} autoPlay muted loop playsInline preload="metadata" aria-label={`${project.name} demo video`} />}
+                  {!project.image && !project.video && project.visual === "education" && <div className="edu-art"><span>LEARN<br />WITHOUT<br /><b>LIMITS.</b></span><div className="art-block" /></div>}
                   {!project.image && project.visual === "tiffin" && <div className="tiffin-art"><div className="plate"><span /><span /><span /></div><b>YOUR<br />TIFFIN</b></div>}
                 </div>
                 <span className="art-index">{project.number} / 02</span>

@@ -637,3 +637,5 @@ h2 em { color: #73899d; font-style: normal; }
 .service-card:hover li:nth-child(2){transition-delay:.05s}.service-card:hover li:nth-child(3){transition-delay:.1s}
 .service-card .status-tag.live { animation:dv-pulse 2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce){ .service-card{animation:none} }
+.project-video { width:100%; height:calc(100% - 18px); object-fit:cover; display:block; transition:transform 1.2s ease; }
+.project-row:hover .project-video { transform:scale(1.08); }

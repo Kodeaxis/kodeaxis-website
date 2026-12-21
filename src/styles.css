@@ -534,23 +534,23 @@ h2 em { color: #73899d; font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .tech-marquee-track, .technology-card, .tech-heading em { animation:none; } }
 
 /* Value boxes: auto-rotating highlight + hover animation */
-.value-grid { perspective: 1200px; }
-.value-grid .value-card { position:relative; overflow:hidden; border-radius:14px; transform-style:preserve-3d; animation: value-auto 7s ease-in-out infinite; transition: box-shadow .35s ease, border-color .35s ease; }
-.value-grid .value-card:nth-child(2){animation-delay:1s}.value-grid .value-card:nth-child(3){animation-delay:2s}.value-grid .value-card:nth-child(4){animation-delay:3s}.value-grid .value-card:nth-child(5){animation-delay:4s}.value-grid .value-card:nth-child(6){animation-delay:5s}.value-grid .value-card:nth-child(7){animation-delay:6s}
+.why-grid, .value-grid { perspective: 1200px; }
+.why-grid .value-card, .value-grid .value-card { position:relative; overflow:hidden; border-radius:14px; transform-style:preserve-3d; animation: value-auto 7s ease-in-out infinite; transition: box-shadow .35s ease, border-color .35s ease; }
+.why-grid .value-card:nth-child(2){animation-delay:1s}.why-grid .value-card:nth-child(3){animation-delay:2s}.why-grid .value-card:nth-child(4){animation-delay:3s}.why-grid .value-card:nth-child(5){animation-delay:4s}.why-grid .value-card:nth-child(6){animation-delay:5s}.why-grid .value-card:nth-child(7){animation-delay:6s}
 @keyframes value-auto {
   0%,100% { transform: translateY(0) rotateY(0deg) rotate(0deg); border-color: var(--line); box-shadow: 0 0 0 rgba(20,184,166,0); }
   7% { transform: translateY(-10px) rotateY(-6deg) rotate(-1deg); border-color: rgba(20,184,166,.85); box-shadow: 0 24px 45px rgba(15,60,55,.22), 0 0 0 2px rgba(20,184,166,.35); }
   14% { transform: translateY(-4px) rotateY(5deg) rotate(.6deg); }
   21% { transform: translateY(0) rotateY(0deg) rotate(0deg); }
 }
-.value-grid .value-card::after { content:""; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(105deg,transparent,rgba(20,184,166,.16),transparent); transform:skewX(-18deg); animation: value-shine 7s ease-in-out infinite; pointer-events:none; }
-.value-grid .value-card:nth-child(2)::after{animation-delay:1s}.value-grid .value-card:nth-child(3)::after{animation-delay:2s}.value-grid .value-card:nth-child(4)::after{animation-delay:3s}.value-grid .value-card:nth-child(5)::after{animation-delay:4s}.value-grid .value-card:nth-child(6)::after{animation-delay:5s}.value-grid .value-card:nth-child(7)::after{animation-delay:6s}
+.why-grid .value-card::after { content:""; position:absolute; top:0; left:-80%; width:55%; height:100%; background:linear-gradient(105deg,transparent,rgba(20,184,166,.16),transparent); transform:skewX(-18deg); animation: value-shine 7s ease-in-out infinite; pointer-events:none; }
+.why-grid .value-card:nth-child(2)::after{animation-delay:1s}.why-grid .value-card:nth-child(3)::after{animation-delay:2s}.why-grid .value-card:nth-child(4)::after{animation-delay:3s}.why-grid .value-card:nth-child(5)::after{animation-delay:4s}.why-grid .value-card:nth-child(6)::after{animation-delay:5s}.why-grid .value-card:nth-child(7)::after{animation-delay:6s}
 @keyframes value-shine { 0%{left:-80%} 12%{left:130%} 100%{left:130%} }
-.value-grid .value-card svg { animation: value-icon-spin 7s ease-in-out infinite; transform-origin:center; }
-.value-grid .value-card:nth-child(2) svg{animation-delay:1s}.value-grid .value-card:nth-child(3) svg{animation-delay:2s}.value-grid .value-card:nth-child(4) svg{animation-delay:3s}.value-grid .value-card:nth-child(5) svg{animation-delay:4s}.value-grid .value-card:nth-child(6) svg{animation-delay:5s}.value-grid .value-card:nth-child(7) svg{animation-delay:6s}
+.why-grid .value-card svg { animation: value-icon-spin 7s ease-in-out infinite; transform-origin:center; }
+.why-grid .value-card:nth-child(2) svg{animation-delay:1s}.why-grid .value-card:nth-child(3) svg{animation-delay:2s}.why-grid .value-card:nth-child(4) svg{animation-delay:3s}.why-grid .value-card:nth-child(5) svg{animation-delay:4s}.why-grid .value-card:nth-child(6) svg{animation-delay:5s}.why-grid .value-card:nth-child(7) svg{animation-delay:6s}
 @keyframes value-icon-spin { 0%,100%{transform:rotate(0deg) scale(1)} 7%{transform:rotate(360deg) scale(1.35)} 14%{transform:rotate(360deg) scale(1)} }
-.value-grid .value-card:hover { animation-play-state:paused; transform:translateY(-12px) scale(1.03) rotate(-.5deg); border-color:rgba(20,184,166,.9); box-shadow:0 28px 55px rgba(15,60,55,.28),0 0 0 2px rgba(20,184,166,.4); z-index:2; }
-.value-grid .value-card h3 { transition: transform .3s ease, color .3s ease; }
-.value-grid .value-card:hover h3 { transform:translateX(5px); color:#0f766e; }
-.value-grid .value-card:hover svg { animation:none; transform:rotate(-12deg) scale(1.4); color:#14b8a6; }
-@media (prefers-reduced-motion: reduce) { .value-grid .value-card, .value-grid .value-card::after, .value-grid .value-card svg { animation:none; } }
+.why-grid .value-card:hover { animation-play-state:paused; transform:translateY(-12px) scale(1.03) rotate(-.5deg); border-color:rgba(20,184,166,.9); box-shadow:0 28px 55px rgba(15,60,55,.28),0 0 0 2px rgba(20,184,166,.4); z-index:2; }
+.why-grid .value-card h3 { transition: transform .3s ease, color .3s ease; }
+.why-grid .value-card:hover h3 { transform:translateX(5px); color:#0f766e; }
+.why-grid .value-card:hover svg { animation:none; transform:rotate(-12deg) scale(1.4); color:#14b8a6; }
+@media (prefers-reduced-motion: reduce) { .why-grid .value-card, .value-grid .value-card, .why-grid .value-card::after, .why-grid .value-card svg { animation:none; } }

@@ -16,7 +16,7 @@ const WHATSAPP_NUMBER = "9779701854221"; // Official business number, country co
 const SOCIALS = { Facebook: "https://www.facebook.com/profile.php?id=61597223144866", Instagram: "", TikTok: "", LinkedIn: "https://www.linkedin.com/in/kode-axis21", GitHub: "https://github.com/Kodeaxis", YouTube: "https://www.youtube.com/@Kodeaxis-o6e" };
 const projects = [
   {
-    number: "01", category: "Food technology | Online food ordering", name: "Your Tiffin", visual: "tiffin", image: "/projects/your-tiffin.jpg", imageSize: [960, 512],
+    number: "01", category: "Food technology | Online food ordering", name: "Your Tiffin", visual: "tiffin", image: "/projects/your-tiffin.jpg", imageSize: [960, 512], link: "https://yourtiffin.base44.app",
     description: ["Your Tiffin is a digital food ordering platform designed to make ordering fresh, quality meals easier and more convenient.", "The platform aims to connect customers with meal services through a simple digital experience, making food discovery, ordering, and order management more organized."],
     label: "Key features", tags: ["Online food ordering", "Digital menu and meal browsing", "Order management", "Customer accounts", "Order status updates", "Customer feedback and reviews"],
     focus: "Building a convenient digital ordering experience for customers and an organized management system for food operations."
@@ -588,6 +588,7 @@ function Work() {
                 <p className="project-focus"><b>{project.label.toUpperCase()}</b></p>
                 <div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
                 <p className="project-focus"><b>PROJECT FOCUS</b>{project.focus}</p>
+                {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noopener noreferrer">View live project <ArrowUpRight size={16} /></a>}
               </div>
             </article>
           ))}

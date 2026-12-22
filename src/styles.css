@@ -658,3 +658,5 @@ h2 em { color: #73899d; font-style: normal; }
 .direction-row:hover { background:rgba(20,184,166,.22); transform:translateX(10px); }
 .direction-row b { color:#5eead4; }
 @media (prefers-reduced-motion: reduce){ .mv-card,.mv-card::before,.direction-row{animation:none} }
+.project-live-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:12px 20px;border-radius:999px;background:#14b8a6;color:#06231f;font-weight:700;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.project-live-link:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px rgba(20,184,166,.45)}

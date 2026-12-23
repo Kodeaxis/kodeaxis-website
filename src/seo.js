@@ -1,5 +1,8 @@
 // Central SEO settings. Edit SITE_URL to your real domain before deploying.
 export const SITE_URL = "https://kodeaxis-website.kodeaxis-official.workers.dev";
+// Service pages are built for the future domain: their canonical, OG url,
+// Service schema and sitemap entries already point at kodeaxisnp.com.
+export const DOMAIN_URL = "https://kodeaxisnp.com";
 export const GA_ID = "";      // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX" (leave empty until you create it; it loads only after a visitor accepts analytics cookies)
 export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification code (the content="..." value)
 export const SOCIAL_URLS = ["https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e"];
@@ -13,14 +16,22 @@ export const routes = [
     description: "Explore KodeAxis services in Nepal: websites, mobile apps, custom software, AI and automation, creative video production, social media, and digital advertising." },
   { path: "/pricing", title: "Website Packages & Pricing in Nepal | KodeAxis",
     description: "KodeAxis website packages in Nepal: Starter from NPR 14,999, Business from NPR 24,999, Growth / Custom from NPR 44,999. 50% advance, 50% on launch." },
-  { path: "/services/website-development", title: "Business Website Development in Nepal | KodeAxis",
-    description: "Professional, mobile-friendly websites for startups, shops, service providers and established companies in Nepal. Starting rates depend on page count, functionality, integrations, and agreed scope." },
+  { path: "/services/website-development", canonicalBase: DOMAIN_URL, title: "Website Development in Nepal | KodeAxis",
+    description: "Website development in Nepal by KodeAxis — fast, mobile-first business websites from NPR 14,999 with WhatsApp enquiries built in. Based in Kathmandu, Nepal.",
+    service: { name: "Website Development in Nepal", serviceType: "Website development", description: "Business, portfolio, landing page and e-commerce website development in Nepal, mobile-first with WhatsApp enquiries built in." } },
+  { path: "/services/app-development", canonicalBase: DOMAIN_URL, title: "App Development in Nepal | KodeAxis",
+    description: "App development in Nepal by KodeAxis — Android and cross-platform mobile apps planned around your customers and operations. Based in Kathmandu, Nepal.",
+    service: { name: "App Development in Nepal", serviceType: "Mobile app development", description: "Android and cross-platform mobile app development in Nepal for businesses, customer and e-commerce use cases." } },
+  { path: "/services/ai-automation", canonicalBase: DOMAIN_URL, title: "AI Automation in Nepal | AI Features for Business | KodeAxis",
+    description: "AI automation in Nepal by KodeAxis — AI chatbots, AI features and workflow automation that reduce repetitive work for businesses. Based in Kathmandu, Nepal.",
+    service: { name: "AI Automation in Nepal", serviceType: "AI automation", description: "AI chatbots, AI features and business workflow automation in Nepal that reduce repetitive work and connect your tools." } },
   { path: "/services/web-application-development", title: "Web Application Development in Nepal | KodeAxis",
     description: "Custom web applications that simplify operations: business management systems, booking and ordering systems, admin dashboards and customer portals." },
   { path: "/services/ui-ux-design", title: "UI/UX Design Services in Nepal | KodeAxis",
     description: "Clean, user-friendly interface design for websites and mobile apps, including wireframes, prototypes and usability improvements." },
-  { path: "/services/digital-marketing", title: "Digital Marketing & Social Media Management Nepal | KodeAxis",
-    description: "Social media management and social media graphic design for businesses in Nepal, including content planning, creative production, campaign management, and reporting." },
+  { path: "/services/digital-marketing", canonicalBase: DOMAIN_URL, title: "Digital Marketing in Nepal | KodeAxis",
+    description: "Digital marketing in Nepal by KodeAxis — social media management, content and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
+    service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Social media management, content production and Meta Ads in Nepal for businesses building their online presence." } },
   { path: "/academy", title: "KodeAxis Academy | Web Development Training in Nepal",
     description: "KodeAxis Academy is planned to offer practical, project-based training in web development, programming and digital skills for students and beginners in Nepal." },
   { path: "/projects", title: "Our Projects | Websites & Digital Products in Nepal | KodeAxis",
@@ -54,4 +65,17 @@ export const orgSchema = () => ({
       alternateName: ["Kode Axis", "KodeAxis Nepal", "Kode Axis Nepal", "kodeaxisnp"],
       publisher: { "@id": SITE_URL + "/#organization" } }
   ]
+});
+
+// Service schema for the SEO service pages. URLs already use the future
+// domain (kodeaxisnp.com) so the pages are ready when it is connected.
+export const serviceSchema = (route) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: route.service.name,
+  serviceType: route.service.serviceType,
+  description: route.service.description,
+  url: DOMAIN_URL + route.path,
+  provider: { "@type": "Organization", name: "KodeAxis", url: DOMAIN_URL + "/" },
+  areaServed: { "@type": "Country", name: "Nepal" }
 });

@@ -38,6 +38,12 @@ const projects = [
     description: ["The official KodeAxis website: fast, mobile-first, with clear packages, WhatsApp enquiry, service pages and SEO built in.", "Designed, written and deployed by KodeAxis on Cloudflare, with analytics-ready cookie consent and a blog for practical business guides."],
     label: "Key features", tags: ["Mobile-first design", "WhatsApp enquiry", "SEO service pages", "Blog & insights", "Fast Cloudflare hosting"],
     focus: "Showing exactly what a KodeAxis business website looks like: clear prices, fast loading, enquiries on WhatsApp."
+  },
+  {
+    number: "05", category: "E-commerce | Solar water heaters", name: "Jalapadevi Water Solutions", visual: "education",
+    description: ["Online sales website for Rising solar water heaters, serving the Kathmandu Valley with product pages and enquiry flow.", "Built for online enquiries: clear product information, fast mobile pages and direct contact for customers ready to buy."],
+    label: "Key features", tags: ["Product catalogue", "Online enquiries", "Mobile-first pages", "Kathmandu Valley service"],
+    focus: "Turning Facebook and Google enquiries into real online sales for a Nepali business."
   }
 ];
 

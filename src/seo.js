@@ -42,12 +42,16 @@ export const routes = [
 export const orgSchema = () => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": SITE_URL + "/#organization", name: "KodeAxis", url: SITE_URL + "/",
-      logo: SITE_URL + "/brand/logo-dark.png", slogan: "Technology. Creativity. Growth.",
+    { "@type": "Organization", "@id": SITE_URL + "/#organization", name: "KodeAxis",
+      alternateName: ["Kode Axis", "KodeAxis Nepal", "Kode Axis Nepal", "kodeaxisnp"], url: SITE_URL + "/",
+      logo: SITE_URL + "/brand/logo-dark.png", slogan: "Don't just imagine the future. Engineer it.",
       description: "Nepal-based technology and digital innovation company offering web and app development, AI automation, creative production, digital marketing and advertising.",
       email: "kodeaxis.official@gmail.com", telephone: "+9779701854221",
+      contactPoint: { "@type": "ContactPoint", telephone: "+9779701854221", contactType: "customer service" },
       address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
       ...(SOCIAL_URLS.length ? { sameAs: SOCIAL_URLS } : {}) },
-    { "@type": "WebSite", "@id": SITE_URL + "/#website", url: SITE_URL + "/", name: "KodeAxis", publisher: { "@id": SITE_URL + "/#organization" } }
+    { "@type": "WebSite", "@id": SITE_URL + "/#website", url: SITE_URL + "/", name: "KodeAxis",
+      alternateName: ["Kode Axis", "KodeAxis Nepal", "Kode Axis Nepal", "kodeaxisnp"],
+      publisher: { "@id": SITE_URL + "/#organization" } }
   ]
 });

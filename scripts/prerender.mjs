@@ -2,14 +2,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { faqGroups } from "../src/faq.js";
-import { SITE_URL, routes, GSC_TOKEN, orgSchema } from "../src/seo.js";
+import { SITE_URL, routes, GSC_TOKEN, orgSchema, serviceSchema } from "../src/seo.js";
 
 const dist = "dist";
 const base = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function render(r, { noindex = false } = {}) {
-  const url = SITE_URL + r.path;
+  const url = (r.canonicalBase || SITE_URL) + r.path;
   let h = base
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(r.description)}" />`)
@@ -26,6 +26,7 @@ function render(r, { noindex = false } = {}) {
     `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
     GSC_TOKEN ? `<meta name="google-site-verification" content="${GSC_TOKEN}" />` : "",
     `<script type="application/ld+json">${JSON.stringify(orgSchema())}</script>`,
+    r.service ? `<script type="application/ld+json">${JSON.stringify(serviceSchema(r))}</script>` : "",
     r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""
   ].filter(Boolean).join("\n    ");
   return h.replace("</head>", `    ${extra}\n  </head>`);
@@ -42,6 +43,6 @@ fs.writeFileSync(path.join(dist, "404.html"), render({ path: "/404", title: "Pag
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  live.map(r => `  <url><loc>${SITE_URL}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+  live.map(r => `  <url><loc>${(r.canonicalBase || SITE_URL)}${r.path}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`Prerendered ${live.length} pages + 404, sitemap.xml, robots.txt`);

@@ -30,10 +30,10 @@ const projects = [
 ];
 
 const services = [
-  { icon: Code2, number: "01", status: "PROJECTS OPEN", href: "/services/website-development", title: "Web & app development", description: "Digital products designed around your customers, operations, and business goals.", items: ["Business and e-commerce websites", "Web applications and dashboards", "Mobile apps and UI/UX design"] },
-  { icon: Cpu, number: "02", status: "PROJECTS OPEN", href: "/services/ai-automation", title: "AI & automation", description: "Practical AI integrations and automated workflows that reduce repetitive work.", items: ["AI chatbots and assistants", "Lead and email automation", "CRM and workflow integrations"] },
+  { icon: Code2, number: "01", status: "PROJECTS OPEN", href: "/services#technology", title: "Web & app development", description: "Digital products designed around your customers, operations, and business goals.", items: ["Business and e-commerce websites", "Web applications and dashboards", "Mobile apps and UI/UX design"] },
+  { icon: Cpu, number: "02", status: "PROJECTS OPEN", href: "/services#business", title: "AI & automation", description: "Practical AI integrations and automated workflows that reduce repetitive work.", items: ["AI chatbots and assistants", "Lead and email automation", "CRM and workflow integrations"] },
   { icon: Palette, number: "03", status: "PROJECTS OPEN", href: "/services#marketing", title: "Creative production", description: "Visual content that makes products, services, and brands easier to understand.", items: ["AI promotional videos", "Product and brand videos", "Graphic design and branding"] },
-  { icon: Megaphone, number: "04", status: "PROJECTS OPEN", href: "/services/digital-marketing", title: "Digital marketing", description: "Consistent content and marketing support for businesses building their online presence.", items: ["Social media management", "Content planning and production", "Brand communication"] },
+  { icon: Megaphone, number: "04", status: "PROJECTS OPEN", href: "/services#marketing", title: "Digital marketing", description: "Consistent content and marketing support for businesses building their online presence.", items: ["Social media management", "Content planning and production", "Brand communication"] },
   { icon: Target, number: "05", status: "PROJECTS OPEN", href: "/services#marketing", title: "Digital advertising", description: "Structured paid campaigns, monitoring, and reporting across Meta platforms.", items: ["Meta Ads setup and management", "Campaign monitoring", "Tracking and reporting"] },
   { icon: Briefcase, number: "06", status: "PROJECTS OPEN", href: "/services#business", title: "Business solutions", description: "Digital tools and connected systems that support day-to-day business operations.", items: ["Business digitalization", "Custom systems and integrations", "Ongoing technical support"] }
 ];
@@ -695,7 +695,7 @@ function Contact() {
 function Footer() {
   const socials = Object.entries(SOCIALS).filter(([, u]) => u);
   const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Pricing", "/pricing"], ["Our Projects", "/projects"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
-  const svc = [["Website Development in Nepal", "/services/website-development"], ["App Development in Nepal", "/services/app-development"], ["AI Automation in Nepal", "/services/ai-automation"], ["Digital Marketing in Nepal", "/services/digital-marketing"], ["Creative Production", "/services#marketing"], ["Business Solutions", "/services#business"]];
+  const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
   return (
     <footer className="ft">
       <div className="container">
@@ -803,11 +803,9 @@ function PricingPage() {
 
 const svcPages = {
   "website-development": ["Website Development", "technology", [0]],
-  "app-development": ["App Development", "technology", [3]],
-  "ai-automation": ["AI Automation", "business", [2]],
-  "digital-marketing": ["Digital Marketing", "marketing", [0, 1, 2, 3, 4]],
   "web-application-development": ["Web Application Development", "technology", [1]],
-  "ui-ux-design": ["UI/UX Design", "technology", [2]]
+  "ui-ux-design": ["UI/UX Design", "technology", [2]],
+  "digital-marketing": ["Digital Marketing & Creative Services", "marketing", [0, 1, 2, 3, 4]]
 };
 
 function PageHead({ kicker, title, intro, children }) {
@@ -848,142 +846,6 @@ function ServicePage({ slug }) {
     {isLive && <LaunchOffer />}
     <Division d={dd} />
     <CtaBand />
-  </>;
-}
-
-const seoServicePages = {
-  "website-development": {
-    h1: "Website Development in Nepal",
-    intro: "KodeAxis builds fast, mobile-first websites for businesses in Nepal — found on Google, enquiries on WhatsApp, and easy to use on any phone. Fixed package prices before we start: Starter from NPR 14,999, Business from NPR 24,999, Growth / Custom from NPR 44,999.",
-    waText: "Hi KodeAxis, I need a website for my business in Nepal.",
-    included: [
-      ["Business websites", "Professional websites that introduce your company, services and brand, with clear pages customers can act on."],
-      ["Mobile-first design", "Most customers in Nepal browse on phones, so every page is designed phone-first and checked at mobile width."],
-      ["WhatsApp enquiries built in", "Tap-to-chat WhatsApp buttons on key pages, so visitors become enquiries instead of just traffic."],
-      ["SEO basics included", "Page titles, descriptions, sitemap and structured data set up properly, so Google can understand and rank your pages."]
-    ],
-    process: [
-      ["1. Tell us what you sell", "Message us on WhatsApp with your business, services and what you want the website to do."],
-      ["2. Fixed quote", "We reply with a package and a fixed price — 50% advance, 50% on launch. No surprises later."],
-      ["3. Design and build", "We design and build your pages, and you review the real site before it goes live."],
-      ["4. Launch and support", "We publish the site, connect your domain, and guide you on updates and enquiries."]
-    ],
-    who: "For businesses in Nepal that need a website customers can find on Google and contact in one tap — shops, service providers, hotels, clinics, schools, startups and established companies. Based in Kathmandu, Nepal, working with clients across the country.",
-    faqs: [
-      ["How much does a website cost in Nepal?", "Our packages start at NPR 14,999 (Starter, up to 5 pages), NPR 24,999 (Business, up to 10 pages) and NPR 44,999 (Growth / Custom). The final price depends on pages, features and agreed scope, confirmed in a fixed quote before work begins."],
-      ["How long does website development take?", "Starter websites typically take 1–2 weeks, Business 2–3 weeks and Growth / Custom 3–5 weeks, depending on content readiness and feedback speed."],
-      ["Do you help with domain and hosting?", "Yes. Domain and hosting are arranged at cost in your own name, so you own them. We help you choose and connect everything."],
-      ["Can customers contact me on WhatsApp from the website?", "Yes. WhatsApp enquiry buttons are built into the design, so a visitor can message your business in one tap."]
-    ]
-  },
-  "app-development": {
-    h1: "App Development in Nepal",
-    intro: "KodeAxis plans and builds mobile apps for businesses in Nepal — Android and cross-platform apps for bookings, ordering, customer accounts and everyday business workflows. Scope is confirmed before development, and pricing is a custom quote based on your features.",
-    waText: "Hi KodeAxis, I want to build an app for my business in Nepal.",
-    included: [
-      ["Android apps", "Mobile apps for Android devices, designed around how your customers actually use their phones."],
-      ["Cross-platform apps", "Shared-code applications that reach more users without building everything twice."],
-      ["Business apps", "Apps for bookings, orders, customer accounts and internal workflows, connected to your operations."],
-      ["App integrations", "Connecting your app with APIs, payment options and the business systems you already use."]
-    ],
-    process: [
-      ["1. Idea and scope", "Tell us what the app should do and who will use it. We define the core features first."],
-      ["2. Design", "We design the screens and user flow, so you see the app before development starts."],
-      ["3. Build", "We develop the app in stages and keep you updated on progress you can test."],
-      ["4. Launch and support", "We help publish the app and plan updates and maintenance after launch."]
-    ],
-    who: "For businesses in Nepal that need more than a website — food and service businesses taking orders or bookings, companies serving repeat customers, and founders turning an idea into a first product. Based in Kathmandu, Nepal.",
-    faqs: [
-      ["How much does app development cost in Nepal?", "It depends on features, platforms and integrations, so we give a custom quote after a short discussion. Message us on WhatsApp with your idea and we will reply with an honest estimate and scope."],
-      ["Android only, or iPhone too?", "We build Android and cross-platform apps. In our first discussion we will recommend the right route for your users and budget."],
-      ["Do I need a website before an app?", "Not always. Many businesses start with a website and add an app when repeat customers need it. We will advise based on your goals, not sell you both by default."],
-      ["Can the app connect to my existing system?", "Yes, apps can connect with APIs and business systems for orders, accounts and data. We confirm what is possible during scoping."]
-    ]
-  },
-  "ai-automation": {
-    h1: "AI Automation in Nepal",
-    intro: "KodeAxis builds practical AI automation for businesses in Nepal — AI chatbots that answer customer questions, AI features inside your website or app, and workflow automation that removes repetitive manual work. Pricing is a custom quote based on what you want to automate.",
-    waText: "Hi KodeAxis, I want AI automation for my business in Nepal.",
-    included: [
-      ["AI chatbots and assistants", "Chatbot experiences for customer support and information, answering common questions day and night."],
-      ["AI features in your product", "AI search, smart replies, recommendations and content help added to your website or app."],
-      ["Workflow automation", "Automating repetitive tasks like lead follow-ups, reminders and data entry where practical."],
-      ["Tool and CRM integration", "Connecting AI with the tools you already use, so information flows without manual copying."]
-    ],
-    process: [
-      ["1. Find the repetitive work", "We look at where your team loses time — repeated questions, follow-ups, manual updates."],
-      ["2. Choose the right AI", "We recommend practical AI features for that problem, not technology for its own sake."],
-      ["3. Build and connect", "We build the chatbot, feature or automation and connect it to your website, app or tools."],
-      ["4. Test with real questions", "We test with real customer questions and refine answers before it goes live."]
-    ],
-    who: "For businesses in Nepal answering the same customer questions every day, following up leads manually, or wanting AI features in their product without hiring a full AI team. Based in Kathmandu, Nepal.",
-    faqs: [
-      ["What AI features can you add to my business?", "Common starting points are an AI chatbot for customer questions, automated lead follow-ups, smart search or recommendations on your website, and workflow automation between your tools."],
-      ["How much does AI automation cost in Nepal?", "It depends on the feature and integrations, so we give a custom quote after understanding your workflow. Message us on WhatsApp and describe the repetitive work you want to remove."],
-      ["Will the chatbot answer in Nepali?", "We can build chatbots that handle English and Nepali customer questions, including Roman Nepali, tested with real questions from your customers."],
-      ["Do I need a new website for AI features?", "Usually not. AI chatbots and automation can connect to your existing website, app and tools. We confirm during scoping."]
-    ]
-  },
-  "digital-marketing": {
-    h1: "Digital Marketing in Nepal",
-    intro: "KodeAxis helps businesses in Nepal be seen and remembered — social media management, content production and Meta Ads on Facebook and Instagram, with clear reporting. Pricing is a custom quote based on the channels and content you need.",
-    waText: "Hi KodeAxis, I need digital marketing for my business in Nepal.",
-    included: [
-      ["Social media management", "Consistent, professional presence on your pages with planned content and regular publishing."],
-      ["Content production", "Posts, graphics and short videos that make your products and services easy to understand."],
-      ["Meta Ads", "Facebook and Instagram campaigns planned, set up, monitored and reported — with honest expectations."],
-      ["Brand communication", "Clear messaging and visuals so customers remember your business, not just see it once."]
-    ],
-    process: [
-      ["1. Understand your market", "We learn what you sell, who buys it, and where those customers spend time online."],
-      ["2. Content plan", "We plan monthly content and campaigns around your offers and seasons."],
-      ["3. Publish and advertise", "We produce and publish content, and run paid campaigns where they make sense."],
-      ["4. Report and improve", "You get clear reporting on reach, enquiries and what we will improve next."]
-    ],
-    who: "For businesses in Nepal that want steady enquiries from Facebook, Instagram and Google instead of random posting — shops, restaurants, clinics, hotels, service providers and growing brands. Based in Kathmandu, Nepal.",
-    faqs: [
-      ["How much does digital marketing cost in Nepal?", "It depends on channels, content volume and ad budget, so we give a custom quote after a short discussion. Message us on WhatsApp with your business and goals."],
-      ["Which platforms do you manage?", "Mainly Facebook and Instagram, where most customers in Nepal are, plus content for TikTok and YouTube when it fits your business."],
-      ["Do you guarantee sales from ads?", "No honest marketer can guarantee sales. We guarantee careful setup, clear targeting, monitoring and reporting, and we tell you plainly what the results show."],
-      ["Can you make the content too?", "Yes. Graphics, posts and short promotional videos are part of our creative production, so content and campaigns stay consistent."]
-    ]
-  }
-};
-
-function SeoServicePage({ slug }) {
-  const p = seoServicePages[slug];
-  return <>
-    <PageHead kicker="SERVICES" title={p.h1} intro={p.intro}>
-      <span className="status-tag live">PROJECTS OPEN</span>
-      <div className="social-row">{Object.entries(svcPages).filter(([k]) => k !== slug).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}</div>
-    </PageHead>
-    {slug === "website-development" && <LaunchOffer />}
-    <section className="mission section-pad">
-      <div className="container">
-        <p className="overline">What is included</p>
-        <h2>{p.h1} <em>with KodeAxis.</em></h2>
-        <div className="why-grid">{p.included.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
-      </div>
-    </section>
-    <section className="mission section-pad" style={{ paddingTop: 0 }}>
-      <div className="container">
-        <p className="overline">How it works</p>
-        <h2>Simple process, <em>clear steps.</em></h2>
-        <div className="why-grid">{p.process.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
-        <p className="heading-note" style={{ marginTop: 36, maxWidth: 760 }}>{p.who}</p>
-        <p className="heading-note" style={{ maxWidth: 760 }}>Don't just imagine the future. Engineer it.</p>
-      </div>
-    </section>
-    <section className="faq section-pad" style={{ paddingTop: 0 }}>
-      <div className="container">
-        <h2>Frequently asked questions</h2>
-        {p.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
-        <div className="cta-row" style={{ marginTop: 56 }}>
-          <p><b>Ready to start?</b> Message KodeAxis on WhatsApp and tell us about your business. We will reply with the next step and a clear quote.</p>
-          <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(p.waText)}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={17} /></a>
-        </div>
-      </div>
-    </section>
   </>;
 }
 
@@ -1041,9 +903,12 @@ function BlogPage() {
     <section className="mission section-pad" id="articles">
       <div className="container">
         <p className="overline">Featured articles</p>
-        <h2>Planned <em>articles.</em></h2>
-        <p className="heading-note">We are preparing our first articles. We publish practical content based on real experience, so each piece will be written and checked before it goes live. Follow KodeAxis for practical technology insights, tutorials, educational resources, and company updates.</p>
-        <ul className="planned-list">{plannedArticles.map(a => <li key={a}><span>{a}</span><span className="status-tag">COMING SOON</span></li>)}</ul>
+        <h2>Latest <em>articles.</em></h2>
+        <div className="grid3">
+          <article className="value-card"><h3>How Much Does a Website Cost in Nepal?</h3><p>A business website in Nepal usually starts from NPR 14,999 for a clean starter site with home, services, contact and WhatsApp enquiry. A bigger site with up to 10 pages, blog and enquiry forms is around NPR 24,999. Custom apps, booking systems and AI automation are quoted after understanding your business. Domain and hosting are paid separately at cost, in your own name, so you fully own your website. Before paying anyone, ask: who owns the domain, is WhatsApp enquiry included, and will Google find the site?</p></article>
+          <article className="value-card"><h3>Website vs Facebook Page: What Does Your Business Need?</h3><p>A Facebook Page is free and good for daily posts, but you do not own it and Google search rarely shows it first. A website is your own digital shop: customers find you on Google, see services and prices, and message you on WhatsApp. The best setup for most businesses in Nepal is both — Facebook and Instagram for attention, website for trust, search and enquiries.</p></article>
+          <article className="value-card"><h3>Google Reviews: Why Hotels and Clinics Lose Customers</h3><p>Guests and patients check Google reviews before they call. A business with 7 reviews looks new or risky next to a competitor with 200 reviews, even if the service is better. Ask every happy customer for a review, reply to every review, keep photos and opening hours updated, and make WhatsApp booking one tap away. Reviews are free marketing that works while you sleep.</p></article>
+        </div>
       </div>
     </section>
   </>;
@@ -1324,7 +1189,6 @@ function Router({ path }) {
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
     <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/pricing">VIEW PRICING</a></div></PageHead>
     <LaunchOffer /><Services /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /><CtaBand text="Ready to start your website project?" /></>;
-  if (path.startsWith("/services/") && seoServicePages[path.slice(10)]) return <SeoServicePage slug={path.slice(10)} />;
   if (path.startsWith("/services/") && svcPages[path.slice(10)]) return <ServicePage slug={path.slice(10)} />;
   if (path === "/academy") return <><PageHead kicker="ACADEMY" title="KodeAxis Academy" intro="Practical, project-based technology education for students, beginners and aspiring professionals. Launching soon." /><Division d={byId("academy")} /><CtaBand text="Interested in learning with us?" /></>;
   if (path === "/projects") return <><PageHead kicker="PROJECTS" title="Our Projects" /><Work /></>;

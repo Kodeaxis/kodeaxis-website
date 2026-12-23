@@ -26,6 +26,18 @@ const projects = [
     description: ["Nepal Education Hub is an educational initiative focused on making quality learning resources more accessible to students across Nepal.", "Its goal is to support students through structured educational content, exam preparation resources, and interactive learning experiences."],
     label: "Key features", tags: ["SEE examination preparation", "Grade 11 and 12 NEB resources", "Model questions and practice materials", "Interactive quizzes", "Educational lessons and resources", "Student-focused learning experience"],
     focus: "Developing digital educational resources that make learning, practicing, and preparing for examinations easier for students."
+  },
+  {
+    number: "03", category: "AI software | Business automation", name: "KodeAxis Business AI", visual: "education",
+    description: ["KodeAxis Business AI is a multi-tenant AI customer-communication platform built for businesses in Nepal, in Nepali and English including Roman Nepali.", "Businesses connect their channels, approve their knowledge, and AI answers customers while staff supervise a unified inbox, take over conversations, and capture leads."],
+    label: "Key features", tags: ["AI customer replies", "Unified inbox", "Knowledge base with approval", "Lead capture", "Human takeover", "Nepali + English"],
+    focus: "Helping businesses reply faster and never miss a customer enquiry, with humans always in control."
+  },
+  {
+    number: "04", category: "Web development | Business website", name: "KodeAxis Website", visual: "tiffin",
+    description: ["The official KodeAxis website: fast, mobile-first, with clear packages, WhatsApp enquiry, service pages and SEO built in.", "Designed, written and deployed by KodeAxis on Cloudflare, with analytics-ready cookie consent and a blog for practical business guides."],
+    label: "Key features", tags: ["Mobile-first design", "WhatsApp enquiry", "SEO service pages", "Blog & insights", "Fast Cloudflare hosting"],
+    focus: "Showing exactly what a KodeAxis business website looks like: clear prices, fast loading, enquiries on WhatsApp."
   }
 ];
 

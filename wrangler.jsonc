@@ -1,8 +1,12 @@
-﻿{
+{
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "kodeaxis-website",
   "main": "./worker-build/index.js",
   "compatibility_date": "2026-12-16",
+  // Dashboard variables (e.g. RESEND_API_KEY for the contact form) must
+  // survive deploys. Without this, wrangler deletes plain-text dashboard
+  // variables on every deploy and the enquiry form breaks.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

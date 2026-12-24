@@ -5,7 +5,7 @@ import { faqGroups } from "./faq.js";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X, Code2, PanelsTopLeft,
-  Megaphone, GraduationCap, Briefcase, Compass, Cpu, Palette, RefreshCw, MessageSquare, Hourglass, Network, Lightbulb, ShieldCheck, Target, BookOpen, Award, Users, TrendingUp, Mail, MessageCircle, Github,
+  Megaphone, GraduationCap, Briefcase, Compass, Cpu, Palette, RefreshCw, MessageSquare, Hourglass, Lightbulb, ShieldCheck, Target, BookOpen, Award, Users, TrendingUp, Mail, MessageCircle, Github,
   Linkedin, Instagram, Check, MoveUpRight
 } from "lucide-react";
 import "./styles.css";
@@ -387,13 +387,51 @@ function Divisions() {
 
 const why = [
   [Compass, "Solutions Focused on Your Needs", "Every business and project has different requirements. We take time to understand your goals and challenges before recommending a solution.", "Your Needs"],
-  [Cpu, "Technology with a Purpose", "We use technology to solve practical problems, simplify processes, and create useful digital experiences rather than adding unnecessary complexity.", "Right Technology"],
-  [Palette, "Creative & Modern Approach", "We combine modern design principles, thoughtful development, and creative thinking to build professional digital products.", "Creative Approach"],
-  [RefreshCw, "Learning and Continuous Improvement", "We believe improvement never stops. We continuously explore new technologies, develop our skills, and improve the way we work.", "Always Learning"],
   [MessageSquare, "Clear Communication", "We value transparency, honest discussions, and regular project updates so clients understand the process and progress.", "Clear Communication"],
-  [Hourglass, "Long-Term Thinking", "We don't focus only on completing a project. We consider usability, future improvements, and how a solution can continue supporting your goals.", "Long-Term Thinking"],
-  [Network, "One Connected Digital Partner", "From website development and digital marketing to education and business technology, our connected service areas allow us to support different stages of digital growth.", "One Partner"]
+  [Hourglass, "Long-Term Thinking", "We don't focus only on completing a project. We consider usability, future improvements, and how a solution can continue supporting your goals.", "Long-Term Thinking"]
 ];
+
+function Proof() {
+  const featured = ["Nepal Education Hub", "Your Tiffin", "KodeAxis Business AI"].map(name => projects.find(p => p.name === name)).filter(Boolean);
+  return (
+    <section className="work section-pad" id="proof">
+      <div className="container">
+        <div className="work-heading">
+          <div>
+            <div className="section-kicker"><span>OUR WORK</span><i /></div>
+            <p className="overline">Real projects, built by KodeAxis</p>
+            <h2>Our <em>work.</em></h2>
+          </div>
+          <p>Not mockups — real products we have designed, built and deployed. See all five projects, including this website.</p>
+        </div>
+        <div className="proof-grid">
+          {featured.map(project => (
+            <article className="proof-card" key={project.number}>
+              <div className={`project-art ${project.visual}`}>
+                <div className={project.image ? "art-window shot" : "art-window"}>
+                  <div className="art-bar"><i /><i /><i /></div>
+                  {project.image && <img src={project.image} alt={`${project.name} website preview`} width={project.imageSize[0]} height={project.imageSize[1]} loading="lazy" />}
+                  {project.video && <video className="project-video" src={project.video} autoPlay muted loop playsInline preload="metadata" aria-label={`${project.name} demo video`} />}
+                  {!project.image && !project.video && <div className="edu-art"><span>KODEAXIS<br /><b>BUSINESS AI</b></span><div className="art-block" /></div>}
+                </div>
+              </div>
+              <div className="proof-body">
+                <div className="project-category">{project.category}</div>
+                <h3>{project.name}</h3>
+                <p>{project.description[0]}</p>
+                <div className="tag-list">{project.tags.slice(0, 3).map(tag => <span key={tag}>{tag}</span>)}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="cta-row">
+          <p><b>Want something like this for your business?</b> Tell us what you sell, and we will reply with a fixed quote.</p>
+          <a className="primary-button" href="/projects">See all projects <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function WhyChoose() {
   return (
@@ -1208,7 +1246,7 @@ const hiddenPaths = routes.filter(r => r.hidden).map(r => r.path);
 
 function Router({ path }) {
   if (hiddenPaths.includes(path)) return <NotFound />;
-  if (path === "/") return <><Hero /><LaunchOffer /><WhyChoose /><TechnologyStack /><Divisions /><CtaBand /></>;
+  if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><TechnologyStack /><Divisions /><CtaBand /></>;
   if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="A Nepal-based technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
     <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/pricing">VIEW PRICING</a></div></PageHead>

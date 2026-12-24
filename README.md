@@ -62,7 +62,7 @@ Open the local URL Vite prints (usually http://localhost:5173).
 npm run build
 ```
 
-This runs the Vite build and the prerender script, producing the production site in `dist/`, including one HTML file per page plus `sitemap.xml` and `robots.txt`.
+This runs the Vite build and the prerender script, producing the production site in `dist/`, including one HTML file per page plus `sitemap.xml` and `robots.txt`. It also regenerates `worker-build/index.js` from `functions/` (via `wrangler pages functions build`), so contact-form changes in `functions/api/contact.js` always deploy — never edit `worker-build/index.js` by hand.
 
 ### Test the contact form locally
 

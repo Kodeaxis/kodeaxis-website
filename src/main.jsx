@@ -1246,7 +1246,7 @@ const hiddenPaths = routes.filter(r => r.hidden).map(r => r.path);
 
 function Router({ path }) {
   if (hiddenPaths.includes(path)) return <NotFound />;
-  if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><TechnologyStack /><Divisions /><CtaBand /></>;
+  if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><Divisions /><CtaBand /></>;
   if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="A Nepal-based technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
     <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/pricing">VIEW PRICING</a></div></PageHead>

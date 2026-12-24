@@ -455,6 +455,8 @@ h2 em { color: #73899d; font-style: normal; }
 .pkg-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:42px; }
 .pkg-card { background:#fff; border:1px solid var(--line); padding:27px; display:flex; flex-direction:column; align-items:flex-start; }
 .pkg-card.rec { border-color:#27b9cc; box-shadow:0 12px 35px rgba(16,27,45,.08); }
+.pkg-card.rec li { color:#e8e4d8; }
+.pkg-card.rec .offer-npr { color:#e3b36d; }
 .pkg-card h3 { margin:0 0 12px; font-size:19px; }
 .offer-npr { display:block; color:#167f9c; font-size:19px; font-weight:800; line-height:1.4; margin-bottom:18px; }
 .pkg-card ul { list-style:none; padding:0; margin:0 0 22px; display:grid; gap:10px; flex:1; }

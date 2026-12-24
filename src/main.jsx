@@ -862,6 +862,10 @@ function ServicePage({ slug }) {
     <PageHead kicker="SERVICES" title={name} intro={groups[0][1]}>
       <span className={`status-tag ${isLive || slug === "digital-marketing" ? "live" : ""}`}>{isLive ? "PROJECTS OPEN" : slug === "digital-marketing" ? "PROJECTS OPEN" : "PROJECTS OPEN BY ASSESSMENT"}</span>
       <div className="social-row">{Object.entries(svcPages).filter(([k]) => k !== slug).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}</div>
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center", marginTop: 28 }}>
+        <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I am interested in ${name}.`)}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={17} /></a>
+        <a className="text-link" href="/pricing">See packages — from NPR 14,999 <ArrowUpRight size={16} /></a>
+      </div>
     </PageHead>
     {isLive && <LaunchOffer />}
     <Division d={dd} />

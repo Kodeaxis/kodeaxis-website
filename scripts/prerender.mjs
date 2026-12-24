@@ -1,14 +1,18 @@
-// Runs after `vite build`: writes one HTML file per page (own title, description, canonical, schema), plus sitemap.xml and robots.txt.
+// Runs after `vite build` + the SSR build (`vite build --ssr src/entry-server.jsx`):
+// writes one HTML file per page with the real rendered body inside #root (so search
+// engines and AI fetchers see the content without JavaScript), its own title,
+// description, canonical and schema, plus sitemap.xml and robots.txt.
 import fs from "node:fs";
 import path from "node:path";
 import { faqGroups } from "../src/faq.js";
 import { SITE_URL, routes, GSC_TOKEN, orgSchema, serviceSchema } from "../src/seo.js";
+import { render as renderApp } from "../dist-server/entry-server.js";
 
 const dist = "dist";
 const base = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-function render(r, { noindex = false } = {}) {
+function renderPage(r, { noindex = false } = {}) {
   const url = (r.canonicalBase || SITE_URL) + r.path;
   let h = base
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
@@ -29,16 +33,20 @@ function render(r, { noindex = false } = {}) {
     r.service ? `<script type="application/ld+json">${JSON.stringify(serviceSchema(r))}</script>` : "",
     r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""
   ].filter(Boolean).join("\n    ");
-  return h.replace("</head>", `    ${extra}\n  </head>`);
+  h = h.replace("</head>", `    ${extra}\n  </head>`);
+  // Inject the server-rendered page body; the client hydrates this markup.
+  const body = renderApp(r.path);
+  if (!h.includes('<div id="root"></div>')) throw new Error("prerender: empty #root not found in built index.html");
+  return h.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 }
 
 const live = routes.filter(r => !r.hidden);
 for (const r of live) {
   const dir = r.path === "/" ? dist : path.join(dist, r.path);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), render(r));
+  fs.writeFileSync(path.join(dir, "index.html"), renderPage(r));
 }
-fs.writeFileSync(path.join(dist, "404.html"), render({ path: "/404", title: "Page not found | KodeAxis", description: "This page could not be found." }, { noindex: true }));
+fs.writeFileSync(path.join(dist, "404.html"), renderPage({ path: "/404", title: "Page not found | KodeAxis", description: "This page could not be found." }, { noindex: true }));
 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, "sitemap.xml"),

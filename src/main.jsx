@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { routes, GA_ID } from "./seo.js";
 import { legalDocs, LegalBody } from "./legal.jsx";
 import { faqGroups } from "./faq.js";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X, Code2, PanelsTopLeft,
   Megaphone, GraduationCap, Briefcase, Compass, Cpu, Palette, RefreshCw, MessageSquare, Hourglass, Network, Lightbulb, ShieldCheck, Target, BookOpen, Award, Users, TrendingUp, Mail, MessageCircle, Github,
@@ -821,6 +821,8 @@ function PricingPage() {
 
 const svcPages = {
   "website-development": ["Website Development", "technology", [0]],
+  "app-development": ["App Development", "technology", [3]],
+  "ai-automation": ["AI Automation", "business", [2]],
   "web-application-development": ["Web Application Development", "technology", [1]],
   "ui-ux-design": ["UI/UX Design", "technology", [2]],
   "digital-marketing": ["Digital Marketing & Creative Services", "marketing", [0, 1, 2, 3, 4]]
@@ -992,7 +994,7 @@ const partnerAreas = [
 ];
 
 const API_URL = "/api/contact";
-const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : "id" + Date.now().toString(16) + Math.random().toString(16).slice(2) + "0000000000");
+const newId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "id" + Date.now().toString(16) + Math.random().toString(16).slice(2) + "0000000000");
 const GENERIC_ERROR = "We couldn't send your message right now. Please try again in a moment, or contact us on WhatsApp or at " + CONTACT_EMAIL + ".";
 
 // Sends a form to the secure backend (functions/api/contact.js). No email app is ever opened.
@@ -1238,6 +1240,10 @@ function loadAnalytics() {
 }
 
 function CookieBanner() {
+  // Render only after mount: consent lives in localStorage, so prerendered HTML
+  // must not guess it (that would mismatch during hydration for returning visitors).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   const [consent, setConsent] = useState(readConsent);
   const [open, setOpen] = useState(!readConsent());
   const [custom, setCustom] = useState(false);
@@ -1254,7 +1260,7 @@ function CookieBanner() {
     if (GA_ID && !v.analytics) window[`ga-disable-${GA_ID}`] = true;
     setConsent(v); setOpen(false); setCustom(false);
   }
-  if (!open) return null;
+  if (!mounted || !open) return null;
   const opts = [
     ["functional", "Functional", "Remember your preferences and settings."],
     ["analytics", "Analytics", GA_ID ? "Help us understand how visitors use the site." : "Not used on this website yet."],
@@ -1279,8 +1285,10 @@ function CookieBanner() {
   );
 }
 
-function App() {
-  const path = (window.location.pathname.replace(/\/+$/, "") || "/");
+export function App({ path: pathProp } = {}) {
+  // pathProp is passed by the build-time prerenderer (src/entry-server.jsx);
+  // in the browser the path comes from the URL.
+  const path = pathProp ?? (window.location.pathname.replace(/\/+$/, "") || "/");
   useEffect(() => {
     const r = routes.find(x => x.path === path);
     if (r) document.title = r.title;
@@ -1289,4 +1297,11 @@ function App() {
   return <><Header /><main><Router path={path} /></main><Footer /><CookieBanner /></>;
 }
 
-createRoot(document.getElementById("root")).render(<React.StrictMode><App /></React.StrictMode>);
+if (typeof document !== "undefined") {
+  const rootEl = document.getElementById("root");
+  const app = <React.StrictMode><App /></React.StrictMode>;
+  // Prerendered pages ship real HTML inside #root: hydrate it instead of
+  // throwing it away and re-rendering from scratch.
+  if (rootEl.hasChildNodes()) hydrateRoot(rootEl, app);
+  else createRoot(rootEl).render(app);
+}

@@ -27,7 +27,7 @@ export const faqGroups = [
     ["Which areas of Nepal do you serve?", "We serve businesses and organizations across Nepal. Project discussions, delivery requirements, and support arrangements are agreed individually."]
   ]},
   { title: "Contact & Support", items: [
-    ["How can I contact KodeAxis?", "Message us on WhatsApp at +977 9701854221, use our website contact form, or email us at kodeaxis.official@gmail.com. We are based in Kathmandu, Nepal."],
+    ["How can I contact KodeAxis?", "Message us on WhatsApp at +977 9701854221, use our website contact form, or email us at tech@kodeaxisnp.com. We are based in Kathmandu, Nepal."],
     ["How quickly will you respond?", "We aim to respond to enquiries during our regular business hours. Response times may vary depending on enquiry volume."]
   ]}
 ];

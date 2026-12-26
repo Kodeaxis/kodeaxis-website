@@ -5,7 +5,7 @@ const UPDATED = "December 13, 2026";
 const CONTACT = [
   "For questions or requests, contact:",
   "KodeAxis — Kathmandu, Nepal",
-  "Email: kodeaxis.official@gmail.com"
+  "Email: tech@kodeaxisnp.com"
 ];
 
 export const legalDocs = {
@@ -29,7 +29,7 @@ export const legalDocs = {
         ul: ["Access your personal information.", "Correct inaccurate information.", "Request deletion of your information.", "Withdraw consent where processing is based on consent.", "Ask questions about how your information is handled."] },
       { h: "8. Children's Privacy", p: ["Our website is not intended to knowingly collect personal information from children without appropriate authorization or legal basis."] },
       { h: "9. Changes to This Policy", p: ["We may update this Privacy Policy when our services, website, or legal requirements change.", "Updates will be published on this page with a revised date."] },
-      { h: "10. Contact Us", p: ["For privacy-related questions or requests, contact:", "KodeAxis, Kathmandu, Nepal", "Email: kodeaxis.official@gmail.com"] }
+      { h: "10. Contact Us", p: ["For privacy-related questions or requests, contact:", "KodeAxis, Kathmandu, Nepal", "Email: tech@kodeaxisnp.com"] }
     ],
     outro: "By using our website, you acknowledge that you have read this Privacy Policy."
   },
@@ -54,7 +54,7 @@ export const legalDocs = {
       { h: "8. Limitation of Liability", p: ["We aim to provide reliable information and services. However, we do not guarantee uninterrupted website availability or that every website feature will always be error-free.", "To the extent permitted by applicable law, KodeAxis will not be responsible for indirect losses arising from the use of this website.", "Nothing in these terms excludes liability that cannot legally be excluded."] },
       { h: "9. Changes to These Terms", p: ["We may update these Terms & Conditions when our services, website, or business requirements change.", "Updated terms will be published on this page with a revised date."] },
       { h: "10. Governing Law", p: ["These Terms & Conditions are intended to be governed by the applicable laws of Nepal, subject to any mandatory legal requirements."] },
-      { h: "11. Contact Information", p: ["For questions about these Terms & Conditions, contact:", "KodeAxis, Kathmandu, Nepal", "Email: kodeaxis.official@gmail.com"] }
+      { h: "11. Contact Information", p: ["For questions about these Terms & Conditions, contact:", "KodeAxis, Kathmandu, Nepal", "Email: tech@kodeaxisnp.com"] }
     ],
     outro: "By using the KodeAxis website, you acknowledge that you have read and understood these Terms & Conditions."
   },
@@ -79,7 +79,7 @@ export const legalDocs = {
       { h: "4. Third-Party Cookies", p: ["Some third-party services integrated into our website may use their own cookies.", "These may include analytics, advertising, embedded content, or social media services.", "Their cookie practices are governed by their respective privacy policies."] },
       { h: "5. Managing Cookie Preferences", p: ["You can manage or disable cookies through your browser settings, or change your choice at any time using the Cookie Preferences link in the footer of this website.", "Please note that disabling certain cookies may affect website functionality.", "Where required by applicable law, we will request your consent before placing non-essential cookies."] },
       { h: "6. Changes to This Policy", p: ["We may update this Cookie Policy when our website functionality, services, or legal requirements change.", "Any updates will be published on this page with a revised date."] },
-      { h: "7. Contact Us", p: ["For questions about this Cookie Policy, contact:", "KodeAxis, Kathmandu, Nepal", "Email: kodeaxis.official@gmail.com"] }
+      { h: "7. Contact Us", p: ["For questions about this Cookie Policy, contact:", "KodeAxis, Kathmandu, Nepal", "Email: tech@kodeaxisnp.com"] }
     ]
   }
 };

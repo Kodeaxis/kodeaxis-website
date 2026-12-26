@@ -1272,8 +1272,32 @@ function Router({ path }) {
 
 const CONSENT_KEY = "kodeaxis_cookie_consent";
 function readConsent() { try { const v = JSON.parse(localStorage.getItem(CONSENT_KEY)); return v && v.v === 1 ? v : null; } catch { return null; } }
+function clearAnalyticsCookies() {
+  // Withdrawing analytics consent must also remove cookies GA already set,
+  // not just stop future hits. GA cookies live on the registrable domain
+  // (e.g. .kodeaxisnp.com) with path=/, so expire every domain variant.
+  if (GA_ID) window[`ga-disable-${GA_ID}`] = true;
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  }
+  const names = document.cookie.split(";").map(c => c.split("=")[0].trim())
+    .filter(n => /^(_ga(_.*)?|_gid|_gat(_.*)?|_gac_.*|__utm.*)$/.test(n));
+  const host = window.location.hostname;
+  const domains = [null, host, `.${host}`];
+  const parts = host.split(".");
+  for (let i = 1; i < parts.length - 1; i++) {
+    const parent = parts.slice(i).join(".");
+    domains.push(parent, `.${parent}`);
+  }
+  for (const name of names) {
+    for (const domain of domains) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+}
 function loadAnalytics() {
   if (!GA_ID || window.__gaLoaded) return;
+  window[`ga-disable-${GA_ID}`] = false;
   window.__gaLoaded = true;
   const sc = document.createElement("script");
   sc.async = true; sc.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -1297,11 +1321,15 @@ function CookieBanner() {
     window.addEventListener("kodeaxis:cookie-settings", h);
     return () => window.removeEventListener("kodeaxis:cookie-settings", h);
   }, [consent]);
-  useEffect(() => { if (consent && consent.analytics) loadAnalytics(); }, [consent]);
+  useEffect(() => {
+    if (!consent) return;
+    if (consent.analytics) loadAnalytics();
+    else clearAnalyticsCookies();
+  }, [consent]);
   function choose(c) {
     const v = { essential: true, functional: !!c.functional, analytics: !!c.analytics, marketing: !!c.marketing, v: 1 };
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify(v)); } catch {}
-    if (GA_ID && !v.analytics) window[`ga-disable-${GA_ID}`] = true;
+    if (!v.analytics) clearAnalyticsCookies();
     setConsent(v); setOpen(false); setCustom(false);
   }
   if (!mounted || !open) return null;

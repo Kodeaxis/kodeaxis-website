@@ -7,6 +7,7 @@ import path from "node:path";
 import { faqGroups } from "../src/faq.js";
 import { SITE_URL, routes, GSC_TOKEN, orgSchema, serviceSchema } from "../src/seo.js";
 import { render as renderApp } from "../dist-server/entry-server.js";
+import { OG_IMAGE_JPG_BASE64 } from "./og-image-data.js";
 
 const dist = "dist";
 const base = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -23,11 +24,16 @@ function renderPage(r, { noindex = false } = {}) {
     noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:site_name" content="KodeAxis" />`,
-    `<meta property="og:image" content="${SITE_URL}/og-image.png" />`,
+    `<meta property="og:image" content="${SITE_URL}/og-image.jpg" />`,
+    `<meta property="og:image:secure_url" content="${SITE_URL}/og-image.jpg" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="KodeAxis logo" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(r.title)}" />`,
     `<meta name="twitter:description" content="${esc(r.description)}" />`,
-    `<meta name="twitter:image" content="${SITE_URL}/og-image.png" />`,
+    `<meta name="twitter:image" content="${SITE_URL}/og-image.jpg" />`,
     GSC_TOKEN ? `<meta name="google-site-verification" content="${GSC_TOKEN}" />` : "",
     `<script type="application/ld+json">${JSON.stringify(orgSchema())}</script>`,
     r.service ? `<script type="application/ld+json">${JSON.stringify(serviceSchema(r))}</script>` : "",
@@ -39,6 +45,9 @@ function renderPage(r, { noindex = false } = {}) {
   if (!h.includes('<div id="root"></div>')) throw new Error("prerender: empty #root not found in built index.html");
   return h.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 }
+
+// WhatsApp-friendly JPEG preview image (see og-image-data.js).
+fs.writeFileSync(path.join(dist, "og-image.jpg"), Buffer.from(OG_IMAGE_JPG_BASE64, "base64"));
 
 const live = routes.filter(r => !r.hidden);
 for (const r of live) {

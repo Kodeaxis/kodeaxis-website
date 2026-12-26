@@ -47,7 +47,7 @@ export const routes = [
   { path: "/terms", title: "Terms & Conditions | KodeAxis", description: "Terms for using the KodeAxis website and engaging with its services, including project agreements, payments and intellectual property." },
   { path: "/cookies", title: "Cookie Policy | KodeAxis", description: "How KodeAxis uses cookies and similar technologies, and how you can manage your cookie preferences." },
   { path: "/contact", title: "Contact KodeAxis | Start Your Project in Nepal",
-    description: "Contact KodeAxis in Kathmandu, Nepal to discuss a website for your business. WhatsApp +977 9701854221 or email kodeaxis.official@gmail.com." }
+    description: "Contact KodeAxis in Kathmandu, Nepal to discuss a website for your business. WhatsApp +977 9701854221 or email tech@kodeaxisnp.com." }
 ];
 
 export const orgSchema = () => ({
@@ -57,7 +57,7 @@ export const orgSchema = () => ({
       alternateName: ["Kode Axis", "KodeAxis Nepal", "Kode Axis Nepal", "kodeaxisnp", "CodeAxis", "Code Axis", "CodeAxis Nepal"], url: SITE_URL + "/",
       logo: SITE_URL + "/brand/logo-dark.png", slogan: "Don't just imagine the future. Engineer it.",
       description: "Nepal-based technology and digital innovation company offering web and app development, AI automation, creative production, digital marketing and advertising.",
-      email: "kodeaxis.official@gmail.com", telephone: "+9779701854221",
+      email: "tech@kodeaxisnp.com", telephone: "+9779701854221",
       contactPoint: { "@type": "ContactPoint", telephone: "+9779701854221", contactType: "customer service" },
       address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
       ...(SOCIAL_URLS.length ? { sameAs: SOCIAL_URLS } : {}) },

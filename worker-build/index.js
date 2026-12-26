@@ -152,7 +152,7 @@ async function onRequestPost({ request, env }) {
 __name(onRequestPost, "onRequestPost");
 var onRequest = /* @__PURE__ */ __name(() => reply(405, { ok: false, message: "Method not allowed." }, { Allow: "POST" }), "onRequest");
 
-// ../.wrangler/tmp/pages-G9GaqK/functionsRoutes-0.6776376890923157.mjs
+// ../.wrangler/tmp/pages-DOjdEb/functionsRoutes-0.5557288474342402.mjs
 var routes = [
   {
     routePath: "/api/contact",
@@ -170,7 +170,7 @@ var routes = [
   }
 ];
 
-// ../../../../AppData/Local/npm-cache/_npx/32026684e21afda6/node_modules/path-to-regexp/dist.es2015/index.js
+// ../node_modules/path-to-regexp/dist.es2015/index.js
 function lexer(str) {
   var tokens = [];
   var i = 0;
@@ -496,7 +496,7 @@ function pathToRegexp(path, keys, options) {
 }
 __name(pathToRegexp, "pathToRegexp");
 
-// ../../../../AppData/Local/npm-cache/_npx/32026684e21afda6/node_modules/wrangler/templates/pages-template-worker.ts
+// ../node_modules/wrangler/templates/pages-template-worker.ts
 var escapeRegex = /[.+?^${}()|[\]\\]/g;
 function getOriginalPathPrefix(requestPath, normalizedPrefix) {
   let end = 0;

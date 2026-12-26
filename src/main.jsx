@@ -517,7 +517,7 @@ function Team() {
         <div className="section-kicker"><span>HOW WE WORK</span><i /></div>
         <p className="overline">A practical, collaborative approach</p>
         <h2>Built around <em>your goals.</em></h2>
-        <p className="heading-note">Every project starts with understanding the problem. We bring together the skills and tools required for the work, keep communication clear, and focus on delivering a useful result.</p>
+        <p className="heading-note">KodeAxis is led by its founder, Anish Basnet, in Kathmandu, Nepal. Every project starts with understanding the problem. We bring together the skills and tools required for the work, keep communication clear, and focus on delivering a useful result.</p>
         <div className="value-grid">
           <article className="value-card"><Target size={24} strokeWidth={1.5} /><h3>Understand</h3><p>We clarify your goals, users, requirements, and priorities before recommending a solution.</p></article>
           <article className="value-card"><Code2 size={24} strokeWidth={1.5} /><h3>Build</h3><p>We design and develop around the agreed scope, with attention to usability, performance, and reliability.</p></article>
@@ -1247,7 +1247,7 @@ const hiddenPaths = routes.filter(r => r.hidden).map(r => r.path);
 function Router({ path }) {
   if (hiddenPaths.includes(path)) return <NotFound />;
   if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><Divisions /><CtaBand /></>;
-  if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="A Nepal-based technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
+  if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="KodeAxis was founded in Nepal by Anish Basnet — a technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
     <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/pricing">VIEW PRICING</a></div></PageHead>
     <LaunchOffer /><Services /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /><CtaBand text="Ready to start your website project?" /></>;

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { routes, GA_ID } from "./seo.js";
 import { legalDocs, LegalBody } from "./legal.jsx";
 import { faqGroups } from "./faq.js";
+import { articles, articleBySlug } from "./blog.js";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X, Code2, PanelsTopLeft,
@@ -939,40 +940,119 @@ function FAQPage() {
   </>;
 }
 
-const blogCats = [
-  ["Technology", "Explore web development, software, artificial intelligence, and emerging technologies.", ["Latest Technology Trends", "Artificial Intelligence", "Software Development", "Web Applications", "Digital Tools"]],
-  ["Web Development", "Learn how websites and web applications are designed, developed, and maintained.", ["HTML, CSS & JavaScript", "React & Next.js", "Website Development", "Frontend & Backend", "Programming Tutorials"]],
-  ["Digital Marketing", "Understand how businesses can reach customers and grow online.", ["Social Media Marketing", "Meta Advertising", "SEO", "Content Creation", "Digital Branding"]],
-  ["Business & Entrepreneurship", "Practical ideas for starting, managing, and growing businesses.", ["Starting a Business in Nepal", "Startup Development", "Business Automation", "Productivity", "Digital Transformation"]],
-  ["Education & Career", "Resources for students, learners, and people building careers in technology.", ["Programming for Beginners", "Technology Career Guides", "Learning Resources", "Digital Skills", "Career Development"]]
-];
-const plannedArticles = ["How to Start a Website for Your Business in Nepal", "Website vs Facebook Page: What Does Your Business Need?", "How AI Is Changing Businesses in Nepal", "A Beginner's Guide to Learning Web Development", "How Businesses Can Use Digital Marketing", "What Is UI/UX Design and Why Does It Matter?", "How to Start Learning Python from Zero", "Essential Digital Tools for Nepali Entrepreneurs"];
+const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+function ArticleMeta({ a }) {
+  return (
+    <p className="article-meta">
+      <span className="article-author"><span className="author-dot" aria-hidden="true">AB</span> Anish Basnet</span>
+      <span aria-hidden="true">·</span>
+      <time dateTime={a.date}>{fmtDate(a.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{a.readMins} min read</span>
+    </p>
+  );
+}
 
 function BlogPage() {
+  const [featured, ...rest] = articles;
   return <>
-    <PageHead kicker="BLOG & INSIGHTS" title="Ideas, Knowledge & Digital Growth" intro="Explore practical insights about technology, web development, digital marketing, business, and education. We believe knowledge should lead to action, so our articles will help individuals, entrepreneurs, students, and businesses understand technology and use it effectively.">
-      <p style={{ display: "flex", gap: 22, flexWrap: "wrap", alignItems: "center" }}><a className="primary-button" href="#articles">Explore Articles <ArrowUpRight size={17} /></a><a className="text-link" href="/contact">Contact Us <ArrowUpRight size={16} /></a></p>
-    </PageHead>
-    <section className="values section-pad">
-      <div className="container">
-        <p className="overline">Categories</p>
-        <h2>What we <em>will write about.</em></h2>
-        <div className="grid3">
-          {blogCats.map(([t, d, topics]) => (
-            <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p><ul>{topics.map(x => <li key={x}>{x}</li>)}</ul></article>
-          ))}
+    <section className="blog-head">
+      <div className="container blog-narrow">
+        <p className="overline">Blog &amp; Insights</p>
+        <h1>Practical guides for businesses in Nepal</h1>
+        <p className="blog-lede">Website cost, Google reviews, social media and digital growth — written plainly, with real prices, by the KodeAxis team in Kathmandu.</p>
+      </div>
+    </section>
+    <section className="blog-list-wrap">
+      <div className="container blog-narrow">
+        <a className="article-card featured" href={`/blog/${featured.slug}`}>
+          <span className="article-cat">{featured.category}</span>
+          <h2>{featured.title}</h2>
+          <p>{featured.excerpt}</p>
+          <ArticleMeta a={featured} />
+          <span className="article-read">Read article <ArrowRight size={15} /></span>
+        </a>
+        {rest.map(a => (
+          <a className="article-card" key={a.slug} href={`/blog/${a.slug}`}>
+            <span className="article-cat">{a.category}</span>
+            <h2>{a.title}</h2>
+            <p>{a.excerpt}</p>
+            <ArticleMeta a={a} />
+            <span className="article-read">Read article <ArrowRight size={15} /></span>
+          </a>
+        ))}
+        <div className="blog-topics">
+          <h2>More topics coming</h2>
+          <p>How to start a website for your business in Nepal · How AI is changing businesses in Nepal · A beginner's guide to learning web development · What is UI/UX design and why does it matter?</p>
         </div>
       </div>
     </section>
-    <section className="mission section-pad" id="articles">
-      <div className="container">
-        <p className="overline">Featured articles</p>
-        <h2>Latest <em>articles.</em></h2>
-        <div className="grid3">
-          <article className="value-card"><h3>How Much Does a Website Cost in Nepal?</h3><p>A business website in Nepal usually starts from NPR 14,999 for a clean starter site with home, services, contact and WhatsApp enquiry. A bigger site with up to 10 pages, blog and enquiry forms is around NPR 24,999. Custom apps, booking systems and AI automation are quoted after understanding your business. Domain and hosting are paid separately at cost, in your own name, so you fully own your website. Before paying anyone, ask: who owns the domain, is WhatsApp enquiry included, and will Google find the site?</p></article>
-          <article className="value-card"><h3>Website vs Facebook Page: What Does Your Business Need?</h3><p>A Facebook Page is free and good for daily posts, but you do not own it and Google search rarely shows it first. A website is your own digital shop: customers find you on Google, see services and prices, and message you on WhatsApp. The best setup for most businesses in Nepal is both — Facebook and Instagram for attention, website for trust, search and enquiries.</p></article>
-          <article className="value-card"><h3>Google Reviews: Why Hotels and Clinics Lose Customers</h3><p>Guests and patients check Google reviews before they call. A business with 7 reviews looks new or risky next to a competitor with 200 reviews, even if the service is better. Ask every happy customer for a review, reply to every review, keep photos and opening hours updated, and make WhatsApp booking one tap away. Reviews are free marketing that works while you sleep.</p></article>
+    <CtaBand text="Have a question the blog has not answered yet?" />
+  </>;
+}
+
+function ArticlePage({ slug }) {
+  const a = articleBySlug(slug);
+  if (!a) return <NotFound />;
+  const related = articles.filter(x => x.slug !== slug);
+  const tocId = h => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return <>
+    <article className="article-page">
+      <div className="container blog-narrow">
+        <nav className="article-crumb" aria-label="Breadcrumb">
+          <a href="/blog">Blog</a> <span aria-hidden="true">/</span> <span>{a.category}</span>
+        </nav>
+        <header className="article-head">
+          <span className="article-cat">{a.category}</span>
+          <h1>{a.title}</h1>
+          <p className="article-lede">{a.excerpt}</p>
+          <ArticleMeta a={a} />
+        </header>
+        <div className="article-hero" aria-hidden="true">
+          <b>{a.hero}</b>
+          <span>{a.heroNote}</span>
         </div>
+        <nav className="article-toc" aria-label="In this article">
+          <p>In this article</p>
+          <ol>
+            {a.sections.map(sec => <li key={sec.h}><a href={`#${tocId(sec.h)}`}>{sec.h}</a></li>)}
+          </ol>
+        </nav>
+        <div className="article-body">
+          {a.sections.map(sec => (
+            <section key={sec.h}>
+              <h2 id={tocId(sec.h)}>{sec.h}</h2>
+              {sec.p.map((para, i) => <p key={i}>{para}</p>)}
+              {sec.list && <ul>{sec.list.map(item => <li key={item}>{item}</li>)}</ul>}
+            </section>
+          ))}
+        </div>
+        <aside className="article-author-box">
+          <span className="author-dot big" aria-hidden="true">AB</span>
+          <div>
+            <b>Anish Basnet</b>
+            <p>Founder of KodeAxis, Kathmandu. We help businesses in Nepal grow with websites, apps, AI automation and digital marketing.</p>
+          </div>
+        </aside>
+        <div className="article-cta">
+          <p>{a.cta.text}</p>
+          <a className="primary-button" href={a.cta.link}>{a.cta.label} <ArrowUpRight size={16} /></a>
+        </div>
+      </div>
+    </article>
+    <section className="blog-list-wrap related-wrap">
+      <div className="container blog-narrow">
+        <p className="overline">Keep reading</p>
+        <h2 className="related-title">Related articles</h2>
+        {related.map(r => (
+          <a className="article-card" key={r.slug} href={`/blog/${r.slug}`}>
+            <span className="article-cat">{r.category}</span>
+            <h3>{r.title}</h3>
+            <p>{r.excerpt}</p>
+            <ArticleMeta a={r} />
+          </a>
+        ))}
       </div>
     </section>
   </>;
@@ -1262,6 +1342,7 @@ function Router({ path }) {
   if (path === "/newsletter") return <NewsletterPage />;
   if (path === "/faq") return <FAQPage />;
   if (path === "/blog") return <BlogPage />;
+  if (path.startsWith("/blog/")) return <ArticlePage slug={path.slice(6)} />;
   if (path === "/careers") return <CareersPage />;
   if (path === "/partnerships") return <PartnershipsPage />;
   if (path === "/contact") return <><PageHead kicker="CONTACT" title="Contact KodeAxis" intro="Tell us about your project, idea or question." /><Contact /></>;

@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { faqGroups } from "../src/faq.js";
-import { SITE_URL, routes, GSC_TOKEN, orgSchema, serviceSchema } from "../src/seo.js";
+import { SITE_URL, routes, GSC_TOKEN, orgSchema, serviceSchema, articleSchema } from "../src/seo.js";
 import { render as renderApp } from "../dist-server/entry-server.js";
 import { OG_IMAGE_JPG_BASE64 } from "./og-image-data.js";
 
@@ -19,7 +19,8 @@ function renderPage(r, { noindex = false } = {}) {
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(r.description)}" />`)
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(r.title)}" />`)
-    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(r.description)}" />`);
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(r.description)}" />`)
+    .replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${r.article ? "article" : "website"}" />`);
   const extra = [
     noindex ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -37,6 +38,9 @@ function renderPage(r, { noindex = false } = {}) {
     GSC_TOKEN ? `<meta name="google-site-verification" content="${GSC_TOKEN}" />` : "",
     `<script type="application/ld+json">${JSON.stringify(orgSchema())}</script>`,
     r.service ? `<script type="application/ld+json">${JSON.stringify(serviceSchema(r))}</script>` : "",
+    r.article ? `<meta property="article:published_time" content="${r.article.datePublished}" />` : "",
+    r.article ? `<meta property="article:section" content="${esc(r.article.section)}" />` : "",
+    r.article ? `<script type="application/ld+json">${JSON.stringify(articleSchema(r))}</script>` : "",
     r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""
   ].filter(Boolean).join("\n    ");
   h = h.replace("</head>", `    ${extra}\n  </head>`);

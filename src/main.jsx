@@ -761,14 +761,16 @@ function Footer() {
             <p className="ft-tag">Don't just imagine the future. Engineer it.</p>
             <p>We build digital solutions that move businesses forward through technology, creativity, and practical innovation.</p>
           </div>
-          <div>
+          <div className="ft-quick">
             <h4>QUICK LINKS</h4>
             <ul>{quick.filter(([, h]) => !hiddenPaths.includes(h)).map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
           </div>
-          <div>
+          <div className="ft-services">
             <h4>OUR SERVICES</h4>
             <ul>{svc.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul>
-            <h4 className="sub">OUR PROJECTS</h4>
+          </div>
+          <div className="ft-projects">
+            <h4>OUR PROJECTS</h4>
             <ul>{["Your Tiffin", "Nepal Education Hub"].map(l => <li key={l}><a href="/projects">{l}</a></li>)}</ul>
           </div>
           <div className="ft-contact">

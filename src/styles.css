@@ -325,7 +325,12 @@ h2 em { color: #73899d; font-style: normal; }
 /* Logo + footer */
 .logo img { display: block; height: 38px; width: auto; }
 .ft { background: #0d1f38; color: #dbe4f0; padding: 72px 0 0; }
-.ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 40px; }
+.ft-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; grid-template-areas: "brand quick services contact" "brand quick projects contact"; column-gap: 40px; row-gap: 26px; align-items: start; }
+.ft-brand { grid-area: brand; min-width: 0; }
+.ft-quick { grid-area: quick; min-width: 0; }
+.ft-services { grid-area: services; min-width: 0; }
+.ft-projects { grid-area: projects; min-width: 0; }
+.ft-contact { grid-area: contact; min-width: 0; }
 .ft-brand img { height: 46px; width: auto; display: block; margin-bottom: 18px; }
 .ft-tag { font-weight: 800; font-size: 15px; color: #fff; margin: 0 0 10px; letter-spacing: .3px; }
 .ft p { font-size: 12px; line-height: 1.85; margin: 0 0 10px; color: #b4c3d6; }
@@ -341,8 +346,17 @@ h2 em { color: #73899d; font-style: normal; }
 .ft-bottom nav { display: flex; gap: 22px; }
 .ft-bottom a { font-size: 11px; }
 .ft-bottom .ft-tag { margin: 0; font-size: 12px; color: #5da0ee; }
-@media (max-width: 980px) { .ft-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 620px) { .ft-grid { grid-template-columns: 1fr; } }
+@media (max-width: 980px) {
+  .ft-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "brand contact" "quick services" "quick projects"; gap: 36px 28px; }
+}
+@media (max-width: 620px) {
+  .ft { padding-top: 48px; }
+  .ft-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "brand brand" "quick services" "projects projects" "contact contact"; gap: 30px 20px; }
+  .ft ul { gap: 2px; }
+  .ft li a { display: block; padding: 6px 0; font-size: 13px; line-height: 1.35; overflow-wrap: break-word; }
+  .ft-projects ul { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .ft-bottom { margin-top: 38px; }
+}
 
 /* Inner page heads */
 .page-head { padding: 150px 0 56px; }

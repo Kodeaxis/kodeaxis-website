@@ -1,5 +1,5 @@
 // Central SEO settings. Edit SITE_URL to your real domain before deploying.
-export const SITE_URL = "https://kodeaxis-website.kodeaxis-official.workers.dev";
+export const SITE_URL = "https://kodeaxisnp.com";
 // Service pages are built for the future domain: their canonical, OG url,
 // Service schema and sitemap entries already point at kodeaxisnp.com.
 export const DOMAIN_URL = "https://kodeaxisnp.com";

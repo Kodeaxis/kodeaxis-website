@@ -8,8 +8,8 @@ export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification cod
 export const SOCIAL_URLS = ["https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e"];
 
 export const routes = [
-  { path: "/", title: "KodeAxis | Technology, Creativity & Growth for Businesses in Nepal",
-    description: "KodeAxis helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing. Packages from NPR 14,999. Based in Kathmandu, Nepal." },
+  { path: "/", title: "Kode Axis (KodeAxis) | Web, App & AI Solutions in Nepal",
+    description: "KodeAxis (Kode Axis) helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing. Packages from NPR 14,999. Kathmandu, Nepal." },
   { path: "/about", title: "About KodeAxis & Founder Anish Basnet | Nepal",
     description: "KodeAxis was founded in Nepal by Anish Basnet. We combine software development, AI, creative production and digital marketing to help businesses move forward." },
   { path: "/services", title: "Our Services | Web, Apps, AI & Digital Marketing | KodeAxis",

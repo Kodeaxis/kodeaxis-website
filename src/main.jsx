@@ -525,6 +525,7 @@ function Team() {
           <article className="value-card"><Users size={24} strokeWidth={1.5} /><h3>Collaborate</h3><p>We value clear communication, shared responsibility, and the right expertise for each project.</p></article>
           <article className="value-card"><RefreshCw size={24} strokeWidth={1.5} /><h3>Improve</h3><p>We test, refine, and support solutions according to the project agreement.</p></article>
         </div>
+        <p className="heading-note" style={{ marginTop: 24 }}>See our code and projects on <a href="https://github.com/Kodeaxis" target="_blank" rel="me noreferrer">GitHub — github.com/Kodeaxis</a>.</p>
         <div style={{ marginTop: 32 }}><a className="primary-button" href="/contact">Work With KodeAxis <ArrowUpRight size={17} /></a></div>
       </div>
     </section>
@@ -780,7 +781,7 @@ function Footer() {
             <p><b>WhatsApp:</b><br /><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">+977 9701854221</a></p>
             <p><b>Location:</b><br />Kathmandu, Nepal</p>
             <h4 className="sub">FOLLOW US</h4>
-            {socials.length ? <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel="noreferrer">{n.toUpperCase()}</a>)}</div> : null}
+            {socials.length ? <div className="ft-social">{socials.map(([n, u]) => <a key={n} href={u} target="_blank" rel={n === "GitHub" ? "me noreferrer" : "noreferrer"}>{n.toUpperCase()}</a>)}</div> : null}
           </div>
         </div>
         <div className="ft-bottom">

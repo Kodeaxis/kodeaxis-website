@@ -214,7 +214,7 @@ function Hero() {
         <p className="brand-tagline">Don't just imagine the future. <b>Engineer it.</b></p>
         <div className="hero-bottom">
           <div>
-            <p className="hero-copy">KodeAxis (Kode Axis) helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing, built fast and priced clearly. Your customers find you on Google and message you on WhatsApp.</p>
+            <p className="hero-copy">KodeAxis, a software company in Kathmandu, helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing, built fast and priced clearly. Your customers find you on Google and message you on WhatsApp.</p>
             <p className="hero-copy hero-actions"><a className="primary-button" href="/pricing">See packages — from NPR 14,999 <ArrowUpRight size={17} /></a><a className="text-link" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></p>
             <p className="hero-small">Based in Kathmandu, Nepal · Websites in 1–3 weeks · 50% advance, 50% on launch</p>
           </div>

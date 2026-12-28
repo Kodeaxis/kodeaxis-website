@@ -5,13 +5,13 @@ export const SITE_URL = "https://kodeaxisnp.com";
 export const DOMAIN_URL = "https://kodeaxisnp.com";
 export const GA_ID = "";      // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX" (leave empty until you create it; it loads only after a visitor accepts analytics cookies)
 export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification code (the content="..." value)
-export const SOCIAL_URLS = ["https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e"];
+export const SOCIAL_URLS = ["https://www.google.com/maps/place/KodeAxis/@27.7089603,85.3261328,13z/data=!3m1!4b1!4m6!3m5!1s0x25e213b18f51d875:0x87b4e26495a2e0d!8m2!3d27.7089604!4d85.3261328!16s%2Fg%2F11p7z177n8", "https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e", "https://www.pinterest.com/kodeaxisnp/", "https://x.com/KodeAxis"];
 
 export const routes = [
-  { path: "/", title: "Kode Axis (KodeAxis) | Web, App & AI Solutions in Nepal",
-    description: "KodeAxis (Kode Axis) helps businesses in Nepal grow online — websites, apps, AI automation, design and digital marketing. Packages from NPR 14,999. Kathmandu, Nepal." },
+  { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
+    description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
   { path: "/about", title: "About KodeAxis & Founder Anish Basnet | Nepal",
-    description: "KodeAxis was founded in Nepal by Anish Basnet. We combine software development, AI, creative production and digital marketing to help businesses move forward." },
+    description: "KodeAxis is a software company in Kathmandu, Nepal, founded by Anish Basnet. We combine software development, AI, creative production and digital marketing to help businesses move forward." },
   { path: "/services", title: "Our Services | Web, Apps, AI & Digital Marketing | KodeAxis",
     description: "Explore KodeAxis services in Nepal: websites, mobile apps, custom software, AI and automation, creative video production, social media, and digital advertising." },
   { path: "/pricing", title: "Website Packages & Pricing in Nepal | KodeAxis",
@@ -59,19 +59,22 @@ export const routes = [
 export const orgSchema = () => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": SITE_URL + "/#organization", name: "KodeAxis",
-      alternateName: ["Kode Axis", "KodeAxis Nepal", "Kode Axis Nepal", "kodeaxisnp", "CodeAxis", "Code Axis", "CodeAxis Nepal"], url: SITE_URL + "/",
+    { "@type": ["Organization", "ProfessionalService"], "@id": SITE_URL + "/#organization", name: "KodeAxis",
+      alternateName: ["Kode Axis", "KodeAxis Nepal", "kodeaxisnp"], url: SITE_URL + "/",
       logo: SITE_URL + "/brand/logo-dark.png", slogan: "Don't just imagine the future. Engineer it.",
-      description: "Nepal-based technology and digital innovation company offering web and app development, AI automation, creative production, digital marketing and advertising.",
+      description: "KodeAxis is a software company in Kathmandu, Nepal offering web and app development, AI automation, creative production, digital marketing and advertising.",
+      areaServed: [{ "@type": "City", name: "Kathmandu" }, { "@type": "Country", name: "Nepal" }],
+      hasMap: "https://www.google.com/maps/place/KodeAxis/@27.7089603,85.3261328,13z/data=!3m1!4b1!4m6!3m5!1s0x25e213b18f51d875:0x87b4e26495a2e0d!8m2!3d27.7089604!4d85.3261328!16s%2Fg%2F11p7z177n8",
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
       email: "tech@kodeaxisnp.com", telephone: "+9779701854221",
-      contactPoint: { "@type": "ContactPoint", telephone: "+9779701854221", contactType: "customer service" },
+      contactPoint: { "@type": "ContactPoint", telephone: "+9779701854221", email: "tech@kodeaxisnp.com", contactType: "customer service", areaServed: "NP" },
       address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
       founder: { "@type": "Person", "@id": SITE_URL + "/#anish-basnet", name: "Anish Basnet", jobTitle: "Founder",
         worksFor: { "@id": SITE_URL + "/#organization" }, url: SITE_URL + "/about",
         sameAs: ["https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis"] },
       ...(SOCIAL_URLS.length ? { sameAs: SOCIAL_URLS } : {}) },
     { "@type": "WebSite", "@id": SITE_URL + "/#website", url: SITE_URL + "/", name: "KodeAxis",
-      alternateName: ["Kode Axis", "KodeAxis Nepal", "Kode Axis Nepal", "kodeaxisnp", "CodeAxis", "Code Axis", "CodeAxis Nepal"],
+      alternateName: ["Kode Axis", "KodeAxis Nepal", "kodeaxisnp"],
       publisher: { "@id": SITE_URL + "/#organization" } }
   ]
 });

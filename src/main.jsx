@@ -519,11 +519,6 @@ function Team() {
         <p className="overline">A practical, collaborative approach</p>
         <h2>Built around <em>your goals.</em></h2>
         <p className="heading-note">KodeAxis is led by its founder, Anish Basnet, in Kathmandu, Nepal. Every project starts with understanding the problem. We bring together the skills and tools required for the work, keep communication clear, and focus on delivering a useful result.</p>
-        <h3>The KodeAxis team</h3>
-        <div className="value-grid" style={{ marginBottom: 32 }}>
-          <article className="value-card"><Users size={24} strokeWidth={1.5} /><h3>Anish Basnet — Founder</h3><p>Kathmandu, Nepal</p></article>
-          <article className="value-card"><Users size={24} strokeWidth={1.5} /><h3>Kavya Bashyal — Co-founder, KodeAxis</h3><p>Social media, content ra client ko online presence herchhin.</p></article>
-        </div>
         <div className="value-grid">
           <article className="value-card"><Target size={24} strokeWidth={1.5} /><h3>Understand</h3><p>We clarify your goals, users, requirements, and priorities before recommending a solution.</p></article>
           <article className="value-card"><Code2 size={24} strokeWidth={1.5} /><h3>Build</h3><p>We design and develop around the agreed scope, with attention to usability, performance, and reliability.</p></article>
@@ -948,9 +943,10 @@ function FAQPage() {
 const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 function ArticleMeta({ a }) {
+  const author = a.author || { name: "Anish Basnet", initials: "AB" };
   return (
     <p className="article-meta">
-      <span className="article-author"><span className="author-dot" aria-hidden="true">AB</span> Anish Basnet</span>
+      <span className="article-author"><span className="author-dot" aria-hidden="true">{author.initials}</span> {author.name}</span>
       <span aria-hidden="true">·</span>
       <time dateTime={a.date}>{fmtDate(a.date)}</time>
       <span aria-hidden="true">·</span>
@@ -1034,10 +1030,10 @@ function ArticlePage({ slug }) {
           ))}
         </div>
         <aside className="article-author-box">
-          <span className="author-dot big" aria-hidden="true">AB</span>
+          <span className="author-dot big" aria-hidden="true">{(a.author || { initials: "AB" }).initials}</span>
           <div>
-            <b>Anish Basnet</b>
-            <p>Founder of KodeAxis, Kathmandu. We help businesses in Nepal grow with websites, apps, AI automation and digital marketing.</p>
+            <b>{(a.author || { name: "Anish Basnet" }).name}</b>
+            <p>{(a.author || {}).bio || "Founder of KodeAxis, Kathmandu. We help businesses in Nepal grow with websites, apps, AI automation and digital marketing."}</p>
           </div>
         </aside>
         <div className="article-cta">

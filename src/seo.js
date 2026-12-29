@@ -38,6 +38,8 @@ export const routes = [
     description: "5 real projects by KodeAxis: Your Tiffin, Nepal Education Hub, KodeAxis Business AI, KodeAxis Website and Jalapadevi Water Solutions." },
   { path: "/faq", title: "FAQ | Web Development, Pricing & Process in Nepal | KodeAxis", description: "Answers to common questions about working with KodeAxis: services, website pricing, payments, timelines, revisions, training and ongoing support." },
   { path: "/blog", title: "Blog | Website Cost, Google Reviews & Digital Growth in Nepal | KodeAxis", description: "Practical guides for businesses in Nepal: website cost, Google reviews, social media enquiries and digital growth, from KodeAxis Kathmandu." },
+  { path: "/blog/website-technology-nepal", title: "Website Technology in Nepal: How to Choose | KodeAxis", description: "How to choose website technology in Nepal: fast on phones, secure, easy to update, with WhatsApp enquiries. A plain guide by Kavya Bashyal, KodeAxis Kathmandu.",
+    article: { headline: "Website Technology: How to Choose the Right Setup in Nepal", datePublished: "2026-12-29", section: "Website Technology", author: { name: "Kavya Bashyal", jobTitle: "Co-founder", id: "/#kavya-bashyal" } } },
   { path: "/blog/website-cost-nepal", title: "How Much Does a Website Cost in Nepal? | KodeAxis Blog", description: "Website cost in Nepal explained: starter sites from NPR 14,999, what changes the price, domain and hosting costs, and questions to ask before paying.",
     article: { headline: "How Much Does a Website Cost in Nepal?", datePublished: "2026-12-24", section: "Website Guide" } },
   { path: "/blog/website-vs-facebook-page-nepal", title: "Website vs Facebook Page in Nepal | KodeAxis Blog", description: "Website vs Facebook Page for businesses in Nepal: what each does well, where Facebook stops, and why most businesses need both.",
@@ -104,6 +106,8 @@ export const articleSchema = (route) => ({
   image: SITE_URL + "/og-image.jpg",
   url: SITE_URL + route.path,
   mainEntityOfPage: SITE_URL + route.path,
-  author: { "@type": "Person", "@id": SITE_URL + "/#anish-basnet", name: "Anish Basnet", jobTitle: "Founder", url: SITE_URL + "/about" },
+  author: route.article.author
+    ? { "@type": "Person", "@id": SITE_URL + route.article.author.id, name: route.article.author.name, jobTitle: route.article.author.jobTitle, url: SITE_URL + "/about" }
+    : { "@type": "Person", "@id": SITE_URL + "/#anish-basnet", name: "Anish Basnet", jobTitle: "Founder", url: SITE_URL + "/about" },
   publisher: { "@id": SITE_URL + "/#organization" }
 });

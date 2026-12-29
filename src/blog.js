@@ -2,6 +2,47 @@
 // packages, no invented clients, reviews or results.
 export const articles = [
   {
+    slug: "website-technology-nepal",
+    category: "Website Technology",
+    title: "Website Technology: How to Choose the Right Setup in Nepal",
+    excerpt: "The right website technology for a business in Nepal is the simplest setup that loads fast on a phone, stays secure, and is easy to update. Here is how to choose without overpaying for tools you do not need.",
+    date: "2026-12-29",
+    readMins: 4,
+    hero: "Fast + Secure",
+    heroNote: "Simple technology, easy to update",
+    author: { name: "Kavya Bashyal", initials: "KB", bio: "Co-founder of KodeAxis, Kathmandu. Kavya looks after social media, content and the online presence of the businesses we work with." },
+    sections: [
+      { h: "The short answer", p: [
+        "Choose website technology by the job the site has to do, not by the name of the tool. For most businesses in Nepal, the right setup is a fast, mobile-first website with your services, prices and a one-tap WhatsApp enquiry button — built on technology that is secure and simple to update.",
+        "You only need heavier technology when the website itself has to work like software: online booking, ordering, payments, customer accounts or a dashboard your staff log into. Buying that before you need it adds cost and maintenance, not customers."
+      ]},
+      { h: "Start with the job, not the tool", p: [
+        "Write down what a visitor should do on your site. For a hotel, that is seeing rooms and rates, then sending a WhatsApp booking enquiry. For a clinic, it is checking services and doctors, then asking for an appointment. For a café or salon, it is seeing the menu or price list and finding the location.",
+        "If the answer is mostly reading information and sending an enquiry, a simple website does the job well. If the answer involves accounts, payments or records, you are building a web application, and the technology choice matters much more."
+      ]},
+      { h: "Three common setups, honestly", p: [
+        "A simple, fast website (often called a static or custom-built site) loads quickly, has very little that can be hacked, and suits businesses whose pages change occasionally. Updates are done by your developer, so agree the support arrangement before launch.",
+        "A content-managed website, such as WordPress, lets you edit pages and publish posts yourself. That freedom comes with responsibility: plugins and the system itself need regular updates, or security problems follow. It suits businesses that publish often and will actually maintain it.",
+        "A custom web application is real software — booking systems, ordering, dashboards, AI automation. It costs more because it is built and tested like a product, and it should start from a clear problem, not from a feature list copied from a competitor."
+      ], list: ["Simple website: fastest, most secure, developer updates it", "Content-managed site: you edit it, you must maintain it", "Custom web app: booking, payment, accounts, automation"] },
+      { h: "Fast, secure, easy to update — the three checks", p: [
+        "Speed first: most visitors in Nepal arrive on a phone, often on mobile data. Pages should open quickly, images should be compressed, and the WhatsApp button should be reachable without hunting. A beautiful site that loads slowly loses the enquiry before it starts.",
+        "Security second: your domain should be registered in your own name, the site should run on HTTPS, and whoever builds it should explain how updates and backups work. If nobody can answer that, the technology choice is not finished.",
+        "Easy to update third: prices, photos, hours and offers change. Decide before launch who updates them, how fast, and what it costs. A site nobody can update slowly turns into wrong information on Google."
+      ]},
+      { h: "Questions to ask before you choose", p: [
+        "Ask any developer four questions. Why this technology for my business, in plain words? Who owns the domain and the website files? How will Google find the pages — titles, descriptions and a sitemap? And what happens after launch: support, updates and cost?",
+        "Good answers are specific. Vague answers about 'latest technology' usually mean the tool was chosen before your business was understood."
+      ]},
+      { h: "What we would suggest", p: [
+        "Start with the smallest setup that answers your customers' questions and makes enquiry one tap. Add booking, a blog, AI replies or a dashboard when real enquiries show you need them — that is how a website grows without being rebuilt every year.",
+        "Our published packages follow that order: Starter from NPR 14,999, Business from NPR 24,999, and Growth / Custom from NPR 44,999 for booking, ordering and automation work. KodeAxis is based in Kathmandu, Nepal, and the same thinking applies across websites, apps, AI automation, design and digital marketing — technology first serving the business, not the other way round.",
+        "Not sure which setup fits your business? Message us on WhatsApp at +977 9701854221 and describe what your customers need to do. We will tell you plainly which level you need — including if the simple one is enough."
+      ]}
+    ],
+    cta: { text: "Want help choosing the right website setup?", link: "/services/website-development", label: "Website development in Nepal" }
+  },
+  {
     slug: "website-cost-nepal",
     category: "Website Guide",
     title: "How Much Does a Website Cost in Nepal?",

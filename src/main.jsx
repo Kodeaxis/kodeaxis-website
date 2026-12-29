@@ -519,6 +519,11 @@ function Team() {
         <p className="overline">A practical, collaborative approach</p>
         <h2>Built around <em>your goals.</em></h2>
         <p className="heading-note">KodeAxis is led by its founder, Anish Basnet, in Kathmandu, Nepal. Every project starts with understanding the problem. We bring together the skills and tools required for the work, keep communication clear, and focus on delivering a useful result.</p>
+        <h3>The KodeAxis team</h3>
+        <div className="value-grid" style={{ marginBottom: 32 }}>
+          <article className="value-card"><Users size={24} strokeWidth={1.5} /><h3>Anish Basnet — Founder</h3><p>Kathmandu, Nepal</p></article>
+          <article className="value-card"><Users size={24} strokeWidth={1.5} /><h3>Kavya Bashyal — Co-founder, KodeAxis</h3><p>Social media, content ra client ko online presence herchhin.</p></article>
+        </div>
         <div className="value-grid">
           <article className="value-card"><Target size={24} strokeWidth={1.5} /><h3>Understand</h3><p>We clarify your goals, users, requirements, and priorities before recommending a solution.</p></article>
           <article className="value-card"><Code2 size={24} strokeWidth={1.5} /><h3>Build</h3><p>We design and develop around the agreed scope, with attention to usability, performance, and reliability.</p></article>

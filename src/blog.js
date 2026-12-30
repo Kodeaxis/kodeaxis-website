@@ -2,6 +2,49 @@
 // packages, no invented clients, reviews or results.
 export const articles = [
   {
+    slug: "hotel-website-cost-nepal",
+    category: "Hotel Guide",
+    title: "How Much Does a Hotel Website Cost in Nepal?",
+    excerpt: "Hotel website quotes in Nepal range from about NPR 14,999 to NPR 50,000 and above. The difference is scope: rooms and rates only, or Google profile, WhatsApp direct booking and review system included. Here is the honest comparison.",
+    date: "2026-12-30",
+    readMins: 4,
+    hero: "NPR 24,999",
+    heroNote: "KodeAxis Business setup, published price",
+    sections: [
+      { h: "The short answer", p: [
+        "A hotel website in Nepal is quoted anywhere from about NPR 14,999 to NPR 50,000 and above for setup. The number alone tells you little — what matters is whether the quote includes the things that actually bring enquiries: rooms and rates online, a correct Google profile, a one-tap WhatsApp direct booking path, and a review system.",
+        "KodeAxis publishes three one-time setup options: Starter NPR 14,999, Business NPR 24,999, and Growth / Custom NPR 44,999. Monthly social media handling is separate. No package guarantees bookings or Google ranking — the system makes direct enquiry easy and visible; guests still decide."
+      ]},
+      { h: "What the market quotes", p: [
+        "In our December 2026 check of Kathmandu agencies selling hotel websites, entry quotes we saw started around NPR 30,000 at one agency and NPR 50,000 at another, with custom hotel work going well above that. Those are starting points for their scope, not proof of better results.",
+        "Compare every quote with the same questions: are rooms, photos and rates included, is the Google Business Profile set up, can a guest send a WhatsApp booking enquiry in one tap, is there a review QR system, who owns the domain, and what support is included after launch?"
+      ], list: ["About NPR 14,999–24,999 setup: rooms, rates, photos, Google profile, WhatsApp enquiry, review QR", "About NPR 30,000–50,000 setup: agency hotel packages, scope varies — check what is actually included", "NPR 50,000 and above: custom booking engine, payment, channel manager or multi-property work"] },
+      { h: "KodeAxis setup options for hotels", p: [
+        "Starter at NPR 14,999 suits a hotel that mainly needs rooms, rates, photos, location and a WhatsApp enquiry button online, with its Google profile corrected. It answers the guest's first questions and gives them one tap to message you.",
+        "Business at NPR 24,999 is the option most hotels ask about: up to 10 pages, rooms and rates, direct WhatsApp booking enquiry, Google profile setup, honest review QR system, and support after launch. Growth / Custom at NPR 44,999 is for booking features, automation or a larger property, quoted after understanding the hotel.",
+        "In every case the domain is registered in the hotel's own name and paid at cost, so the hotel owns its website address. Confirm whether VAT is included or added before signing, with any provider."
+      ]},
+      { h: "The OTA commission maths, honestly", p: [
+        "Booking platforms commonly take about 15–20% commission. On a NPR 2,000 room, that is roughly NPR 300–400 per booking paid to the platform. Ten such bookings in a month is NPR 3,000–4,000 in commission; fifty is NPR 15,000–20,000.",
+        "That maths is why direct booking matters: a guest who finds you on Google and messages your WhatsApp directly costs no commission. It is not a guarantee — platforms still bring guests you would not reach, and most hotels should keep them. The goal is balance: some bookings direct, where the full rate stays with the hotel, instead of every booking paying commission.",
+        "A NPR 24,999 setup equals the commission on roughly 63–83 bookings of a NPR 2,000 room. Whether that pays back in months or longer depends on your occupancy, rate and how many guests choose direct — any provider who promises a payback date is guessing."
+      ]},
+      { h: "Setup is separate from monthly handling", p: [
+        "Setup is one-time: website, Google profile, WhatsApp path and review system built and launched. Posting, reels, replies and shoots after launch are monthly work — KodeAxis Entry handling is NPR 14,999 per month and Growth with Shoot is NPR 24,999 per month, billed in advance, cancellable with 15 days' notice.",
+        "Ad spend, if you run ads, is paid by the hotel in its own account. Extra shoot days, event coverage and new features after launch are separate. A quote that bundles everything into one number without this split usually hides one of these costs."
+      ]},
+      { h: "Questions to ask before paying anyone", p: [
+        "Ask who owns the domain and website files, whether rooms and rates can be updated and by whom, whether the Google profile is included or left to you, and how a guest actually sends a booking enquiry — then test that path on your own phone before paying the balance.",
+        "Also ask what happens after launch: support period, update cost, and who replies to enquiries. The cheapest website with wrong rates and no enquiry path costs more than a fair setup that guests can actually book through."
+      ]},
+      { h: "What we would suggest", p: [
+        "Start with rooms, rates, photos and one-tap WhatsApp direct booking, a correct Google profile, and an honest review QR at reception. Add monthly handling and ads when enquiries show what guests ask for. Keep your OTA listings — direct booking is an addition, not a replacement.",
+        "Message KodeAxis on WhatsApp at +977 9701854221 with your hotel name and area in Kathmandu, Nepal, and we will look at your current Google listing and tell you plainly which setup level fits, including if a smaller one is enough."
+      ]}
+    ],
+    cta: { text: "Want a hotel website with direct WhatsApp booking?", link: "/hotels", label: "Hotel website and direct booking in Kathmandu" }
+  },
+  {
     slug: "social-media-cost-nepal",
     category: "Social Media Guide",
     title: "How Much Does Social Media Handling Cost in Nepal?",

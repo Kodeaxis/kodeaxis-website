@@ -991,7 +991,7 @@ function HotelPage() {
             </article>
           ))}
         </div>
-        <p className="heading-note" style={{ marginTop: 20 }}>Content is posted only after owner approval. Ad spend, if any, is paid by the hotel. Related: <a className="text-link" href="/services/website-development">website development in Nepal</a>, <a className="text-link" href="/social-media-handling">social media handling in Nepal</a>, <a className="text-link" href="/services/digital-marketing">digital marketing in Nepal</a>, <a className="text-link" href="/blog/google-reviews-hotels-clinics-nepal">Google reviews for hotels in Nepal</a>, <a className="text-link" href="/blog/hotel-website-cost-nepal">hotel website cost in Nepal guide</a>.</p>
+        <p className="heading-note" style={{ marginTop: 20 }}>Content is posted only after owner approval. Ad spend, if any, is paid by the hotel. Related: <a className="text-link" href="/services/website-development">website development in Nepal</a>, <a className="text-link" href="/social-media-handling">social media handling in Nepal</a>, <a className="text-link" href="/services/digital-marketing">digital marketing in Nepal</a>, <a className="text-link" href="/blog/google-reviews-hotels-clinics-nepal">Google reviews for hotels in Nepal</a>, <a className="text-link" href="/blog/hotel-website-cost-nepal">hotel website cost in Nepal guide</a>, <a className="text-link" href="/blog/ota-vs-direct-booking-nepal">OTA vs direct booking guide for hotels in Nepal</a>.</p>
       </div>
     </section>
     <section className="faq section-pad" style={{ paddingTop: 0 }}>

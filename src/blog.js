@@ -2,6 +2,54 @@
 // packages, no invented clients, reviews or results.
 export const articles = [
   {
+    slug: "ota-vs-direct-booking-nepal",
+    category: "Hotel Guide",
+    title: "OTA vs Direct Booking: What Should a Hotel in Nepal Do?",
+    excerpt: "Booking platforms bring guests, but commission is commonly reported around 15–20% and the exact rate depends on your agreement. The honest strategy is not closing OTA listings — it is building a direct path beside them.",
+    date: "2026-12-30",
+    readMins: 4,
+    hero: "15–20%",
+    heroNote: "Commonly reported OTA commission range",
+    sections: [
+      { h: "The short answer", p: [
+        "Do not close your OTA listings. Platforms like the big booking sites bring guests who would never find a single hotel on their own, especially international travellers planning from abroad. Removing that channel to save commission usually removes the bookings too.",
+        "The better strategy is balance: keep OTA listings for discovery, and build a direct booking path beside them — a correct Google profile, rooms and rates on your own website, and one-tap WhatsApp enquiry — so guests who already know your hotel, or find you on Google, can book with you directly. Direct bookings pay no commission, so the full rate stays with the hotel."
+      ]},
+      { h: "Commission: the careful wording", p: [
+        "OTA commission is commonly reported around 15–20% of the booking value. That is a commonly reported range, not a fixed rate: your exact percentage depends on your agreement with each platform, your property type, and any visibility or preferred-partner programme you have joined.",
+        "Before planning around any number, check your own platform agreement and your last few payout statements. Those two documents tell you what you actually pay — more reliably than any article, including this one."
+      ]},
+      { h: "The maths on a real room rate", p: [
+        "Take a room at NPR 2,000 per night. At 15% commission, the platform keeps NPR 300 per night; at 20%, NPR 400. Over 20 booked nights in a month at that rate, commission comes to roughly NPR 6,000–8,000 — money that leaves the hotel before housekeeping, breakfast or electricity are paid.",
+        "Now imagine some of those guests had found the hotel on Google and messaged WhatsApp directly. The room rate is the same, the guest experience is the same, but no commission leaves. Even a few direct bookings a month change the maths over a season.",
+        "This is an example, not a promise. Your rate, occupancy and agreement are different, and no website or system can guarantee how many guests will choose direct. Anyone who guarantees a booking number or a payback date is guessing."
+      ], list: ["NPR 2,000 room at 15% commission: NPR 300 per night to the platform", "NPR 2,000 room at 20% commission: NPR 400 per night to the platform", "20 such nights in a month: roughly NPR 6,000–8,000 in commission", "Same nights booked direct on WhatsApp: NPR 0 commission"] },
+      { h: "Why guests book through OTAs anyway", p: [
+        "Guests are not choosing commission; they are choosing confidence. A platform shows photos, reviews, cancellation terms and payment in one place, in their language, with a brand they already trust. If your own online presence shows no rooms, no rates, old photos and a wrong phone number, the platform wins by default.",
+        "That is the real problem to fix. A guest who searches your hotel name on Google should find the same confidence directly: correct location and hours, clear rooms and rates, recent photos, honest reviews, and a WhatsApp button that answers."
+      ]},
+      { h: "Build the direct path, step by step", p: [
+        "First, claim and correct your Google Business Profile: exact name, map pin, phone and WhatsApp number, hours, photos and website link. Many direct enquiries start there, not on a website homepage.",
+        "Second, put rooms, rates and photos on your own website with a one-tap WhatsApp booking enquiry. A guest should be able to ask about dates and room type in under a minute, without creating an account.",
+        "Third, ask real guests for honest Google reviews with a QR code at reception. Reviews are the trust that platforms sell back to you — build your own supply of them, honestly, with no incentives and no fake reviews.",
+        "Fourth, keep information identical everywhere. If Google, your website and the platform show three different rates or phone numbers, guests trust the platform and book there."
+      ], list: ["Correct Google profile: pin, hours, photos, WhatsApp number", "Own website: rooms, rates, photos, one-tap WhatsApp enquiry", "Honest review QR at reception, asked after a real stay", "Same name, rate and number on every platform"] },
+      { h: "One caution before offering direct discounts", p: [
+        "Some platform agreements include rate-parity or pricing conditions. Before advertising a lower direct rate, read your agreement so a discount does not create a contract problem. Many hotels instead add direct-booking value that is not a rate cut — flexible check-in where possible, airport guidance, or a faster personal reply on WhatsApp.",
+        "The goal is not to fight the platform. It is to give returning guests, local guests and Google searchers an easy direct door, while the platform keeps doing the discovery job it is good at."
+      ]},
+      { h: "Setup is separate from monthly handling", p: [
+        "Building the direct path is one-time setup work: KodeAxis Starter NPR 14,999, Business NPR 24,999, and Growth / Custom NPR 44,999, confirmed by scope before work begins. Monthly social media handling is separate: Entry NPR 14,999 per month, or Growth with Shoot NPR 24,999 per month, billed in advance and cancellable with 15 days' notice.",
+        "Ad spend, if you run ads, is paid by the hotel in its own account. Confirm whether VAT is included or added before signing with any provider, and keep your domain and Google profile in the hotel's own name and account."
+      ]},
+      { h: "What we would suggest", p: [
+        "Keep your OTA listings. Fix your Google profile, publish rooms and rates on your own website, make WhatsApp enquiry one tap, and start collecting honest reviews. Then watch, month by month, how many enquiries come direct — that number, not a promise, tells you the strategy is working.",
+        "Message KodeAxis on WhatsApp at +977 9701854221 with your hotel name and area in Kathmandu, Nepal. We will look at your current Google listing and tell you plainly what your direct path is missing, including if you only need the smallest setup."
+      ]}
+    ],
+    cta: { text: "Want a direct booking path beside your OTA listings?", link: "/hotels", label: "Hotel website and direct booking in Kathmandu" }
+  },
+  {
     slug: "hotel-website-cost-nepal",
     category: "Hotel Guide",
     title: "How Much Does a Hotel Website Cost in Nepal?",

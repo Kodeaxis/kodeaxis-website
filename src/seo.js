@@ -15,6 +15,14 @@ export const hotelFaqs = [
   ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, reels from your photos or videos, replies and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the hotel."]
 ];
 
+export const socialFaqs = [
+  ["How much does social media handling cost in Nepal?", "KodeAxis social media handling is NPR 14,999 per month for Entry, or NPR 24,999 per month for Growth with Shoot. Website setup is separate and one-time: Starter NPR 14,999, Business NPR 24,999, and Growth / Custom NPR 44,999."],
+  ["What is included in the Entry monthly package?", "Entry includes 12 Facebook and Instagram posts per month with Roman Nepali and English captions, 4 reels per month made from owner-supplied photos or videos with our script and edit, comment and message replies in business hours, enquiries passed to the owner on WhatsApp the same day, a monthly Google profile check with photo and hours updates and review-reply drafts, and a one-page monthly report. Shoot visits, ad spend and website changes are not included."],
+  ["What does Growth with Shoot add?", "Growth with Shoot includes 16 posts and 8 reels per month, one shoot visit per month for up to half a day inside Kathmandu Valley, WhatsApp quick-reply templates and price or menu message setup, weekly Google profile updates, a review QR for reception, and a monthly report with a 30-minute review call. Ad spend is paid by the client and extra shoots or events are separate."],
+  ["Do you post without our approval, and do you guarantee sales?", "No. Content is posted only after owner approval. We also do not guarantee sales, bookings or followers. We handle regular content, replies and reporting so your business stays active and enquiries are not missed."],
+  ["How does monthly billing and cancellation work?", "Monthly handling is billed in advance. You can cancel with 15 days' notice. Monthly handling is separate from one-time website setup, so setup does not include posting, replies or shoots forever."]
+];
+
 export const routes = [
   { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
     description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
@@ -41,9 +49,13 @@ export const routes = [
     description: "Hotel website and direct WhatsApp booking in Kathmandu, Nepal by KodeAxis. Rooms and prices online, Google profile, review QR. Setup from NPR 14,999. Free demo first.",
     service: { name: "Hotel Website and Direct Booking in Kathmandu, Nepal", serviceType: "Hotel website, Google profile and WhatsApp booking enquiry setup", description: "Hotel websites with rooms and prices online, Google Business Profile setup, direct WhatsApp booking enquiries and honest Google review QR for hotels in Kathmandu, Nepal." },
     faq: hotelFaqs },
+  { path: "/social-media-handling", canonicalBase: DOMAIN_URL, title: "Social Media Handling Price in Nepal | KodeAxis",
+    description: "Social media handling in Nepal from NPR 14,999/month: 12 posts, 4 reels, replies and monthly report. Growth with shoot NPR 24,999/month. Kathmandu, Nepal.",
+    service: { name: "Social Media Handling in Nepal", serviceType: "Monthly social media handling and management", description: "Monthly Facebook and Instagram handling in Nepal: posts and reels in Roman Nepali and English, comment and message replies, Google profile updates and monthly reporting, with an optional monthly shoot inside Kathmandu Valley." },
+    faq: socialFaqs },
   { path: "/services/digital-marketing", canonicalBase: DOMAIN_URL, title: "Digital Marketing in Nepal | KodeAxis",
-    description: "Digital marketing in Nepal by KodeAxis — social media management, content and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
-    service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Social media management, content production and Meta Ads in Nepal for businesses building their online presence." } },
+    description: "Digital marketing in Nepal by KodeAxis — content campaigns and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
+    service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Content campaigns, creative production and Meta Ads in Nepal for businesses building their online presence." } },
   { path: "/academy", title: "KodeAxis Academy | Web Development Training in Nepal",
     description: "KodeAxis Academy is planned to offer practical, project-based training in web development, programming and digital skills for students and beginners in Nepal." },
   { path: "/projects", title: "Our Projects | Websites & Digital Products in Nepal | KodeAxis",

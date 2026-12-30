@@ -29,7 +29,7 @@ const projects = [
     focus: "Developing digital educational resources that make learning, practicing, and preparing for examinations easier for students."
   },
   {
-    number: "03", category: "AI software | Business automation", name: "KodeAxis Business AI", visual: "education", link: "https://github.com/Kodeaxis/Kodeaxis-business-AI",
+    number: "03", category: "AI software | Business automation", name: "KodeAxis Business AI", visual: "education", link: "https://github.com/Kodeaxis/Kodeaxis-business-AI", linkLabel: "View code on GitHub (customer demo coming soon)",
     description: ["KodeAxis Business AI is a multi-tenant AI customer-communication platform built for businesses in Nepal, in Nepali and English including Roman Nepali.", "Businesses connect their channels, approve their knowledge, and AI answers customers while staff supervise a unified inbox, take over conversations, and capture leads."],
     label: "Key features", tags: ["AI customer replies", "Unified inbox", "Knowledge base with approval", "Lead capture", "Human takeover", "Nepali + English"],
     focus: "Helping businesses reply faster and never miss a customer enquiry, with humans always in control."
@@ -54,7 +54,7 @@ const services = [
   { icon: Palette, number: "03", status: "PROJECTS OPEN", href: "/services#marketing", title: "Creative production", description: "Visual content that makes products, services, and brands easier to understand.", items: ["AI promotional videos", "Product and brand videos", "Graphic design and branding"] },
   { icon: Megaphone, number: "04", status: "PROJECTS OPEN", href: "/services#marketing", title: "Digital marketing", description: "Consistent content and marketing support for businesses building their online presence.", items: ["Social media management", "Content planning and production", "Brand communication"] },
   { icon: Target, number: "05", status: "PROJECTS OPEN", href: "/services#marketing", title: "Digital advertising", description: "Structured paid campaigns, monitoring, and reporting across Meta platforms.", items: ["Meta Ads setup and management", "Campaign monitoring", "Tracking and reporting"] },
-  { icon: Briefcase, number: "06", status: "PROJECTS OPEN", href: "/services#business", title: "Business solutions", description: "Digital tools and connected systems that support day-to-day business operations.", items: ["Business digitalization", "Custom systems and integrations", "Ongoing technical support"] }
+  { icon: Briefcase, number: "06", status: "COMING SOON", href: "/services#business", title: "Business solutions", description: "Digital tools and connected systems that support day-to-day business operations.", items: ["Business digitalization", "Custom systems and integrations", "Ongoing technical support"] }
 ];
 
 const divisions = [
@@ -135,7 +135,7 @@ const divisions = [
         "Practice Exercises: Activities designed to strengthen understanding.",
         "Learning Resources: Notes, guides, and reference materials.",
         "Quizzes & Assessments: Evaluate knowledge and track learning progress."]]] },
-  { id: "business", alt: true, kicker: "BUSINESS", label: "Business solutions & digital transformation", title: ["From ideas to", "practical solutions."],
+  { id: "business", alt: true, status: "COMING SOON", kicker: "BUSINESS", label: "Business solutions & digital transformation", title: ["From ideas to", "practical solutions."],
     intro: "We help businesses identify opportunities, improve their digital operations, and turn ideas into practical solutions, combining technology, digital tools, and business-focused thinking to support entrepreneurs, startups, and growing organizations.",
     approach: "We focus on understanding business challenges before recommending solutions. Every project should have a clear purpose, practical value, and measurable objectives.",
     groups: [
@@ -347,7 +347,7 @@ const divCards = [
     text: "We help brands communicate clearly through creative production, social media management, and paid digital campaigns.",
     areas: ["AI Promotional Videos", "Graphic & Brand Design", "Social Media Management", "Digital Advertising"],
     goal: "Help businesses present their value and reach the right audience." },
-  { art: "biz", live: true, status: "PROJECTS OPEN", icon: Briefcase, name: "KodeAxis Business Solutions", tag: "Make Business Work Smarter.", href: "/services#business",
+  { art: "biz", live: false, status: "COMING SOON", icon: Briefcase, name: "KodeAxis Business Solutions", tag: "Make Business Work Smarter.", href: "/services#business",
     text: "We connect technology, AI, and automation to simplify operations and support better business workflows.",
     areas: ["AI Assistants & Chatbots", "Workflow Automation", "CRM & System Integration", "Business Digitalization"],
     goal: "Reduce repetitive work and help businesses use technology more effectively." }
@@ -636,7 +636,7 @@ function Work() {
                   {!project.image && !project.video && project.visual === "education" && <div className="edu-art"><span>LEARN<br />WITHOUT<br /><b>LIMITS.</b></span><div className="art-block" /></div>}
                   {!project.image && project.visual === "tiffin" && <div className="tiffin-art"><div className="plate"><span /><span /><span /></div><b>YOUR<br />TIFFIN</b></div>}
                 </div>
-                <span className="art-index">{project.number} / 02</span>
+                <span className="art-index">{project.number} / {String(projects.length).padStart(2, "0")}</span>
               </div>
               <div className="project-info">
                 <div className="project-category">{project.category}</div>
@@ -645,7 +645,7 @@ function Work() {
                 <p className="project-focus"><b>{project.label.toUpperCase()}</b></p>
                 <div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
                 <p className="project-focus"><b>PROJECT FOCUS</b>{project.focus}</p>
-                {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noopener noreferrer">View live project <ArrowUpRight size={16} /></a>}
+                {project.link && <a className="project-live-link" href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel || "View live project"} <ArrowUpRight size={16} /></a>}
               </div>
             </article>
           ))}
@@ -837,8 +837,8 @@ function LaunchOffer() {
 }
 
 const pricingSections = [
-  { title: "Website Packages", rows: [["Starter package (up to 5 pages)", "Starting NPR 14,999"], ["Business package (up to 10 pages)", "Starting NPR 24,999"], ["Growth / Custom package", "Starting NPR 44,999"], ["Website redesign", "Quoted after a short call"], ["Basic maintenance", "NPR 3,000/month"], ["Standard maintenance", "NPR 5,000/month"]] },
-  { title: "App Development", rows: [["App UI/UX design", "NPR 20,000+"], ["Android MVP", "NPR 150,000+"], ["Cross-platform application", "NPR 200,000+"], ["Business mobile application", "NPR 200,000+"], ["E-commerce application", "NPR 250,000+"], ["Custom mobile application", "NPR 250,000+"], ["App maintenance", "NPR 8,000/month"]] },
+  { title: "Website Packages", rows: [["Starter package (up to 5 pages)", "Starting NPR 14,999"], ["Business package (up to 10 pages)", "Starting NPR 24,999"], ["Growth / Custom package", "Starting NPR 44,999"], ["Website redesign", "Quoted after a short call"], ["Basic maintenance — hosting/domain check, security and backup check, up to 2 small text/photo updates/month; new pages/features quoted separately", "NPR 3,000/month"], ["Standard maintenance — everything in Basic, up to 6 small updates/month, monthly uptime/link check and priority WhatsApp support in business hours; redesign/new features quoted separately", "NPR 5,000/month"]] },
+  { title: "App Development", rows: [["App UI/UX design", "NPR 20,000+"], ["Android MVP — one core user flow, basic login if needed, essential screens and admin basics; final scope, integrations, Play Store fees and timeline confirmed in written quote before work", "NPR 150,000+"], ["Cross-platform application", "NPR 200,000+"], ["Business mobile application", "NPR 200,000+"], ["E-commerce application", "NPR 250,000+"], ["Custom mobile application", "NPR 250,000+"], ["App maintenance — bug fixes and small updates within agreed scope; new features quoted separately", "NPR 8,000/month"]] },
   { title: "AI & Business Automation", rows: [["AI chatbot / assistant", "Quoted after scope check"], ["Lead and email automation", "Quoted after scope check"], ["CRM and workflow integration", "Quoted after scope check"], ["Custom AI integration", "Quoted after scope check"]] },
   { title: "Creative Design & Video", rows: [["Social media graphic", "NPR 750"], ["Promotional poster", "NPR 1,500"], ["Logo design", "NPR 8,000+"], ["Basic AI video", "NPR 5,000+"], ["AI presenter video", "NPR 6,000+"], ["Product advertisement video", "NPR 8,000+"], ["Promotional video", "NPR 10,000+"], ["Brand introduction video", "NPR 15,000+"], ["Motion graphics", "NPR 12,000+"], ["Video editing", "NPR 2,500+"], ["Brand identity package", "NPR 25,000+"]] },
   { title: "Monthly Social Media Handling (setup separate)", rows: [["Entry — 12 posts + 4 reels/month, replies in business hours, enquiries to owner WhatsApp same day, monthly Google profile check, 1-page report; shoot, ad spend and website changes excluded", "NPR 14,999/month"], ["Growth with Shoot — 16 posts + 8 reels/month, 1 shoot visit/month up to half a day inside Kathmandu Valley, WhatsApp templates and price/menu setup, weekly Google update + review QR, monthly report + 30-minute call; ad spend is client's, extra shoot/event separate", "NPR 24,999/month"], ["Billing", "Monthly in advance; cancel with 15 days' notice; content posted only after owner approval"]] },

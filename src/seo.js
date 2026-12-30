@@ -7,6 +7,14 @@ export const GA_ID = "";      // Google Analytics 4 measurement ID, e.g. "G-XXXX
 export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification code (the content="..." value)
 export const SOCIAL_URLS = ["https://www.google.com/maps/place/KodeAxis/@27.7089603,85.3261328,13z/data=!3m1!4b1!4m6!3m5!1s0x25e213b18f51d875:0x87b4e26495a2e0d!8m2!3d27.7089604!4d85.3261328!16s%2Fg%2F11p7z177n8", "https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e", "https://www.pinterest.com/kodeaxisnp/", "https://x.com/KodeAxis"];
 
+export const hotelFaqs = [
+  ["How much does a hotel website cost in Nepal?", "Hotel website setup starts at NPR 14,999 one-time for Starter, NPR 24,999 one-time for Business, and NPR 44,999 one-time for Growth / Custom. Monthly social media handling is separate: NPR 14,999 per month, or NPR 24,999 per month with a monthly shoot. Final scope is confirmed before work begins."],
+  ["Can guests book directly on WhatsApp?", "Yes. Your hotel website can show rooms, prices and photos with a WhatsApp button, so a guest can ask about dates and rooms directly instead of only booking through a commission platform."],
+  ["Do you guarantee more bookings or Google ranking?", "No. Nobody can honestly guarantee bookings or a Google ranking position. We build the system that helps guests find you and enquire directly: a clear Google profile, rooms and prices online, WhatsApp booking enquiry, and an honest review QR."],
+  ["What do you need from our hotel to start?", "Your hotel name, location, room types and prices, photos if you have them, phone and WhatsApp number, and check-in details. We start with a free demo homepage so you can see the direction before you decide."],
+  ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, reels from your photos or videos, replies and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the hotel."]
+];
+
 export const routes = [
   { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
     description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
@@ -29,6 +37,10 @@ export const routes = [
     description: "Custom web applications that simplify operations: business management systems, booking and ordering systems, admin dashboards and customer portals." },
   { path: "/services/ui-ux-design", title: "UI/UX Design Services in Nepal | KodeAxis",
     description: "Clean, user-friendly interface design for websites and mobile apps, including wireframes, prototypes and usability improvements." },
+  { path: "/hotels", canonicalBase: DOMAIN_URL, title: "Hotel Website & Direct Booking in Kathmandu, Nepal | KodeAxis",
+    description: "Hotel website and direct WhatsApp booking in Kathmandu, Nepal by KodeAxis. Rooms and prices online, Google profile, review QR. Setup from NPR 14,999. Free demo first.",
+    service: { name: "Hotel Website and Direct Booking in Kathmandu, Nepal", serviceType: "Hotel website, Google profile and WhatsApp booking enquiry setup", description: "Hotel websites with rooms and prices online, Google Business Profile setup, direct WhatsApp booking enquiries and honest Google review QR for hotels in Kathmandu, Nepal." },
+    faq: hotelFaqs },
   { path: "/services/digital-marketing", canonicalBase: DOMAIN_URL, title: "Digital Marketing in Nepal | KodeAxis",
     description: "Digital marketing in Nepal by KodeAxis — social media management, content and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
     service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Social media management, content production and Meta Ads in Nepal for businesses building their online presence." } },

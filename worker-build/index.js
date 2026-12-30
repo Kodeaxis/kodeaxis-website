@@ -152,7 +152,7 @@ async function onRequestPost({ request, env }) {
 __name(onRequestPost, "onRequestPost");
 var onRequest = /* @__PURE__ */ __name(() => reply(405, { ok: false, message: "Method not allowed." }, { Allow: "POST" }), "onRequest");
 
-// ../.wrangler/tmp/pages-sgsISz/functionsRoutes-0.3240251527797774.mjs
+// ../.wrangler/tmp/pages-PZRVCN/functionsRoutes-0.8383160072387951.mjs
 var routes = [
   {
     routePath: "/api/contact",

@@ -41,7 +41,8 @@ function renderPage(r, { noindex = false } = {}) {
     r.article ? `<meta property="article:published_time" content="${r.article.datePublished}" />` : "",
     r.article ? `<meta property="article:section" content="${esc(r.article.section)}" />` : "",
     r.article ? `<script type="application/ld+json">${JSON.stringify(articleSchema(r))}</script>` : "",
-    r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""
+    r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : "",
+    r.faq ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: r.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""
   ].filter(Boolean).join("\n    ");
   h = h.replace("</head>", `    ${extra}\n  </head>`);
   // Inject the server-rendered page body; the client hydrates this markup.

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { routes, GA_ID } from "./seo.js";
+import { routes, GA_ID, hotelFaqs } from "./seo.js";
 import { legalDocs, LegalBody } from "./legal.jsx";
 import { faqGroups } from "./faq.js";
 import { articles, articleBySlug } from "./blog.js";
@@ -752,7 +752,7 @@ function Contact() {
 function Footer() {
   const socials = Object.entries(SOCIALS).filter(([, u]) => u);
   const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Pricing", "/pricing"], ["Our Projects", "/projects"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
-  const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
+  const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Hotel Website & Direct Booking", "/hotels"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
   return (
     <footer className="ft">
       <div className="container">
@@ -830,7 +830,7 @@ function LaunchOffer() {
             </article>
           ))}
         </div>
-        <div className="pkg-terms"><b>COMMERCIAL TERMS</b><ul>{pricingTerms.slice(0, 4).map(x => <li key={x}>{x}</li>)}</ul><p><a className="text-link" href="/pricing">View full service pricing <ArrowUpRight size={15} /></a></p></div>
+        <div className="pkg-terms"><b>COMMERCIAL TERMS</b><ul>{pricingTerms.slice(0, 4).map(x => <li key={x}>{x}</li>)}</ul><p><a className="text-link" href="/pricing">View full service pricing <ArrowUpRight size={15} /></a> <a className="text-link" href="/hotels">Hotel website &amp; direct booking in Kathmandu <ArrowUpRight size={15} /></a></p></div>
       </div>
     </section>
   );
@@ -911,6 +911,97 @@ function ServicePage({ slug }) {
     {isLive && <LaunchOffer />}
     <Division d={dd} />
     <CtaBand />
+  </>;
+}
+
+
+const hotelProblems = [
+  ["Guests cannot find you on Google", "A guest searches for a hotel near the airport, Pashupatinath or Thamel. If your Google profile is empty, wrong or missing, another hotel gets the call."],
+  ["No rooms, prices or photos online", "Guests compare before they message. If room types, prices and photos are not easy to see, the enquiry goes to a hotel that shows them."],
+  ["OTA commission on every booking", "Booking platforms commonly take around 15–20% commission. A direct WhatsApp enquiry from your own website and Google profile keeps that money with your hotel."],
+  ["Name and number confusion", "Similar hotel names, old phone numbers and different information on different sites send guests to the wrong place — or make them give up."]
+];
+const hotelFixes = [
+  ["Google profile, fixed first", "Correct name, location, phone, WhatsApp, hours and photos on Google Maps, so guests who search nearby find the right hotel."],
+  ["Rooms and prices on your website", "A fast, mobile-first hotel website with room types, prices, photos and location — clear on any phone, in English for guests."],
+  ["Direct WhatsApp booking enquiry", "One tap from Google or your website to WhatsApp. The guest asks about dates and rooms, your team replies and confirms directly."],
+  ["Honest review QR at reception", "A QR code guests scan to leave an honest Google review after their stay. No fake reviews, no incentives — real reviews build trust."]
+];
+const hotelMonthly = [
+  { name: "Monthly handling", price: "NPR 14,999/month", tagline: "Separate from setup. Content and replies handled every month.", items: ["12 Facebook + Instagram posts/month", "4 reels/month from your photos/videos", "Comment and message replies in business hours", "Enquiries passed to owner WhatsApp same day", "Monthly Google profile check + report"] },
+  { name: "Monthly with shoot", price: "NPR 24,999/month", rec: true, flag: "WITH SHOOT", tagline: "Separate from setup. We come and shoot fresh content.", items: ["16 posts + 8 reels/month", "1 shoot visit/month inside Kathmandu Valley", "WhatsApp quick-reply and price message setup", "Weekly Google profile update + review QR", "Monthly report + 30-minute review call"] }
+];
+
+function HotelPage() {
+  const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I run a hotel in Kathmandu. Please show me a free demo homepage for our hotel.")}`;
+  return <>
+    <PageHead kicker="FOR HOTELS · KATHMANDU, NEPAL" title="Hotel ko guest Google ma khojchha. Hajur ko hotel bhetinchha?" intro="Hotel website and direct booking in Kathmandu, Nepal: rooms and prices online, a correct Google profile, WhatsApp booking enquiries and an honest review QR — so guests find your hotel and message you directly. Setup from NPR 14,999 one-time. Free demo homepage first, decide after you see it.">
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center", marginTop: 28 }}>
+        <a className="primary-button" href={wa} target="_blank" rel="noreferrer">WhatsApp for a free hotel demo <ArrowUpRight size={17} /></a>
+        <a className="text-link" href="/pricing">See setup packages <ArrowUpRight size={16} /></a>
+      </div>
+      <p className="heading-note" style={{ marginTop: 16 }}>WhatsApp +977 9701854221 · Kathmandu, Nepal</p>
+    </PageHead>
+    <section className="values section-pad" style={{ paddingTop: 20 }}>
+      <div className="container">
+        <p className="overline">The problem</p>
+        <h2>Why hotel enquiries <em>go elsewhere.</em></h2>
+        <div className="value-grid">{hotelProblems.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+      </div>
+    </section>
+    <section className="mission section-pad">
+      <div className="container">
+        <p className="overline">What we set up</p>
+        <h2>One system: found on Google, <em>booked on WhatsApp.</em></h2>
+        <div className="value-grid">{hotelFixes.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+        <div className="cta-row">
+          <p><b>How it works:</b> 1) Free demo homepage for your hotel. 2) You approve the direction. 3) We build the website, Google profile and WhatsApp path. 4) Review QR goes at reception. No guarantee of bookings — a clear system guests can actually use.</p>
+          <a className="primary-button" href={wa} target="_blank" rel="noreferrer">Start with the free demo <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+    <section className="values section-pad">
+      <div className="container">
+        <p className="overline">Setup price — one-time</p>
+        <h2>Hotel setup <em>packages.</em></h2>
+        <p className="heading-note">Setup is paid once. Monthly handling below is separate and optional — posting and replies are not included forever in the setup price.</p>
+        <div className="pkg-grid">
+          {packages.map(pk => (
+            <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>
+              {pk.flag && <span className="pkg-flag">{pk.flag}</span>}
+              <h3>{pk.name}</h3>
+              <span className="offer-npr">{pk.price} one-time</span>
+              {pk.tagline && <p className="pkg-tagline">{pk.tagline}</p>}
+              <ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
+              <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I run a hotel and I am interested in the ${pk.name} setup (${pk.price} one-time). Please show me a free demo first.`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={17} /></a>
+            </article>
+          ))}
+        </div>
+        <p className="overline" style={{ marginTop: 56 }}>Monthly handling — separate, optional</p>
+        <h2>Social media handling <em>per month.</em></h2>
+        <div className="pkg-grid" style={{ gridTemplateColumns: undefined }}>
+          {hotelMonthly.map(pk => (
+            <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>
+              {pk.flag && <span className="pkg-flag">{pk.flag}</span>}
+              <h3>{pk.name}</h3>
+              <span className="offer-npr">{pk.price}</span>
+              <p className="pkg-tagline">{pk.tagline}</p>
+              <ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
+              <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I run a hotel and I am interested in ${pk.name} (${pk.price}).`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={17} /></a>
+            </article>
+          ))}
+        </div>
+        <p className="heading-note" style={{ marginTop: 20 }}>Content is posted only after owner approval. Ad spend, if any, is paid by the hotel. Related: <a className="text-link" href="/services/website-development">website development in Nepal</a>, <a className="text-link" href="/services/digital-marketing">digital marketing in Nepal</a>, <a className="text-link" href="/blog/google-reviews-hotels-clinics-nepal">Google reviews for hotels in Nepal</a>.</p>
+      </div>
+    </section>
+    <section className="faq section-pad" style={{ paddingTop: 0 }}>
+      <div className="container">
+        <p className="overline">Hotel questions</p>
+        <h2>Before you <em>decide.</em></h2>
+        {hotelFaqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+    <CtaBand text="Hotel ko free demo homepage hernu huncha?" />
   </>;
 }
 
@@ -1332,12 +1423,13 @@ function Router({ path }) {
   if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><Divisions /><CtaBand /></>;
   if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="KodeAxis was founded in Nepal by Anish Basnet — a technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
-    <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/pricing">VIEW PRICING</a></div></PageHead>
+    <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/hotels">HOTEL WEBSITE &amp; DIRECT BOOKING</a><a href="/pricing">VIEW PRICING</a></div></PageHead>
     <LaunchOffer /><Services /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /><CtaBand text="Ready to start your website project?" /></>;
   if (path.startsWith("/services/") && svcPages[path.slice(10)]) return <ServicePage slug={path.slice(10)} />;
   if (path === "/academy") return <><PageHead kicker="ACADEMY" title="KodeAxis Academy" intro="Practical, project-based technology education for students, beginners and aspiring professionals. Launching soon." /><Division d={byId("academy")} /><CtaBand text="Interested in learning with us?" /></>;
   if (path === "/projects") return <><PageHead kicker="PROJECTS" title="Our Projects" /><Work /></>;
   if (path === "/pricing") return <PricingPage />;
+  if (path === "/hotels") return <HotelPage />;
   if (path === "/testimonials") return <TestimonialsPage />;
   if (path === "/resources") return <ResourcesPage />;
   if (path === "/newsletter") return <NewsletterPage />;

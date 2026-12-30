@@ -23,6 +23,14 @@ export const socialFaqs = [
   ["How does monthly billing and cancellation work?", "Monthly handling is billed in advance. You can cancel with 15 days' notice. Monthly handling is separate from one-time website setup, so setup does not include posting, replies or shoots forever."]
 ];
 
+export const clinicFaqs = [
+  ["How much does a clinic or dental website cost in Nepal?", "Clinic and dental website setup starts at NPR 14,999 one-time for Starter, NPR 24,999 one-time for Business, and NPR 44,999 one-time for Growth / Custom. Monthly handling is separate: NPR 14,999 per month, or NPR 24,999 per month with a monthly shoot. Final scope is confirmed before work begins."],
+  ["Can patients book an appointment on WhatsApp?", "Yes. Your website and Google profile can have a WhatsApp button so a patient can ask for an appointment time directly. Your team confirms the appointment — the website does not give medical advice or confirm treatment."],
+  ["Will you write treatment prices and doctor details?", "We publish the doctor names, treatments and price ranges you approve. If a treatment price depends on the case, we show a clear starting price or price range and say the final cost is confirmed after consultation."],
+  ["Do you guarantee more patients or Google ranking?", "No. Nobody can honestly guarantee patients or a Google ranking position. We build the system that helps patients find you and enquire: a correct Google profile, doctor and treatment information online, WhatsApp appointment enquiry, and an honest review QR."],
+  ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, reels from your photos or videos, replies and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the clinic."]
+];
+
 export const routes = [
   { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
     description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
@@ -53,6 +61,10 @@ export const routes = [
     description: "Social media handling in Nepal from NPR 14,999/month: 12 posts, 4 reels, replies and monthly report. Growth with shoot NPR 24,999/month. Kathmandu, Nepal.",
     service: { name: "Social Media Handling in Nepal", serviceType: "Monthly social media handling and management", description: "Monthly Facebook and Instagram handling in Nepal: posts and reels in Roman Nepali and English, comment and message replies, Google profile updates and monthly reporting, with an optional monthly shoot inside Kathmandu Valley." },
     faq: socialFaqs },
+  { path: "/clinics", canonicalBase: DOMAIN_URL, title: "Clinic & Dental Website in Kathmandu, Nepal | KodeAxis",
+    description: "Clinic and dental website in Kathmandu, Nepal: doctor, treatment and price range online, Google profile, WhatsApp appointment, review QR. From NPR 14,999.",
+    service: { name: "Clinic and Dental Website in Kathmandu, Nepal", serviceType: "Clinic and dental website, Google profile and WhatsApp appointment enquiry setup", description: "Clinic and dental websites with doctor names, treatments and approved price ranges online, Google Business Profile setup, WhatsApp appointment enquiries and honest Google review QR for clinics in Kathmandu, Nepal." },
+    faq: clinicFaqs },
   { path: "/services/digital-marketing", canonicalBase: DOMAIN_URL, title: "Digital Marketing in Nepal | KodeAxis",
     description: "Digital marketing in Nepal by KodeAxis — content campaigns and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
     service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Content campaigns, creative production and Meta Ads in Nepal for businesses building their online presence." } },

@@ -31,6 +31,14 @@ export const clinicFaqs = [
   ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, reels from your photos or videos, replies and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the clinic."]
 ];
 
+export const salonFaqs = [
+  ["How much does a salon or beauty website cost in Nepal?", "Salon and beauty website setup starts at NPR 14,999 one-time for Starter, NPR 24,999 one-time for Business, and NPR 44,999 one-time for Growth / Custom. Monthly handling is separate: NPR 14,999 per month, or NPR 24,999 per month with a monthly shoot. Final scope is confirmed before work begins."],
+  ["Can customers book on WhatsApp?", "Yes. Your website and Google profile can have a WhatsApp button so a customer can ask for a service and time directly. Your team confirms the booking — the website does not promise a slot until you reply."],
+  ["Will you publish our price menu and customer photos?", "We publish the services, prices and opening hours you approve. Customer photos are used only with that customer's consent, and we do not use fake before-and-after results."],
+  ["Do you guarantee more customers or Google ranking?", "No. Nobody can honestly guarantee customers or a Google ranking position. We build the system that helps customers find you and enquire: a correct Google profile, clear price menu and timing online, WhatsApp booking enquiry, and an honest review QR."],
+  ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, reels from your photos or videos, replies and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the salon."]
+];
+
 export const routes = [
   { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
     description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
@@ -65,6 +73,10 @@ export const routes = [
     description: "Clinic and dental website in Kathmandu, Nepal: doctor, treatment and price range online, Google profile, WhatsApp appointment, review QR. From NPR 14,999.",
     service: { name: "Clinic and Dental Website in Kathmandu, Nepal", serviceType: "Clinic and dental website, Google profile and WhatsApp appointment enquiry setup", description: "Clinic and dental websites with doctor names, treatments and approved price ranges online, Google Business Profile setup, WhatsApp appointment enquiries and honest Google review QR for clinics in Kathmandu, Nepal." },
     faq: clinicFaqs },
+  { path: "/salons", canonicalBase: DOMAIN_URL, title: "Salon & Beauty Website in Kathmandu, Nepal | KodeAxis",
+    description: "Salon and beauty website in Kathmandu, Nepal: price menu, timing, Google profile, WhatsApp booking and honest review QR online. Setup from NPR 14,999.",
+    service: { name: "Salon and Beauty Website in Kathmandu, Nepal", serviceType: "Salon and beauty website, Google profile and WhatsApp booking enquiry setup", description: "Salon and beauty websites with approved price menus and opening hours online, Google Business Profile setup, WhatsApp booking enquiries and honest Google review QR for salons in Kathmandu, Nepal." },
+    faq: salonFaqs },
   { path: "/services/digital-marketing", canonicalBase: DOMAIN_URL, title: "Digital Marketing in Nepal | KodeAxis",
     description: "Digital marketing in Nepal by KodeAxis — content campaigns and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
     service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Content campaigns, creative production and Meta Ads in Nepal for businesses building their online presence." } },

@@ -47,6 +47,7 @@ export const articles = [
         "Message KodeAxis on WhatsApp at +977 9701854221 with your hotel name and area in Kathmandu, Nepal. We will look at your current Google listing and tell you plainly what your direct path is missing, including if you only need the smallest setup."
       ]}
     ],
+    sources: [{ label: "KodeAxis hotel website and direct booking prices", href: "/hotels" }, { label: "KodeAxis published pricing", href: "/pricing" }],
     cta: { text: "Want a direct booking path beside your OTA listings?", link: "/hotels", label: "Hotel website and direct booking in Kathmandu" }
   },
   {
@@ -90,6 +91,7 @@ export const articles = [
         "Message KodeAxis on WhatsApp at +977 9701854221 with your hotel name and area in Kathmandu, Nepal, and we will look at your current Google listing and tell you plainly which setup level fits, including if a smaller one is enough."
       ]}
     ],
+    sources: [{ label: "KodeAxis hotel website and direct booking prices", href: "/hotels" }, { label: "KodeAxis published pricing", href: "/pricing" }],
     cta: { text: "Want a hotel website with direct WhatsApp booking?", link: "/hotels", label: "Hotel website and direct booking in Kathmandu" }
   },
   {
@@ -133,6 +135,7 @@ export const articles = [
         "Judge the first month by work you can see: posts published on time, replies handled, enquiries passed to you, and a clear report — not by follower promises. Message KodeAxis on WhatsApp at +977 9701854221 with your business type and current page, and we will tell you plainly which level fits, including if you do not need monthly handling yet."
       ]}
     ],
+    sources: [{ label: "KodeAxis social media handling scope and monthly prices", href: "/social-media-handling" }, { label: "KodeAxis published pricing", href: "/pricing" }],
     cta: { text: "Want monthly handling with clear scope and price?", link: "/social-media-handling", label: "Social media handling in Nepal" }
   },
   {

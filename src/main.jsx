@@ -695,7 +695,7 @@ function Division({ d }) {
 const helpWith = ["Web & App Development", "AI & Business Automation", "Creative Design & Video", "Digital Marketing & Social Media", "Digital Advertising", "Business Solutions", "Website Maintenance & Support", "General Enquiry"];
 
 function Contact() {
-  const { status, errors, message, submit, edited } = useEnquiry("contact", d => `Thank you, ${d.name}. Your enquiry has been sent to KodeAxis. We'll reply to ${d.email} during our business hours (Sunday to Friday, 9:00 AM to 5:00 PM Nepal time).`);
+  const { status, errors, message, submit, edited } = useEnquiry("contact", d => `Thank you, ${d.name}. Your enquiry has been sent to KodeAxis. We'll reply to ${d.email} during our business hours (Sunday to Friday, 9:00 AM to 6:00 PM Nepal time).`);
   const socials = Object.entries(SOCIALS).filter(([, url]) => url);
   return (
     <section className="contact2 section-pad" id="contact">
@@ -709,7 +709,7 @@ function Contact() {
             <div className="info-card"><b>EMAIL</b><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
             {WHATSAPP_NUMBER && <div className="info-card"><b>WHATSAPP</b><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I'd like a website for my business.")}`} target="_blank" rel="noreferrer">Chat on WhatsApp<br />+977 9701854221</a></div>}
             <div className="info-card"><b>LOCATION</b><span>Kathmandu, Nepal</span></div>
-            <div className="info-card"><b>WORKING HOURS</b><span>Sunday – Friday<br />9:00 AM – 5:00 PM (Nepal Time)</span></div>
+            <div className="info-card"><b>WORKING HOURS</b><span>Sunday – Friday<br />9:00 AM – 6:00 PM (Nepal Time)<br />Saturday closed</span></div>
             <p className="overline" style={{ marginTop: 26 }}>What can we help you with?</p>
             <ul className="help-list">{helpWith.map(h => <li key={h}>{h}</li>)}</ul>
             {socials.length > 0 && <>
@@ -839,9 +839,9 @@ function LaunchOffer() {
 const pricingSections = [
   { title: "Website Packages", rows: [["Starter package (up to 5 pages)", "Starting NPR 14,999"], ["Business package (up to 10 pages)", "Starting NPR 24,999"], ["Growth / Custom package", "Starting NPR 44,999"], ["Website redesign", "Quoted after a short call"], ["Basic maintenance", "NPR 3,000/month"], ["Standard maintenance", "NPR 5,000/month"]] },
   { title: "App Development", rows: [["App UI/UX design", "NPR 20,000+"], ["Android MVP", "NPR 150,000+"], ["Cross-platform application", "NPR 200,000+"], ["Business mobile application", "NPR 200,000+"], ["E-commerce application", "NPR 250,000+"], ["Custom mobile application", "NPR 250,000+"], ["App maintenance", "NPR 8,000/month"]] },
-  { title: "AI & Business Automation", rows: [["Basic FAQ chatbot", "NPR 20,000+"], ["AI knowledge-base chatbot", "NPR 40,000+"], ["Lead management automation", "NPR 25,000+"], ["Email automation", "NPR 10,000+"], ["Business workflow automation", "NPR 30,000+"], ["CRM automation / integration", "NPR 30,000+"], ["AI voice assistant", "NPR 75,000+"], ["Custom AI integration", "NPR 50,000+"], ["Advanced AI system", "NPR 100,000+"]] },
+  { title: "AI & Business Automation", rows: [["AI chatbot / assistant", "Quoted after scope check"], ["Lead and email automation", "Quoted after scope check"], ["CRM and workflow integration", "Quoted after scope check"], ["Custom AI integration", "Quoted after scope check"]] },
   { title: "Creative Design & Video", rows: [["Social media graphic", "NPR 750"], ["Promotional poster", "NPR 1,500"], ["Logo design", "NPR 8,000+"], ["Basic AI video", "NPR 5,000+"], ["AI presenter video", "NPR 6,000+"], ["Product advertisement video", "NPR 8,000+"], ["Promotional video", "NPR 10,000+"], ["Brand introduction video", "NPR 15,000+"], ["Motion graphics", "NPR 12,000+"], ["Video editing", "NPR 2,500+"], ["Brand identity package", "NPR 25,000+"]] },
-  { title: "Digital Marketing & Social Media", rows: [["Social media account setup", "NPR 3,000"], ["Basic social media management", "NPR 12,000/month"], ["Standard social media management", "NPR 22,000/month"], ["Growth management", "NPR 35,000/month"], ["Content planning", "NPR 6,000/month"], ["Graphic content package", "NPR 6,000/month"], ["Monthly video content package", "NPR 15,000/month"]] },
+  { title: "Monthly Social Media Handling (setup separate)", rows: [["Entry — 12 posts + 4 reels/month, replies in business hours, enquiries to owner WhatsApp same day, monthly Google profile check, 1-page report; shoot, ad spend and website changes excluded", "NPR 14,999/month"], ["Growth with Shoot — 16 posts + 8 reels/month, 1 shoot visit/month up to half a day inside Kathmandu Valley, WhatsApp templates and price/menu setup, weekly Google update + review QR, monthly report + 30-minute call; ad spend is client's, extra shoot/event separate", "NPR 24,999/month"], ["Billing", "Monthly in advance; cancel with 15 days' notice; content posted only after owner approval"]] },
   { title: "Digital Advertising", rows: [["Meta Ads setup", "NPR 5,000"], ["Single campaign management", "NPR 6,000"], ["Monthly Meta Ads management", "NPR 12,000/month"], ["Multiple campaign management", "NPR 20,000/month"], ["Ad creative package", "NPR 6,000"], ["Pixel / conversion tracking setup", "NPR 7,000+"], ["Advertising strategy and audit", "NPR 10,000+"]] }
 ];
 
@@ -853,7 +853,7 @@ function PricingPage() {
         <div className="pricing-intro"><p><b>Ready to get your business online?</b> Message KodeAxis on WhatsApp and tell us what you sell. We will reply with a fixed quote — 50% advance, 50% on launch.</p><a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, I would like a website for my business.")}`} target="_blank" rel="noreferrer">Message on WhatsApp <ArrowUpRight size={16} /></a></div>
         <div className="pricing-grid">{pricingSections.map(section => <article className="pricing-card" key={section.title}><h2>{section.title}</h2><div className="pricing-rows">{section.rows.map(([name, price]) => <div className="pricing-row" key={name}><span>{name}</span><b>{price}</b></div>)}</div></article>)}</div>
         <div className="pricing-packages"><p className="overline">WEBSITE PACKAGES</p><h2>Choose your <em>starting point.</em></h2><div className="pkg-grid">{packages.map(pk => <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>{pk.flag && <span className="pkg-flag">{pk.flag}</span>}<h3>{pk.name}</h3><span className="offer-npr">{pk.price}</span>{pk.tagline && <p className="pkg-tagline">{pk.tagline}</p>}<ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul><a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I am interested in the ${pk.name} package (${pk.price}).`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={16} /></a></article>)}</div></div>
-        <div className="pkg-terms"><b>PRICING & PAYMENT TERMS</b><ul>{pricingTerms.map(x => <li key={x}>{x}</li>)}</ul><p>Final scope, quantities, revisions, timeline, support hours, and exclusions are confirmed in a written proposal or service agreement.</p></div>
+        <p className="heading-note">Prices checked 30 December 2026 by Anish Basnet, Founder. Setup is one-time and separate from monthly handling. See the <a className="text-link" href="/social-media-handling">social media handling scope</a>, <a className="text-link" href="/blog/social-media-cost-nepal">social media cost guide</a>, <a className="text-link" href="/hotels">hotel website and direct booking</a>, <a className="text-link" href="/clinics">clinic and dental website</a>, <a className="text-link" href="/salons">salon and beauty website</a>, and <a className="text-link" href="/google-maps-reviews">Google profile and reviews</a>.</p><div className="pkg-terms"><b>PRICING & PAYMENT TERMS</b><ul>{pricingTerms.map(x => <li key={x}>{x}</li>)}</ul><p>Final scope, quantities, revisions, timeline, support hours, and exclusions are confirmed in a written proposal or service agreement.</p></div>
       </div>
     </section>
     <CtaBand text="Have a project in mind?" />
@@ -1484,6 +1484,7 @@ function ArticlePage({ slug }) {
             </section>
           ))}
         </div>
+        {a.sources && <section className="article-body"><h2>Sources and price check</h2><p>Checked {fmtDate(a.date)} by {(a.author || { name: "Anish Basnet" }).name}. KodeAxis prices below are our published prices; market ranges are scope comparisons from our December 2026 check, not guarantees.</p><ul>{a.sources.map(src => <li key={src.href}><a className="text-link" href={src.href}>{src.label}</a></li>)}</ul></section>}
         <aside className="article-author-box">
           <span className="author-dot big" aria-hidden="true">{(a.author || { initials: "AB" }).initials}</span>
           <div>

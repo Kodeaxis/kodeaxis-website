@@ -39,6 +39,14 @@ export const salonFaqs = [
   ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, reels from your photos or videos, replies and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the salon."]
 ];
 
+export const googleFaqs = [
+  ["How much does Google Business Profile setup cost in Nepal?", "KodeAxis setup starts at NPR 14,999 one-time for Starter, NPR 24,999 one-time for Business, and NPR 44,999 one-time for Growth / Custom, confirmed by scope before work begins. Monthly handling is separate: NPR 14,999 per month, or NPR 24,999 per month with a monthly shoot."],
+  ["Can you claim or fix our existing Google profile?", "Yes. We help you claim the profile in your own account, then fix the business name, category, map pin, phone and WhatsApp number, opening hours, photos and website link so customers find the right business. The profile stays yours — we do not hold it hostage."],
+  ["How does the honest review QR work?", "We make a QR code for your counter, table or reception that opens your Google review page. You ask real customers, after a real visit, to leave an honest review. No incentives, no filtering, and no fake reviews — ever."],
+  ["Do you guarantee Google ranking or more reviews?", "No. Nobody can honestly guarantee a Google ranking position, a star rating or a number of reviews. We fix the profile, make it easy for real customers to review you, and keep the information correct — that is the honest system that works."],
+  ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, replies, Google profile checks and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the client."]
+];
+
 export const routes = [
   { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
     description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
@@ -77,6 +85,10 @@ export const routes = [
     description: "Salon and beauty website in Kathmandu, Nepal: price menu, timing, Google profile, WhatsApp booking and honest review QR online. Setup from NPR 14,999.",
     service: { name: "Salon and Beauty Website in Kathmandu, Nepal", serviceType: "Salon and beauty website, Google profile and WhatsApp booking enquiry setup", description: "Salon and beauty websites with approved price menus and opening hours online, Google Business Profile setup, WhatsApp booking enquiries and honest Google review QR for salons in Kathmandu, Nepal." },
     faq: salonFaqs },
+  { path: "/google-maps-reviews", canonicalBase: DOMAIN_URL, title: "Google Business Profile & Reviews in Nepal | KodeAxis",
+    description: "Google Business Profile setup in Kathmandu, Nepal: correct pin, hours, photos, WhatsApp link and honest review QR. Setup from NPR 14,999. No fake reviews.",
+    service: { name: "Google Business Profile and Reviews in Nepal", serviceType: "Google Business Profile claim and fix, Google Maps listing setup and honest review QR system", description: "Google Business Profile claim and fix in Kathmandu, Nepal: correct name, category, map pin, hours, photos, phone and WhatsApp link, plus an honest Google review QR for real customers. No fake reviews and no ranking guarantee." },
+    faq: googleFaqs },
   { path: "/services/digital-marketing", canonicalBase: DOMAIN_URL, title: "Digital Marketing in Nepal | KodeAxis",
     description: "Digital marketing in Nepal by KodeAxis — content campaigns and Meta Ads for businesses that want to be seen and remembered. Kathmandu, Nepal.",
     service: { name: "Digital Marketing in Nepal", serviceType: "Digital marketing", description: "Content campaigns, creative production and Meta Ads in Nepal for businesses building their online presence." } },

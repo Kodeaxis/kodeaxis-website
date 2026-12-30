@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { routes, GA_ID, hotelFaqs, socialFaqs, clinicFaqs, salonFaqs } from "./seo.js";
+import { routes, GA_ID, hotelFaqs, socialFaqs, clinicFaqs, salonFaqs, googleFaqs } from "./seo.js";
 import { legalDocs, LegalBody } from "./legal.jsx";
 import { faqGroups } from "./faq.js";
 import { articles, articleBySlug } from "./blog.js";
@@ -752,7 +752,7 @@ function Contact() {
 function Footer() {
   const socials = Object.entries(SOCIALS).filter(([, u]) => u);
   const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Pricing", "/pricing"], ["Our Projects", "/projects"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
-  const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Hotel Website & Direct Booking", "/hotels"], ["Social Media Handling", "/social-media-handling"], ["Clinic & Dental Website", "/clinics"], ["Salon & Beauty Website", "/salons"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
+  const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Hotel Website & Direct Booking", "/hotels"], ["Social Media Handling", "/social-media-handling"], ["Clinic & Dental Website", "/clinics"], ["Salon & Beauty Website", "/salons"], ["Google Profile & Reviews", "/google-maps-reviews"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
   return (
     <footer className="ft">
       <div className="container">
@@ -830,7 +830,7 @@ function LaunchOffer() {
             </article>
           ))}
         </div>
-        <div className="pkg-terms"><b>COMMERCIAL TERMS</b><ul>{pricingTerms.slice(0, 4).map(x => <li key={x}>{x}</li>)}</ul><p><a className="text-link" href="/pricing">View full service pricing <ArrowUpRight size={15} /></a> <a className="text-link" href="/hotels">Hotel website &amp; direct booking in Kathmandu <ArrowUpRight size={15} /></a> <a className="text-link" href="/social-media-handling">Social media handling price in Nepal <ArrowUpRight size={15} /></a> <a className="text-link" href="/clinics">Clinic &amp; dental website in Kathmandu <ArrowUpRight size={15} /></a> <a className="text-link" href="/salons">Salon &amp; beauty website in Kathmandu <ArrowUpRight size={15} /></a></p></div>
+        <div className="pkg-terms"><b>COMMERCIAL TERMS</b><ul>{pricingTerms.slice(0, 4).map(x => <li key={x}>{x}</li>)}</ul><p><a className="text-link" href="/pricing">View full service pricing <ArrowUpRight size={15} /></a> <a className="text-link" href="/hotels">Hotel website &amp; direct booking in Kathmandu <ArrowUpRight size={15} /></a> <a className="text-link" href="/social-media-handling">Social media handling price in Nepal <ArrowUpRight size={15} /></a> <a className="text-link" href="/clinics">Clinic &amp; dental website in Kathmandu <ArrowUpRight size={15} /></a> <a className="text-link" href="/salons">Salon &amp; beauty website in Kathmandu <ArrowUpRight size={15} /></a> <a className="text-link" href="/google-maps-reviews">Google Business Profile &amp; reviews in Nepal <ArrowUpRight size={15} /></a></p></div>
       </div>
     </section>
   );
@@ -1278,6 +1278,97 @@ function SalonPage() {
   </>;
 }
 
+const googleProblems = [
+  ["Profile claim nai bhako chaina", "Google ma business chha tara owner le claim gareko chaina. Photo, hours, number sabai purano wa aru le haleko — customer le galat info herchha."],
+  ["Pin, hours ra number galat chha", "Map pin arko thau ma, Saturday khula dekhauchha tara banda chha, phone number purano. Customer aauchha, bhetidaina, arko business jancha."],
+  ["Photo chaina, review thorai chha", "Profile adha khali chha bhane naya customer le trust gardaina. Najik ko, photo ra review bhako business rojchha."],
+  ["Review magne system chaina", "Khusi customer review nadiera jancha, risako matra lekhchha. Counter ma QR bhaye real customer le sajilai honest review dinchha."]
+];
+const googleFixes = [
+  ["Profile claim ra fix, your account ma", "We help you claim your Google Business Profile in your own account and fix name, category, map pin, phone, WhatsApp, hours, photos and website link. The profile stays yours."],
+  ["Correct info everywhere", "One correct set of name, number, hours and location on Google, your website and social pages — so customers are never confused about where or when to come."],
+  ["Honest review QR", "A QR code for counter, table or reception that opens your Google review page. Real customers, after a real visit, leave honest reviews. No fake reviews, no incentives, no filtering."],
+  ["Review replies ra monthly check", "We draft replies to reviews in your voice and check the profile monthly — photo, hours and holiday updates — so it never goes stale again."]
+];
+const googleMonthly = [
+  { name: "Monthly handling", price: "NPR 14,999/month", tagline: "Separate from setup. Profile, content and replies handled every month.", items: ["12 Facebook + Instagram posts/month, Roman Nepali + English captions", "4 reels/month from your photos/videos, script + edit by KodeAxis", "Comment/message replies in business hours", "Enquiries passed to owner WhatsApp same day", "Monthly Google profile check: photo/hours update, review-reply draft", "Monthly 1-page report", "Not included: shoot visit, ad spend, website changes"] },
+  { name: "Monthly with shoot", price: "NPR 24,999/month", rec: true, flag: "WITH SHOOT", tagline: "Separate from setup. We come and shoot fresh content.", items: ["16 posts + 8 reels/month", "1 shoot visit/month, up to half a day, inside Kathmandu Valley", "WhatsApp quick-reply templates and price/menu message setup", "Weekly Google profile update + review QR at the counter", "Monthly report + 30-minute review call", "Ad spend is client's; extra shoot/event separate"] }
+];
+
+function GooglePage() {
+  const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi KodeAxis, our business is in Kathmandu. Please check our Google profile and show us what needs fixing.")}`;
+  return <>
+    <PageHead kicker="GOOGLE PROFILE & REVIEWS · KATHMANDU, NEPAL" title="Google ma hajur ko business sahi bhetinchha?" intro="Google Business Profile setup and fix in Kathmandu, Nepal: claim your profile, correct the map pin, hours, photos and WhatsApp number, and put an honest review QR at your counter — so customers find the right business and real reviews come in. Setup from NPR 14,999 one-time. No fake reviews, no ranking guarantee.">
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center", marginTop: 28 }}>
+        <a className="primary-button" href={wa} target="_blank" rel="noreferrer">WhatsApp for a free profile check <ArrowUpRight size={17} /></a>
+        <a className="text-link" href="/pricing">See setup packages <ArrowUpRight size={16} /></a>
+      </div>
+      <p className="heading-note" style={{ marginTop: 16 }}>WhatsApp +977 9701854221 · Kathmandu, Nepal</p>
+    </PageHead>
+    <section className="values section-pad" style={{ paddingTop: 20 }}>
+      <div className="container">
+        <p className="overline">The problem</p>
+        <h2>Why customers <em>go elsewhere.</em></h2>
+        <div className="value-grid">{googleProblems.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+      </div>
+    </section>
+    <section className="mission section-pad">
+      <div className="container">
+        <p className="overline">What we set up</p>
+        <h2>One system: sahi profile, <em>honest reviews.</em></h2>
+        <div className="value-grid">{googleFixes.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+        <div className="cta-row">
+          <p><b>How it works:</b> 1) Free check of your current Google profile. 2) You approve the correct name, hours, photos and number. 3) We claim and fix the profile in your account. 4) Review QR goes at the counter. Reviews are honest only — we never write fake reviews, and nobody can guarantee a ranking position or star rating.</p>
+          <a className="primary-button" href={wa} target="_blank" rel="noreferrer">Start with the free check <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+    <section className="values section-pad">
+      <div className="container">
+        <p className="overline">Setup price — one-time</p>
+        <h2>Google profile setup <em>packages.</em></h2>
+        <p className="heading-note">Setup is paid once. Monthly handling below is separate and optional — posting, replies and profile checks are not included forever in the setup price.</p>
+        <div className="pkg-grid">
+          {packages.map(pk => (
+            <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>
+              {pk.flag && <span className="pkg-flag">{pk.flag}</span>}
+              <h3>{pk.name}</h3>
+              <span className="offer-npr">{pk.price} one-time</span>
+              {pk.tagline && <p className="pkg-tagline">{pk.tagline}</p>}
+              <ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
+              <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I am interested in the ${pk.name} setup (${pk.price} one-time) for our Google profile. Please check our profile first.`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={17} /></a>
+            </article>
+          ))}
+        </div>
+        <p className="overline" style={{ marginTop: 56 }}>Monthly handling — separate, optional</p>
+        <h2>Profile and social handling <em>per month.</em></h2>
+        <p className="heading-note">Monthly handling is billed in advance and can be cancelled with 15 days' notice. Content is posted only after owner approval. Ad spend, if any, is paid by the client.</p>
+        <div className="pkg-grid">
+          {googleMonthly.map(pk => (
+            <article className={`pkg-card ${pk.rec ? "rec" : ""}`} key={pk.name}>
+              {pk.flag && <span className="pkg-flag">{pk.flag}</span>}
+              <h3>{pk.name}</h3>
+              <span className="offer-npr">{pk.price}</span>
+              <p className="pkg-tagline">{pk.tagline}</p>
+              <ul>{pk.items.map(x => <li key={x}><Check size={14} />{x}</li>)}</ul>
+              <a className="primary-button" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi KodeAxis, I am interested in ${pk.name} (${pk.price}) for our Google profile and social media.`)}`} target="_blank" rel="noreferrer">Discuss on WhatsApp <ArrowUpRight size={17} /></a>
+            </article>
+          ))}
+        </div>
+        <p className="heading-note" style={{ marginTop: 20 }}>Related: <a className="text-link" href="/hotels">hotel website and direct booking in Kathmandu</a>, <a className="text-link" href="/clinics">clinic and dental website in Kathmandu</a>, <a className="text-link" href="/salons">salon and beauty website in Kathmandu</a>, <a className="text-link" href="/social-media-handling">social media handling in Nepal</a>, <a className="text-link" href="/blog/google-reviews-hotels-clinics-nepal">Google reviews for hotels and clinics in Nepal</a>.</p>
+      </div>
+    </section>
+    <section className="faq section-pad" style={{ paddingTop: 0 }}>
+      <div className="container">
+        <p className="overline">Google profile questions</p>
+        <h2>Before you <em>decide.</em></h2>
+        {googleFaqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+    <CtaBand text="Google profile free check garne?" />
+  </>;
+}
+
 function NotFound() {
   return <PageHead kicker="404" title="Page not found" intro="The page you are looking for does not exist."><p><a className="primary-button" href="/">Back to home <ArrowUpRight size={17} /></a></p></PageHead>;
 }
@@ -1696,7 +1787,7 @@ function Router({ path }) {
   if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><Divisions /><CtaBand /></>;
   if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="KodeAxis was founded in Nepal by Anish Basnet — a technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
-    <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/hotels">HOTEL WEBSITE &amp; DIRECT BOOKING</a><a href="/social-media-handling">SOCIAL MEDIA HANDLING</a><a href="/clinics">CLINIC &amp; DENTAL WEBSITE</a><a href="/salons">SALON &amp; BEAUTY WEBSITE</a><a href="/pricing">VIEW PRICING</a></div></PageHead>
+    <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/hotels">HOTEL WEBSITE &amp; DIRECT BOOKING</a><a href="/social-media-handling">SOCIAL MEDIA HANDLING</a><a href="/clinics">CLINIC &amp; DENTAL WEBSITE</a><a href="/salons">SALON &amp; BEAUTY WEBSITE</a><a href="/google-maps-reviews">GOOGLE PROFILE &amp; REVIEWS</a><a href="/pricing">VIEW PRICING</a></div></PageHead>
     <LaunchOffer /><Services /><Division d={byId("technology")} /><Division d={byId("marketing")} /><Division d={byId("business")} /><Division d={byId("process")} /><CtaBand text="Ready to start your website project?" /></>;
   if (path.startsWith("/services/") && svcPages[path.slice(10)]) return <ServicePage slug={path.slice(10)} />;
   if (path === "/academy") return <><PageHead kicker="ACADEMY" title="KodeAxis Academy" intro="Practical, project-based technology education for students, beginners and aspiring professionals. Launching soon." /><Division d={byId("academy")} /><CtaBand text="Interested in learning with us?" /></>;
@@ -1706,6 +1797,7 @@ function Router({ path }) {
   if (path === "/social-media-handling") return <SocialPage />;
   if (path === "/clinics") return <ClinicPage />;
   if (path === "/salons") return <SalonPage />;
+  if (path === "/google-maps-reviews") return <GooglePage />;
   if (path === "/testimonials") return <TestimonialsPage />;
   if (path === "/resources") return <ResourcesPage />;
   if (path === "/newsletter") return <NewsletterPage />;

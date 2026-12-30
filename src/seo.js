@@ -5,7 +5,7 @@ export const SITE_URL = "https://kodeaxisnp.com";
 export const DOMAIN_URL = "https://kodeaxisnp.com";
 export const GA_ID = "";      // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX" (leave empty until you create it; it loads only after a visitor accepts analytics cookies)
 export const GSC_TOKEN = "";  // Google Search Console HTML-tag verification code (the content="..." value)
-export const SOCIAL_URLS = ["https://www.google.com/maps/place/KodeAxis/@27.7089603,85.3261328,13z/data=!3m1!4b1!4m6!3m5!1s0x25e213b18f51d875:0x87b4e26495a2e0d!8m2!3d27.7089604!4d85.3261328!16s%2Fg%2F11p7z177n8", "https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@Kodeaxis-o6e", "https://www.pinterest.com/kodeaxisnp/", "https://x.com/KodeAxis"];
+export const SOCIAL_URLS = ["https://www.google.com/maps/place/KodeAxis/@27.7089603,85.3261328,13z/data=!3m1!4b1!4m6!3m5!1s0x25e213b18f51d875:0x87b4e26495a2e0d!8m2!3d27.7089604!4d85.3261328!16s%2Fg%2F11p7z177n8", "https://www.facebook.com/profile.php?id=61597223144866", "https://www.linkedin.com/in/kode-axis21", "https://github.com/Kodeaxis", "https://www.youtube.com/@kodeaxis.official", "https://www.pinterest.com/kodeaxisnp/", "https://x.com/KodeAxis", "https://www.quora.com/profile/KodeAxis", "https://www.reddit.com/user/Kodeaxis/"];
 
 export const hotelFaqs = [
   ["How much does a hotel website cost in Nepal?", "Hotel website setup starts at NPR 14,999 one-time for Starter, NPR 24,999 one-time for Business, and NPR 44,999 one-time for Growth / Custom. Monthly social media handling is separate: NPR 14,999 per month, or NPR 24,999 per month with a monthly shoot. Final scope is confirmed before work begins."],

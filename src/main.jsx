@@ -14,7 +14,7 @@ import "./styles.css";
 const CONTACT_EMAIL = "tech@kodeaxisnp.com";
 const WHATSAPP_NUMBER = "9779701854221"; // Official business number, country code, digits only (e.g. 97798XXXXXXXX). The WhatsApp button shows only when this is set.
 // Add your real profile URLs. Only links that are filled in are shown.
-const SOCIALS = { Facebook: "https://www.facebook.com/profile.php?id=61597223144866", Instagram: "", TikTok: "", LinkedIn: "https://www.linkedin.com/in/kode-axis21", GitHub: "https://github.com/Kodeaxis", YouTube: "https://www.youtube.com/@Kodeaxis-o6e" };
+const SOCIALS = { Facebook: "https://www.facebook.com/profile.php?id=61597223144866", Instagram: "", TikTok: "", LinkedIn: "https://www.linkedin.com/in/kode-axis21", GitHub: "https://github.com/Kodeaxis", YouTube: "https://www.youtube.com/@kodeaxis.official", Quora: "https://www.quora.com/profile/KodeAxis", Reddit: "https://www.reddit.com/user/Kodeaxis/" };
 const projects = [
   {
     number: "01", category: "Food technology | Online food ordering", name: "Your Tiffin", visual: "tiffin", image: "/projects/your-tiffin.jpg", imageSize: [960, 512], link: "https://yourtiffin.base44.app",

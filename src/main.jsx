@@ -1082,7 +1082,7 @@ function SocialPage() {
             </article>
           ))}
         </div>
-        <p className="heading-note" style={{ marginTop: 20 }}>Related: <a className="text-link" href="/hotels">hotel website and direct booking in Kathmandu</a>, <a className="text-link" href="/clinics">clinic and dental website in Kathmandu</a>, <a className="text-link" href="/salons">salon and beauty website in Kathmandu</a>, <a className="text-link" href="/services/digital-marketing">digital marketing in Nepal</a>, <a className="text-link" href="/services/website-development">website development in Nepal</a>.</p>
+        <p className="heading-note" style={{ marginTop: 20 }}>Related: <a className="text-link" href="/hotels">hotel website and direct booking in Kathmandu</a>, <a className="text-link" href="/clinics">clinic and dental website in Kathmandu</a>, <a className="text-link" href="/salons">salon and beauty website in Kathmandu</a>, <a className="text-link" href="/services/digital-marketing">digital marketing in Nepal</a>, <a className="text-link" href="/services/website-development">website development in Nepal</a>, <a className="text-link" href="/blog/social-media-cost-nepal">social media handling cost in Nepal guide</a>.</p>
       </div>
     </section>
     <section className="faq section-pad" style={{ paddingTop: 0 }}>

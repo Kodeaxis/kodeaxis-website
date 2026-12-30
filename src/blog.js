@@ -2,6 +2,49 @@
 // packages, no invented clients, reviews or results.
 export const articles = [
   {
+    slug: "social-media-cost-nepal",
+    category: "Social Media Guide",
+    title: "How Much Does Social Media Handling Cost in Nepal?",
+    excerpt: "Social media handling in Nepal can cost from about NPR 3,500 to NPR 60,000 a month. The price difference is mostly scope: posting only, replies and reels, or a monthly shoot. Here is how to compare honestly.",
+    date: "2026-12-30",
+    readMins: 4,
+    hero: "NPR 14,999/mo",
+    heroNote: "KodeAxis Entry handling, published price",
+    sections: [
+      { h: "The short answer", p: [
+        "Social media handling in Nepal is quoted anywhere from about NPR 3,500 to NPR 60,000 per month. That range sounds confusing until you compare scope: the cheapest offers usually mean a few posts made from photos you supply, while the higher end includes content planning, reels, replies, a shoot team, reporting and strategy.",
+        "KodeAxis publishes two monthly options so the scope is clear before you decide: Entry at NPR 14,999 per month, and Growth with Shoot at NPR 24,999 per month. Website setup is separate and one-time. Neither package guarantees sales, bookings or followers — anyone who promises that should be asked how, in writing."
+      ]},
+      { h: "What the market price usually buys", p: [
+        "Compare any quote against this scope table, not against the number alone. A low price is not automatically bad, and a high price is not automatically better — what matters is whether the work your business actually needs is inside the package.",
+        "Ask every provider the same questions: how many posts and reels, who writes captions, who replies to messages and in what hours, is a shoot included, is ad spend included, and what report do you get at month end?"
+      ], list: ["About NPR 3,500–5,000/month: usually posting only, few posts, your photos, little or no reply handling", "About NPR 12,000–30,000/month: regular posts and reels, captions, replies and a monthly report", "About NPR 18,000–48,000/month with shoot: content plus a photo/video shoot visit", "NPR 60,000/month and above: larger agency scope, strategy, bigger team, more platforms"] },
+      { h: "KodeAxis Entry: NPR 14,999 per month", p: [
+        "Entry is for a business that has photos and videos but no time to post, caption and reply regularly. It includes 12 Facebook and Instagram posts per month with Roman Nepali and English captions, and 4 reels per month made from owner-supplied photo or video with our script and edit.",
+        "It also includes comment and message replies in business hours, enquiries passed to the owner on WhatsApp the same day, a monthly Google profile check with photo and hours updates and review-reply drafts, and a one-page monthly report. Content is posted only after owner approval.",
+        "Not included in Entry: a shoot visit, ad spend, and website changes. If fresh photos and video are your main problem, Entry alone will not fix that — that is what the shoot package is for."
+      ]},
+      { h: "KodeAxis Growth with Shoot: NPR 24,999 per month", p: [
+        "Growth with Shoot includes 16 posts and 8 reels per month, plus one shoot visit per month for up to half a day inside Kathmandu Valley, so the page gets fresh, real content of your rooms, food, services or team.",
+        "It adds WhatsApp quick-reply templates and price or menu message setup, weekly Google profile updates, a review QR for reception or counter, and a monthly report with a 30-minute review call.",
+        "Ad spend is still paid by the client, and extra shoots or events are separate. That is deliberate: your ad budget should stay in your own ad account, visible to you, not hidden inside a monthly fee."
+      ]},
+      { h: "Setup is separate from monthly handling", p: [
+        "A common misunderstanding: buying a website setup does not include posting, replies and shoots forever. Setup is one-time work — KodeAxis Starter NPR 14,999, Business NPR 24,999, Growth / Custom NPR 44,999 — and monthly handling is the ongoing work after launch.",
+        "Monthly handling is billed in advance and can be cancelled with 15 days' notice. Before you start with anyone, confirm whether the quoted price includes VAT or VAT is added, because that changes the real monthly cost."
+      ]},
+      { h: "Hidden costs to ask about", p: [
+        "The monthly fee is rarely the whole cost. Ad spend is separate with almost every provider. Extra shoot days, event coverage, travel outside the valley, a new logo, or website changes are usually charged on top.",
+        "Also ask who owns the page, the ad account and the content files. Your business should own its own accounts and be able to leave with its photos, videos and audience intact."
+      ], list: ["Ad spend: paid by the client, in the client's own account", "Extra shoot or event coverage beyond the monthly visit", "Website changes, new pages or booking features", "VAT: confirm included or added before signing", "Travel outside Kathmandu Valley for shoots"] },
+      { h: "How to choose", p: [
+        "If your page is silent and messages go unanswered, start with regular handling and honest reporting. If you have no usable photos or video, choose a package with a shoot, because captions cannot fix empty content.",
+        "Judge the first month by work you can see: posts published on time, replies handled, enquiries passed to you, and a clear report — not by follower promises. Message KodeAxis on WhatsApp at +977 9701854221 with your business type and current page, and we will tell you plainly which level fits, including if you do not need monthly handling yet."
+      ]}
+    ],
+    cta: { text: "Want monthly handling with clear scope and price?", link: "/social-media-handling", label: "Social media handling in Nepal" }
+  },
+  {
     slug: "website-technology-nepal",
     category: "Website Technology",
     title: "Website Technology: How to Choose the Right Setup in Nepal",

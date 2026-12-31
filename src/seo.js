@@ -47,6 +47,15 @@ export const googleFaqs = [
   ["Is monthly handling included in the setup price?", "No. Setup is one-time. Monthly handling is separate and optional: NPR 14,999 per month for posts, replies, Google profile checks and a monthly report, or NPR 24,999 per month with a monthly shoot visit inside Kathmandu Valley. Ad spend is paid by the client."]
 ];
 
+
+export const behindFaqs = [
+  ["What is Behind the Business by KodeAxis?", "Behind the Business (व्यवसायका कथा) is a KodeAxis original series from Kathmandu, Nepal. We visit Nepali businesses, interview the owner or manager, and share their real story — the start, the struggle, the lessons and the dream ahead."],
+  ["Is there a fee to be featured?", "No. There is no interview or production fee. We only need your permission and some time with the person who runs the business."],
+  ["Is this a sales visit?", "No. The interview is about your story, not a sales pitch. If you later want help with a website, Google profile or social media, that is a separate conversation, only if you ask."],
+  ["Where will the video be published?", "On KodeAxis channels — YouTube, Facebook, Instagram and TikTok — only with your permission. We confirm before filming which areas can be filmed and where the video will appear."],
+  ["How can my business take part?", "Message KodeAxis on WhatsApp at +977 9701854221 with your business name and location. We start with hotels in Kathmandu and add one new story at a time."]
+];
+
 export const routes = [
   { path: "/", title: "KodeAxis Kathmandu | Software Company — Web, App & AI in Nepal",
     description: "KodeAxis is a software company in Kathmandu, Nepal — websites, apps, AI automation, design and digital marketing for businesses. Packages from NPR 14,999." },
@@ -97,6 +106,9 @@ export const routes = [
   { path: "/projects", title: "Our Projects | Websites & Digital Products in Nepal | KodeAxis",
     description: "5 real projects by KodeAxis: Your Tiffin, Nepal Education Hub, KodeAxis Business AI, KodeAxis Website and Jalapadevi Water Solutions." },
   { path: "/faq", title: "FAQ | Web Development, Pricing & Process in Nepal | KodeAxis", description: "Answers to common questions about working with KodeAxis: services, website pricing, payments, timelines, revisions, training and ongoing support." },
+  { path: "/behind-the-business", canonicalBase: DOMAIN_URL, title: "Behind the Business — व्यवसायका कथा | KodeAxis Original Series",
+    description: "Behind the Business (व्यवसायका कथा) is a KodeAxis original series in Nepal: real owner interviews about struggle, success and lessons. Every business has a story.",
+    faq: behindFaqs },
   { path: "/blog", title: "Blog | Website Cost, Google Reviews & Digital Growth in Nepal | KodeAxis", description: "Practical guides for businesses in Nepal: website cost, Google reviews, social media enquiries and digital growth, from KodeAxis Kathmandu." },
   { path: "/blog/ota-vs-direct-booking-nepal", title: "OTA vs Direct Booking in Nepal | KodeAxis Blog", description: "OTA vs direct booking for hotels in Nepal: commission maths at a commonly reported 15–20%, why to keep OTA listings, and how WhatsApp direct booking helps.",
     article: { headline: "OTA vs Direct Booking: What Should a Hotel in Nepal Do?", datePublished: "2026-12-30", section: "Hotel Guide" } },

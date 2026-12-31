@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { routes, GA_ID, hotelFaqs, socialFaqs, clinicFaqs, salonFaqs, googleFaqs } from "./seo.js";
+import { routes, GA_ID, hotelFaqs, socialFaqs, clinicFaqs, salonFaqs, googleFaqs, behindFaqs } from "./seo.js";
 import { legalDocs, LegalBody } from "./legal.jsx";
 import { faqGroups } from "./faq.js";
 import { articles, articleBySlug } from "./blog.js";
@@ -176,7 +176,7 @@ function Logo({ light = false }) {
 
 function Header() {
   const [open, setOpen] = useState(false);
-  const links = [["About", "/about"], ["Services", "/services"], ["Pricing", "/pricing"], ["Projects", "/projects"], ["Contact", "/contact"]];
+  const links = [["About", "/about"], ["Services", "/services"], ["Behind the Business", "/behind-the-business"], ["Pricing", "/pricing"], ["Projects", "/projects"], ["Contact", "/contact"]];
   return (
     <header className="header">
       <div className="container nav-wrap">
@@ -751,7 +751,7 @@ function Contact() {
 
 function Footer() {
   const socials = Object.entries(SOCIALS).filter(([, u]) => u);
-  const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Pricing", "/pricing"], ["Our Projects", "/projects"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
+  const quick = [["Home", "/"], ["About Us", "/about"], ["Our Services", "/services"], ["Pricing", "/pricing"], ["Our Projects", "/projects"], ["Behind the Business", "/behind-the-business"], ["Blog & Insights", "/blog"], ["FAQ", "/faq"], ["Partnerships", "/partnerships"], ["Resources", "/resources"], ["Testimonials", "/testimonials"], ["Newsletter", "/newsletter"], ["Our Journey", "/about#journey"], ["Contact Us", "/contact"]];
   const svc = [["Web & App Development", "/services#technology"], ["AI & Automation", "/services#business"], ["Creative Production", "/services#marketing"], ["Digital Marketing", "/services#marketing"], ["Hotel Website & Direct Booking", "/hotels"], ["Social Media Handling", "/social-media-handling"], ["Clinic & Dental Website", "/clinics"], ["Salon & Beauty Website", "/salons"], ["Google Profile & Reviews", "/google-maps-reviews"], ["Digital Advertising", "/services#marketing"], ["Business Solutions", "/services#business"]];
   return (
     <footer className="ft">
@@ -1369,6 +1369,83 @@ function GooglePage() {
   </>;
 }
 
+const behindVisit = [
+  ["Owner interview", "A 10–15 minute conversation with the owner or manager — how the business started, the hardest days, and what kept them going."],
+  ["Business tour", "A short walk through the place: reception, rooms, kitchen, workshop or shop floor, filmed with permission."],
+  ["Short clips", "From one visit we cut 3–5 short vertical videos — the start, the biggest struggle, the lesson, the advice for young people."],
+  ["The real story", "Not an advertisement. Struggle, mistakes, success and the dream ahead, in the owner's own words."]
+];
+const behindThemes = [
+  ["The beginning", "How did it start? Whose idea was it? What was the first challenge?"],
+  ["The struggle", "When did it feel impossible? What happened, and what made you continue?"],
+  ["Customers today", "Who comes, how do they find you, and what has Google and social media changed?"],
+  ["The lesson", "What is the biggest lesson? Which mistake would you never repeat?"],
+  ["Advice for youth", "What should a young person in Nepal know before starting a business?"],
+  ["The dream ahead", "Where do you want this business to be in five years?"]
+];
+
+function BehindBand() {
+  return (
+    <section className="mission section-pad">
+      <div className="container">
+        <p className="overline">KodeAxis Original Series</p>
+        <h2>Behind the Business — <em>व्यवसायका कथा.</em></h2>
+        <p className="heading-note">Every business has a story. We visit Nepali businesses, sit with the owner, and bring their struggle, success and lessons to the screen. First episodes coming soon, starting with hotels in Kathmandu.</p>
+        <div className="cta-row">
+          <p><b>Want your story told?</b> There is no interview fee — only your permission and some time.</p>
+          <a className="primary-button" href="/behind-the-business">See the series <ArrowUpRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BehindBusinessPage() {
+  const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Namaste KodeAxis, I want my business featured in Behind the Business. Business name and location: ")}`;
+  return <>
+    <PageHead kicker="KODEAXIS ORIGINAL SERIES · KATHMANDU, NEPAL" title="Behind the Business — व्यवसायका कथा" intro="हरेक व्यवसायको पछाडि एउटा कथा हुन्छ। Every business has a story. We bring it to the screen. KodeAxis visits Nepali businesses and interviews the people behind them — their start, their struggle, their mistakes, their success and their dream.">
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center", marginTop: 28 }}>
+        <a className="primary-button" href={wa} target="_blank" rel="noreferrer">Feature my business <ArrowUpRight size={17} /></a>
+        <a className="text-link" href="https://www.youtube.com/@kodeaxis.official" target="_blank" rel="noreferrer">KodeAxis on YouTube <ArrowUpRight size={16} /></a>
+      </div>
+      <p className="heading-note" style={{ marginTop: 16 }}>First episodes coming soon — starting with hotels in Kathmandu. One new story at a time.</p>
+    </PageHead>
+    <section className="values section-pad" style={{ paddingTop: 20 }}>
+      <div className="container">
+        <p className="overline">One visit</p>
+        <h2>What happens when <em>we visit.</em></h2>
+        <div className="value-grid">{behindVisit.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+      </div>
+    </section>
+    <section className="mission section-pad">
+      <div className="container">
+        <p className="overline">The conversation</p>
+        <h2>Not an interrogation. <em>A real talk.</em></h2>
+        <div className="value-grid">{behindThemes.map(([t, d]) => <article className="value-card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>
+        <div className="cta-row">
+          <p><b>Our signature question, every episode:</b> “If you could change one thing about doing business in Nepal, what would it be?”</p>
+        </div>
+      </div>
+    </section>
+    <section className="values section-pad">
+      <div className="container">
+        <p className="overline">Our promise</p>
+        <h2>Your story first. <em>No sales pitch.</em></h2>
+        <p className="heading-note">The interview is editorial, not a disguised advertisement. There is no interview or production fee. Before filming, we confirm your permission, which areas can be filmed, and where the video will be published — YouTube, Facebook, Instagram and TikTok. Guests and staff are filmed only with permission. If you later want help with a website, Google profile or social media, that is a separate conversation, only if you ask.</p>
+        <p className="heading-note" style={{ marginTop: 20 }}>Related: <a className="text-link" href="/hotels">hotel website and direct booking in Kathmandu</a>, <a className="text-link" href="/social-media-handling">social media handling in Nepal</a>, <a className="text-link" href="/blog">KodeAxis blog</a>.</p>
+      </div>
+    </section>
+    <section className="faq section-pad" style={{ paddingTop: 0 }}>
+      <div className="container">
+        <p className="overline">Behind the Business questions</p>
+        <h2>Before you <em>invite us.</em></h2>
+        {behindFaqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </section>
+    <CtaBand text="Tell your business story?" />
+  </>;
+}
+
 function NotFound() {
   return <PageHead kicker="404" title="Page not found" intro="The page you are looking for does not exist."><p><a className="primary-button" href="/">Back to home <ArrowUpRight size={17} /></a></p></PageHead>;
 }
@@ -1785,7 +1862,7 @@ const hiddenPaths = routes.filter(r => r.hidden).map(r => r.path);
 
 function Router({ path }) {
   if (hiddenPaths.includes(path)) return <NotFound />;
-  if (path === "/") return <><Hero /><LaunchOffer /><Proof /><WhyChoose /><Divisions /><CtaBand /></>;
+  if (path === "/") return <><Hero /><LaunchOffer /><Proof /><BehindBand /><WhyChoose /><Divisions /><CtaBand /></>;
   if (path === "/about") return <><PageHead kicker="ABOUT" title="About KodeAxis" intro="KodeAxis was founded in Nepal by Anish Basnet — a technology and digital innovation company combining development, AI, creative production, and marketing." /><Intro /><TechnologyStack /><MissionVision /><Values /><Team /><Journey /></>;
   if (path === "/services") return <><PageHead kicker="SERVICES" title="Our Services" intro="From websites and mobile applications to AI automation, creative production, and digital marketing, KodeAxis brings connected capabilities together for businesses across Nepal.">
     <div className="social-row">{Object.entries(svcPages).map(([k, v]) => <a key={k} href={`/services/${k}`}>{v[0].toUpperCase()}</a>)}<a href="/hotels">HOTEL WEBSITE &amp; DIRECT BOOKING</a><a href="/social-media-handling">SOCIAL MEDIA HANDLING</a><a href="/clinics">CLINIC &amp; DENTAL WEBSITE</a><a href="/salons">SALON &amp; BEAUTY WEBSITE</a><a href="/google-maps-reviews">GOOGLE PROFILE &amp; REVIEWS</a><a href="/pricing">VIEW PRICING</a></div></PageHead>
@@ -1803,6 +1880,7 @@ function Router({ path }) {
   if (path === "/resources") return <ResourcesPage />;
   if (path === "/newsletter") return <NewsletterPage />;
   if (path === "/faq") return <FAQPage />;
+  if (path === "/behind-the-business") return <BehindBusinessPage />;
   if (path === "/blog") return <BlogPage />;
   if (path.startsWith("/blog/")) return <ArticlePage slug={path.slice(6)} />;
   if (path === "/careers") return <CareersPage />;

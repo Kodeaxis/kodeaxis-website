@@ -15,7 +15,7 @@ const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, 
 
 function renderPage(r, { noindex = false } = {}) {
   const url = (r.canonicalBase || SITE_URL) + r.path;
-  let h = base
+  let h = base.replace('<html lang="en">', `<html lang="${r.lang || "en"}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(r.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(r.description)}" />`)
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(r.title)}" />`)
@@ -30,7 +30,7 @@ function renderPage(r, { noindex = false } = {}) {
     `<meta property="og:image:type" content="image/jpeg" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="KodeAxis logo" />`,
+    `<meta property="og:image:alt" content="KodeAxis — Behind the Business, व्यवसायका कथा" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(r.title)}" />`,
     `<meta name="twitter:description" content="${esc(r.description)}" />`,
@@ -40,6 +40,10 @@ function renderPage(r, { noindex = false } = {}) {
     r.service ? `<script type="application/ld+json">${JSON.stringify(serviceSchema(r))}</script>` : "",
     r.article ? `<meta property="article:published_time" content="${r.article.datePublished}" />` : "",
     r.article ? `<meta property="article:section" content="${esc(r.article.section)}" />` : "",
+    r.keywords ? `<meta name="keywords" content="${esc(r.keywords)}" />` : "",
+    r.lang ? `<meta property="og:locale" content="${r.lang === "ne" ? "ne_NP" : "en_US"}" />` : "",
+    r.article ? `<meta property="article:author" content="KodeAxis" />` : "",
+    ...(r.keywords ? r.keywords.split(", ").map(k => `<meta property="article:tag" content="${esc(k)}" />`) : []),
     r.article ? `<script type="application/ld+json">${JSON.stringify(articleSchema(r))}</script>` : "",
     r.path === "/faq" ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqGroups.flatMap(g => g.items).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : "",
     r.faq ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: r.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>` : ""

@@ -1432,7 +1432,7 @@ function BehindBusinessPage() {
         <p className="overline">Our promise</p>
         <h2>Your story first. <em>No sales pitch.</em></h2>
         <p className="heading-note">The interview is editorial, not a disguised advertisement. There is no interview or production fee. Before filming, we confirm your permission, which areas can be filmed, and where the video will be published — YouTube, Facebook, Instagram and TikTok. Guests and staff are filmed only with permission. If you later want help with a website, Google profile or social media, that is a separate conversation, only if you ask.</p>
-        <p className="heading-note" style={{ marginTop: 20 }}>Related: <a className="text-link" href="/hotels">hotel website and direct booking in Kathmandu</a>, <a className="text-link" href="/social-media-handling">social media handling in Nepal</a>, <a className="text-link" href="/blog">KodeAxis blog</a>.</p>
+        <p className="heading-note" style={{ marginTop: 20 }}>Related: <a className="text-link" href="/hotels">hotel website and direct booking in Kathmandu</a>, <a className="text-link" href="/social-media-handling">social media handling in Nepal</a>, <a className="text-link" href="/blog/behind-the-business-nepal">Behind the Business Nepal — व्यवसायका कथा blog</a>, <a className="text-link" href="/blog">KodeAxis blog</a>.</p>
       </div>
     </section>
     <section className="faq section-pad" style={{ paddingTop: 0 }}>
@@ -1558,6 +1558,7 @@ function ArticlePage({ slug }) {
               <h2 id={tocId(sec.h)}>{sec.h}</h2>
               {sec.p.map((para, i) => <p key={i}>{para}</p>)}
               {sec.list && <ul>{sec.list.map(item => <li key={item}>{item}</li>)}</ul>}
+              {sec.links && <ul>{sec.links.map(l => <li key={l.href}><a className="text-link" href={l.href}>{l.label}</a></li>)}</ul>}
             </section>
           ))}
         </div>

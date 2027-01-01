@@ -107,7 +107,7 @@ export const routes = [
     description: "5 real projects by KodeAxis: Your Tiffin, Nepal Education Hub, KodeAxis Business AI, KodeAxis Website and Jalapadevi Water Solutions." },
   { path: "/faq", title: "FAQ | Web Development, Pricing & Process in Nepal | KodeAxis", description: "Answers to common questions about working with KodeAxis: services, website pricing, payments, timelines, revisions, training and ongoing support." },
   { path: "/behind-the-business", canonicalBase: DOMAIN_URL, title: "Behind the Business — व्यवसायका कथा | KodeAxis Original Series",
-    description: "Behind the Business (व्यवसायका कथा) is a KodeAxis original series in Nepal: real owner interviews about struggle, success and lessons. Every business has a story.",
+    description: "Behind the Business (व्यवसायका कथा) is a KodeAxis original series in Nepal: real owner interviews about struggle, success and lessons. First episode launches January 9, 2027 on YouTube @kodeaxis.official.",
     faq: behindFaqs },
   { path: "/blog", title: "Blog | Website Cost, Google Reviews & Digital Growth in Nepal | KodeAxis", description: "Practical guides for businesses in Nepal: website cost, Google reviews, social media enquiries and digital growth, from KodeAxis Kathmandu." },
   { path: "/blog/behind-the-business-nepal", canonicalBase: DOMAIN_URL, lang: "ne", title: "Behind the Business Nepal — व्यवसायका कथा | KodeAxis", description: "Behind the Business (व्यवसायका कथा) — KodeAxis original series in Nepal. Hotel interview Nepal बाट सुरु, व्यवसायीको संघर्ष, अनुभव र सिकाइको वास्तविक कथा।",

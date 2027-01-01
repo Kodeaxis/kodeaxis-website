@@ -1390,7 +1390,7 @@ function BehindBand() {
       <div className="container">
         <p className="overline">KodeAxis Original Series</p>
         <h2>Behind the Business — <em>व्यवसायका कथा.</em></h2>
-        <p className="heading-note">Every business has a story. We visit Nepali businesses, sit with the owner, and bring their struggle, success and lessons to the screen. First episodes coming soon, starting with hotels in Kathmandu.</p>
+        <p className="heading-note">Every business has a story. We visit Nepali businesses, sit with the owner, and bring their struggle, success and lessons to the screen. Our first episode launches on January 9, 2027 on YouTube, starting with hotels in Kathmandu.</p>
         <div className="cta-row">
           <p><b>Want your story told?</b> There is no interview fee — only your permission and some time.</p>
           <a className="primary-button" href="/behind-the-business">See the series <ArrowUpRight size={17} /></a>
@@ -1408,7 +1408,7 @@ function BehindBusinessPage() {
         <a className="primary-button" href={wa} target="_blank" rel="noreferrer">Feature my business <ArrowUpRight size={17} /></a>
         <a className="text-link" href="https://www.youtube.com/@kodeaxis.official" target="_blank" rel="noreferrer">KodeAxis on YouTube <ArrowUpRight size={16} /></a>
       </div>
-      <p className="heading-note" style={{ marginTop: 16 }}>First episodes coming soon — starting with hotels in Kathmandu. One new story at a time.</p>
+      <p className="heading-note" style={{ marginTop: 16 }}><b>First episode launches January 9, 2027</b> — starting with hotels in Kathmandu. Watch it on <a className="text-link" href="https://www.youtube.com/@kodeaxis.official" target="_blank" rel="noreferrer">YouTube @kodeaxis.official</a>. One new story at a time.</p>
     </PageHead>
     <section className="values section-pad" style={{ paddingTop: 20 }}>
       <div className="container">

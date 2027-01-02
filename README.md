@@ -1,13 +1,16 @@
 # KodeAxis Website
 
-**Build. Learn. Grow.**
+**Technology. Creativity. Growth.**
 
-The official website of **KodeAxis**, a web development studio in Kathmandu, Nepal. KodeAxis builds fast, affordable, mobile-first websites for businesses in Nepal — built to get enquiries, not just to look good.
+> Don't just imagine the future. Engineer it.
 
-🌐 **Live:** [kodeaxis-website.kodeaxis-official.workers.dev](https://kodeaxis-website.kodeaxis-official.workers.dev/)
+The official website of **KodeAxis**, Kathmandu, Nepal. KodeAxis helps businesses grow with websites, apps, AI automation, design and digital marketing — built to get enquiries, not just to look good.
+
+🌐 **Live:** [kodeaxisnp.com](https://kodeaxisnp.com)
 💬 **WhatsApp:** [+977 9701854221](https://wa.me/9779701854221)
-📧 **Email:** kodeaxis.official@gmail.com
+📧 **Email:** tech@kodeaxisnp.com
 📍 **Location:** Kathmandu, Nepal
+🕘 **Hours:** Sunday–Friday, 9 AM–6 PM
 
 ## Website packages
 
@@ -19,11 +22,16 @@ The official website of **KodeAxis**, a web development studio in Kathmandu, Nep
 
 50% advance, 50% on launch. Domain and hosting are charged separately at cost, in the client's name.
 
+Monthly social media handling starts at NPR 14,999/month (NPR 24,999/month with shoot); setup is quoted separately after a scope check.
+
 ## Features
 
 - **Mobile-first React + Vite site** — fast on any phone, even on slow connections
 - **Packages and pricing pages** with clear starting prices and timelines
-- **Projects** — Your Tiffin and Nepal Education Hub
+- **Service pages** for hotels, clinics, salons, social media handling and Google Maps reviews
+- **Behind the Business** — KodeAxis's original series visiting real businesses in Nepal; first episode launches 9 January 2027 on YouTube ([@Behind-The-Business9](https://www.youtube.com/@Behind-The-Business9))
+- **Projects** — real work, including Nepal Education Hub
+- **Blog** with practical guides for businesses in Nepal
 - **FAQ** covering pricing, timelines, payment, and ownership
 - **Contact, partnership, and newsletter forms** delivered by email through a Cloudflare function and [Resend](https://resend.com) — the API key stays server-side in environment variables and is never in the website code
 - **WhatsApp call-to-action buttons** throughout the site for one-tap enquiries
@@ -107,10 +115,10 @@ wrangler.jsonc          Cloudflare Workers configuration
 
 ## Work with KodeAxis
 
-Need a website for your business in Nepal? Message us on WhatsApp and tell us what you sell — we'll reply with a fixed quote.
+Need a website, social media handling, or AI automation for your business in Nepal? Message us on WhatsApp and tell us what you sell — we'll reply with a fixed quote.
 
 - 💬 WhatsApp: [+977 9701854221](https://wa.me/9779701854221)
-- 📧 Email: kodeaxis.official@gmail.com
+- 📧 Email: tech@kodeaxisnp.com
 - 📍 Kathmandu, Nepal
 
-> Build. Learn. Grow.
+> Don't just imagine the future. Engineer it.
